@@ -1,6 +1,6 @@
 ---
 title: "Mobile data collection that survives no-internet field days"
-subtitle: "ODK, Kobo, REDCap — and the design choices that protect data quality"
+subtitle: "ODK, Kobo, REDCap and the design choices that protect data quality"
 author: "Nichodemus Amollo"
 date: "2025-10-26"
 categories: [Data Collection, ODK, Survey Design, Field Work, HFC]
@@ -20,7 +20,7 @@ This is how I think about CAPI tools after building and supervising field system
 | **REDCap** | Clinical and longitudinal research; role-based access; audit trails |
 | **XLSForm** | The shared design language behind many CAPI stacks |
 
-I pick tools with partners, connectivity, IRB constraints, and handoff in mind — not brand preference.
+I pick tools with partners, connectivity, IRB constraints, and handoff in mind, not brand preference.
 
 ## Design rules that prevent expensive failures
 

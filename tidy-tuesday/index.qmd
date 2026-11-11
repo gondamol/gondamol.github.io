@@ -25,7 +25,7 @@ toc: false
 ```
 
 ::: {.tt-card}
-[**Maternal Mortality in Sub-Saharan Africa — Trends 2000–2020**](2024-maternal-mortality.qmd)
+[**Maternal Mortality in Sub-Saharan Africa: Trends 2000–2020**](2024-maternal-mortality.qmd)
 
 ::: {.tt-card-domain}
 SDG 3 · Maternal Health · WHO Data · R · ggplot2
@@ -34,7 +34,7 @@ Country-level MMR trends with difference-in-differences modeling showing which i
 :::
 
 ::: {.tt-card}
-[**Mental Health in the Tech Sector — Survey Analysis**](2023-mental-health.qmd)
+[**Mental Health in the Tech Sector: Survey Analysis**](2023-mental-health.qmd)
 
 ::: {.tt-card-domain}
 SDG 3 · Mental Health · Survey Data · R
@@ -55,7 +55,7 @@ Analysis of OSMI mental health survey data: disclosure patterns, treatment acces
 ```
 
 ::: {.tt-card}
-[**Food Security Composite Index — Africa 2000–2022**](food-security.qmd)
+[**Food Security Composite Index: Africa 2000–2022**](food-security.qmd)
 
 ::: {.tt-card-domain}
 SDG 2 · Food Security · FAOSTAT · R · gganimate
@@ -85,7 +85,7 @@ Mobile money penetration, formal banking access, and their correlation with heal
 :::
 
 ::: {.tt-card}
-[**Income Inequality & Health — A Global Perspective**](income-inequality-health.qmd)
+[**Income Inequality & Health: A Global Perspective**](income-inequality-health.qmd)
 
 ::: {.tt-card-domain}
 SDG 10 · Gini Coefficient · IHME · R
@@ -123,7 +123,7 @@ Interactive temperature anomaly visualisation with overlaid climate vulnerabilit
 ### Education & Gender
 
 ::: {.tt-card}
-[**Education Gender Gap — Global Progress 2000–2023**](2024-education-gender.qmd)
+[**Education Gender Gap: Global Progress 2000–2023**](2024-education-gender.qmd)
 
 ::: {.tt-card-domain}
 SDG 4 & 5 · UNESCO Data · R · D3.js

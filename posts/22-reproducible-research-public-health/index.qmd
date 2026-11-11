@@ -11,16 +11,16 @@ In public health, “reproducible research” is often introduced with crisis st
 
 **Can another analyst on the team re-run the quality checks and the core tables next month without calling me?**
 
-If the answer is no, the study is already at risk — especially when data are still streaming from the field.
+If the answer is no, the study is already at risk, especially when data are still streaming from the field.
 
 ## What reproducibility means on a field study
 
 For household diaries, multi-country evaluations, or clinical chart abstraction, I treat reproducibility as four concrete things:
 
-1. **Raw is sacred** — immutable extracts or locked REDCap exports with dates and versions  
-2. **Cleaning is code** — R or Stata scripts with named rules, not a one-off Excel “final_v7”  
-3. **HFC is scheduled** — high-frequency checks run on a rhythm, with logs of what failed  
-4. **Outputs are rebuildable** — Quarto/R Markdown (or equivalent) can regenerate tables and briefs  
+1. **Raw is sacred:** immutable extracts or locked REDCap exports with dates and versions  
+2. **Cleaning is code:** R or Stata scripts with named rules, not a one-off Excel “final_v7”  
+3. **HFC is scheduled:** high-frequency checks run on a rhythm, with logs of what failed  
+4. **Outputs are rebuildable:** Quarto/R Markdown (or equivalent) can regenerate tables and briefs  
 
 That is closer to research data management than to a philosophy seminar.
 

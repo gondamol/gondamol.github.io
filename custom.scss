@@ -28,13 +28,13 @@ $card-border-radius: 0;
 /*-- scss:rules --*/
 
 /* ════════════════════════════════════════════
-   CSS CUSTOM PROPERTIES — design tokens
+   CSS CUSTOM PROPERTIES - design tokens
 ════════════════════════════════════════════ */
 :root {
   --ink: #191917;
   --paper: #f5f1ea;
   --warm: #d8d1c6;
-  /* noticeably darker than --paper — clear section contrast */
+  /* noticeably darker than --paper - clear section contrast */
   --white: #ffffff;
   --terra: #b84e16;
   --terra-light: #d4622a;
@@ -56,7 +56,7 @@ $card-border-radius: 0;
   --space-xl: 6rem;
   --space-2xl: 8rem;
 
-  /* Section gap — the main lever for visible separation */
+  /* Section gap - the main lever for visible separation */
   --section-gap: 7rem;
 
 
@@ -198,15 +198,17 @@ blockquote {
 }
 
 /* ════════════════════════════════════════════
-   NAVBAR — glassmorphism with stronger style
+   NAVBAR - dark archival identity bar
+   Persistent dark strip; gold accent on hover.
+   Stays dark in both light and dark mode.
 ════════════════════════════════════════════ */
 .navbar {
-  background: rgba(245, 241, 234, 0.92) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(216, 210, 200, 0.6);
-  box-shadow: 0 1px 24px rgba(0, 0, 0, 0.05);
-  padding: 0.9rem 2rem;
+  background: #1E1E1E !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  padding: 0.65rem 2rem;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -214,25 +216,27 @@ blockquote {
 }
 
 .navbar.scrolled {
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
 .navbar-brand {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--ink) !important;
-  letter-spacing: 0.01em;
+  font-family: 'Noto Sans Condensed', 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
 .navbar .nav-link {
-  font-size: 0.82rem;
+  font-family: 'Noto Sans Condensed', 'DM Sans', sans-serif;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted) !important;
-  padding: 0.5rem 0.9rem;
-  transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  color: rgba(255, 255, 255, 0.55) !important;
+  padding: 0.45rem 0.85rem;
+  transition: color var(--t-fast) var(--ease-out);
   position: relative;
 }
 
@@ -243,15 +247,14 @@ blockquote {
   left: 0.8rem;
   right: 0.8rem;
   height: 1px;
-  background: var(--terra);
+  background: #BBA240;
   transform: scaleX(0);
   transition: transform var(--t-fast) var(--ease-out);
   transform-origin: left;
 }
 
 .navbar .nav-link:hover {
-  color: var(--terra) !important;
-  transform: translateY(-1px);
+  color: #BBA240 !important;
 }
 
 .navbar .nav-link:hover::after,
@@ -260,7 +263,7 @@ blockquote {
 }
 
 .navbar .nav-link.active {
-  color: var(--terra) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
   font-weight: 600;
 }
 
@@ -268,16 +271,16 @@ blockquote {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--ink) 0%, #2b342d 100%);
-  color: var(--paper) !important;
-  padding: 0.58rem 1.25rem;
-  margin-left: 0.7rem;
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
-  border-radius: 999px;
-  border: 1px solid rgba(25, 25, 23, 0.08);
-  box-shadow: 0 12px 24px rgba(25, 25, 23, 0.12);
-  transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75) !important;
+  padding: 0.38rem 1rem;
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  box-shadow: none;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
 
 .navbar .nav-link[href*="mailto"]::after {
@@ -285,11 +288,11 @@ blockquote {
 }
 
 .navbar .nav-link[href*="mailto"]:hover {
-  background: linear-gradient(135deg, var(--terra) 0%, var(--terra-light) 100%);
-  color: #fff !important;
-  border-color: rgba(223, 117, 64, 0.45);
-  box-shadow: 0 14px 30px rgba(184, 78, 22, 0.2);
-  transform: translateY(-2px);
+  background: #BBA240;
+  color: #1E1E1E !important;
+  border-color: #BBA240;
+  transform: none;
+  box-shadow: none;
 }
 
 .quarto-navbar-tools {
@@ -344,36 +347,8 @@ blockquote {
   height: 0.95rem;
 }
 
-html[data-theme='dark'] .navbar {
-  background: rgba(12, 16, 14, 0.88) !important;
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-}
-
-html[data-theme='dark'] .navbar-brand,
-html[data-theme='dark'] .navbar .nav-link {
-  color: var(--text) !important;
-}
-
-html[data-theme='dark'] .navbar .nav-link:hover,
-html[data-theme='dark'] .navbar .nav-link.active {
-  color: var(--terra-soft) !important;
-}
-
-html[data-theme='dark'] .navbar .nav-link::after {
-  background: var(--terra-soft);
-}
-
-html[data-theme='dark'] .navbar .nav-link[href*="mailto"] {
-  background: linear-gradient(135deg, var(--terra) 0%, #c95f2d 100%);
-  color: #fff !important;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.3);
-}
-
-html[data-theme='dark'] .navbar .nav-link[href*="mailto"]:hover {
-  background: linear-gradient(135deg, #f08a57 0%, #df7540 100%);
-}
+/* Navbar is dark in both modes - no overrides needed for bg/text.
+   Only the theme-toggle needs dark-mode adjustments (below). */
 
 html[data-theme='dark'] .theme-toggle {
   background: rgba(255, 255, 255, 0.04);
@@ -391,7 +366,7 @@ html[data-theme='dark'] .theme-toggle:hover {
 }
 
 /* ════════════════════════════════════════════
-   DARK MODE — shared surface treatment
+   DARK MODE - shared surface treatment
 ════════════════════════════════════════════ */
 body,
 .navbar,
@@ -492,7 +467,7 @@ html[data-theme='dark'] .hero-focus-list span {
 }
 
 /* ════════════════════════════════════════════
-   SECTION SYSTEM — THE CORE SPACING ENGINE
+   SECTION SYSTEM - THE CORE SPACING ENGINE
 
    Visual hierarchy rule:
      • Hero          → --paper bg, no top border
@@ -532,7 +507,7 @@ html[data-theme='dark'] .hero-focus-list span {
   background: #191917;
   padding: var(--section-gap) 4rem;
   position: relative;
-  /* No border needed — contrast is enough */
+  /* No border needed - contrast is enough */
 }
 
 .band-dark .band-inner {
@@ -568,7 +543,7 @@ main .page-content > section.band-warm:not(:first-of-type) {
   margin-top: clamp(1.8rem, 2.4vw, 2.8rem);
 }
 
-/* We no longer use ::before as the primary separator — the
+/* We no longer use ::before as the primary separator - the
    border-top on section-pad and band-warm handles that now.
    Keep ::before only for the dark->light transitions. */
 .band-dark.section-divider::after {
@@ -622,7 +597,7 @@ main .page-content > section.band-warm:not(:first-of-type) {
 }
 
 /* ════════════════════════════════════════════
-   SCROLL REVEAL — animated entrance
+   SCROLL REVEAL - animated entrance
    Applied via JS; respects prefers-reduced-motion
 ════════════════════════════════════════════ */
 .reveal-on-scroll {
@@ -646,7 +621,7 @@ main .page-content > section.band-warm:not(:first-of-type) {
 
 
 /* ════════════════════════════════════════════
-   PAGE RESET — Quarto overrides
+   PAGE RESET - Quarto overrides
 ════════════════════════════════════════════ */
 main .page-content {
   border: none !important;
@@ -754,7 +729,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   SCROLL REVEAL — animated entrance
+   SCROLL REVEAL - animated entrance
    Applied via JS; respects prefers-reduced-motion
 ════════════════════════════════════════════ */
 .reveal-on-scroll {
@@ -777,7 +752,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   HERO — full-bleed with photo panel
+   HERO - full-bleed with photo panel
 ════════════════════════════════════════════ */
 .hero {
   display: grid;
@@ -1066,7 +1041,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   EXPERTISE CARDS — "What I Do" dark band
+   EXPERTISE CARDS - "What I Do" dark band
 ════════════════════════════════════════════ */
 .expertise-shell {
   display: grid;
@@ -1278,7 +1253,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   LIFECYCLE CARDS — "How I Work"
+   LIFECYCLE CARDS - "How I Work"
 ════════════════════════════════════════════ */
 .lifecycle-cards {
   display: flex;
@@ -1796,7 +1771,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   SKILLS SHOWCASE — horizontal bar chart style
+   SKILLS SHOWCASE - horizontal bar chart style
 ════════════════════════════════════════════ */
 .skills-showcase {
   display: grid;
@@ -1857,7 +1832,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   CV PREVIEW SECTION — timeline style
+   CV PREVIEW SECTION - timeline style
 ════════════════════════════════════════════ */
 .cv-preview-grid {
   display: grid;
@@ -1947,7 +1922,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   GALLERY — personal section
+   GALLERY - personal section
 ════════════════════════════════════════════ */
 .band-gallery {
   padding-bottom: var(--section-gap);
@@ -2267,7 +2242,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   ABOUT PAGE — skills grid
+   ABOUT PAGE - skills grid
 ════════════════════════════════════════════ */
 .skills-grid-4 {
   display: grid;
@@ -2314,7 +2289,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   SERVICES GRID — about page
+   SERVICES GRID - about page
 ════════════════════════════════════════════ */
 .services-grid {
   display: grid;
@@ -2456,7 +2431,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   RESPONSIVE — 1100px breakpoint
+   RESPONSIVE - 1100px breakpoint
 ════════════════════════════════════════════ */
 @media (max-width: 1100px) {
   :root {
@@ -2499,7 +2474,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   RESPONSIVE — 900px tablet
+   RESPONSIVE - 900px tablet
 ════════════════════════════════════════════ */
 @media (max-width: 900px) {
   :root {
@@ -2604,7 +2579,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   RESPONSIVE — 600px mobile
+   RESPONSIVE - 600px mobile
 ════════════════════════════════════════════ */
 @media (max-width: 600px) {
   :root {
@@ -2710,7 +2685,7 @@ main .page-content {
 }
 
 /* ════════════════════════════════════════════
-   REDUCED MOTION — respect user preference
+   REDUCED MOTION - respect user preference
 ════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
 
@@ -2754,7 +2729,7 @@ main .page-content {
 }
 
 /* ────────────────────────────────────────────
-   SKILLS — push away from "All Projects" button
+   SKILLS - push away from "All Projects" button
    The button is inside section-pad; the skills band
    follows it, so the band's own top padding + border
    handles the gap. But add extra breathing room.
@@ -2765,7 +2740,7 @@ main .page-content {
 }
 
 /* ────────────────────────────────────────────
-   PROJECT CARDS — enhanced hover
+   PROJECT CARDS - enhanced hover
 ──────────────────────────────────────────── */
 .proj-card {
   transition: transform 0.22s cubic-bezier(0.4,0,0.2,1),
@@ -2789,7 +2764,7 @@ main .page-content {
 }
 
 /* ────────────────────────────────────────────
-   GALLERY — zoom on hover
+   GALLERY - zoom on hover
 ──────────────────────────────────────────── */
 .gal-ph {
   transition: transform 0.2s ease;
@@ -2797,7 +2772,7 @@ main .page-content {
 .gal-ph:hover { transform: scale(1.02); z-index: 2; }
 
 /* ────────────────────────────────────────────
-   CV PAGE — PDF viewer
+   CV PAGE - PDF viewer
 ──────────────────────────────────────────── */
 .cv-pdf-bar {
   display: flex;
@@ -3683,7 +3658,7 @@ main .page-content {
   }
 }
 
-/* Homepage — Editorial + Data Motion */
+/* Homepage - Editorial + Data Motion */
 .editorial-home {
   padding-bottom: 4rem;
 }
@@ -5011,4 +4986,196 @@ html[data-theme='dark'] .collab-channel__layout {
   .collab-channel__cta {
     transition: none;
   }
+}
+
+/* ════════════════════════════════════════════
+   ARCHIVAL LEDGER DESIGN SYSTEM
+   Museum-exhibit editorial aesthetic
+   Source: .aidesigner/runs/2026-04-15…
+════════════════════════════════════════════ */
+
+/* ── Design tokens ──────────────────────── */
+:root {
+  --design-primary:   #D76A4D; /* terracotta */
+  --design-secondary: #EAB0C8; /* blush pink */
+  --design-accent:    #BBA240; /* antique gold */
+  --design-ink:       #1E1E1E;
+}
+
+/* ── Text selection ──────────────────────── */
+::selection {
+  background: #BBA240;
+  color: #1E1E1E;
+}
+
+/* ── Archival image treatment ────────────── */
+/* Grayscale + multiply for museum-print feel; hover reveals colour */
+.img-archival {
+  filter: grayscale(100%) contrast(1.12) sepia(8%);
+  mix-blend-mode: multiply;
+  transition: filter 0.55s ease;
+}
+.img-archival:hover {
+  filter: grayscale(0%) contrast(1) sepia(0%);
+}
+
+/* ── Ledger border utilities ─────────────── */
+.ledger-border-b { border-bottom: 1px solid var(--design-ink); }
+.ledger-border-t { border-top:    1px solid var(--design-ink); }
+.ledger-border-r { border-right:  1px solid var(--design-ink); }
+
+@media (max-width: 768px) {
+  .ledger-border-r {
+    border-right: none;
+    border-bottom: 1px solid var(--design-ink);
+  }
+}
+
+/* ── Meta text ───────────────────────────── */
+.meta-text {
+  font-family: 'Noto Sans Condensed', 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Quiet link (slide-in underline) ─────── */
+.quiet-link {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+.quiet-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s cubic-bezier(0.86, 0, 0.07, 1);
+}
+.quiet-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* ════════════════════════════════════════════
+   HOMEPAGE MEGA-NAV
+   Three colour-blocked anchor sections that sit
+   at the top of the homepage as a bold visual
+   entry point into the three content pillars.
+════════════════════════════════════════════ */
+.homepage-mega-nav {
+  display: flex;
+  width: 100%;
+  border-top:    1px solid var(--design-ink);
+  border-bottom: 1px solid var(--design-ink);
+}
+
+.homepage-mega-nav__block {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem) 2rem;
+  text-decoration: none;
+  border-right: 1px solid var(--design-ink);
+  transition: filter 0.2s ease;
+}
+.homepage-mega-nav__block:last-child {
+  border-right: none;
+}
+.homepage-mega-nav__block:hover {
+  filter: brightness(0.93);
+  color: inherit;
+}
+
+.homepage-mega-nav__block span {
+  font-family: 'Noto Sans Condensed', 'DM Sans', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--design-ink);
+  line-height: 1;
+}
+
+.homepage-mega-nav__block--gold  { background-color: #BBA240; }
+.homepage-mega-nav__block--pink  { background-color: #EAB0C8; }
+.homepage-mega-nav__block--terra { background-color: #D76A4D; }
+
+@media (max-width: 640px) {
+  .homepage-mega-nav {
+    flex-direction: column;
+  }
+  .homepage-mega-nav__block {
+    border-right:  none;
+    border-bottom: 1px solid var(--design-ink);
+    padding: 1.75rem 2rem;
+  }
+  .homepage-mega-nav__block:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ════════════════════════════════════════════
+   BACKGROUND LEDGER - archival row treatment
+   Strips card borders for a cleaner ledger look
+════════════════════════════════════════════ */
+.background-ledger__timeline article,
+.background-ledger__education article {
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem 0;
+  transition: background var(--t-fast) var(--ease-out),
+              padding-left var(--t-fast) var(--ease-out);
+}
+.background-ledger__timeline article:first-child,
+.background-ledger__education article:first-child {
+  border-top: none !important;
+}
+.background-ledger__timeline article:hover,
+.background-ledger__education article:hover {
+  background: rgba(255,255,255,0.65) !important;
+  padding-left: 0.6rem;
+}
+.background-ledger__timeline article span,
+.background-ledger__education article span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ════════════════════════════════════════════
+   EDITORIAL HERO - subtle archival image wash
+════════════════════════════════════════════ */
+.editorial-hero__image-shell:not(.is-empty) .editorial-hero__image {
+  filter: grayscale(30%) contrast(1.05) sepia(5%);
+  transition: filter 0.55s ease;
+}
+.editorial-hero__image-shell:hover .editorial-hero__image {
+  filter: grayscale(0%) contrast(1) sepia(0%);
+}
+
+/* ════════════════════════════════════════════
+   PORTFOLIO MEMORY - image reveal on card hover
+════════════════════════════════════════════ */
+.portfolio-memory__card .portfolio-memory__media img {
+  filter: grayscale(22%) contrast(1.04);
+  transition: filter 0.5s ease;
+}
+.portfolio-memory__card:hover .portfolio-memory__media img {
+  filter: none;
 }

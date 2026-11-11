@@ -1,0 +1,132 @@
+// Builds cv/Nichodemus_Amollo_CV.docx. Run: node cv/make_cv.js cv/Nichodemus_Amollo_CV.docx (needs 'npm install docx'),
+// then: soffice --headless --convert-to pdf --outdir cv cv/Nichodemus_Amollo_CV.docx
+const fs = require('fs');
+const {
+  Document, Packer, Paragraph, TextRun, ExternalHyperlink, AlignmentType,
+  LevelFormat, BorderStyle, TabStopType, Tab,
+} = require('docx');
+
+const INK = '1A1A18', TERRA = 'B84E16', MUTED = '6B6560', RULE = 'C9C1B5';
+const FONT = 'Arial';
+
+const run = (text, o = {}) => new TextRun({ text, font: FONT, size: o.size || 18.5, bold: o.bold, italics: o.italics, color: o.color || INK });
+const link = (text, url, o = {}) => new ExternalHyperlink({ link: url, children: [new TextRun({ text, font: FONT, size: o.size || 19, color: o.color || INK, underline: {} })] });
+
+const section = (title) => new Paragraph({
+  spacing: { before: 170, after: 80 }, keepNext: true,
+  border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: RULE, space: 2 } },
+  children: [new TextRun({ text: title.toUpperCase(), font: FONT, size: 17, bold: true, color: TERRA, characterSpacing: 30 })],
+});
+
+const roleHead = (title, dates) => new Paragraph({
+  spacing: { before: 100, after: 0 }, keepNext: true,
+  tabStops: [{ type: TabStopType.RIGHT, position: 9906 }],
+  children: [
+    run(title, { bold: true, size: 20 }),
+    new TextRun({ children: [new Tab()] }),
+    run(dates, { size: 18, color: TERRA }),
+  ],
+});
+const org = (text) => new Paragraph({ spacing: { after: 30 }, keepNext: true, children: [run(text, { italics: true, color: MUTED, size: 18 })] });
+const lead = (children) => new Paragraph({ spacing: { after: 30 }, children: typeof children === 'string' ? [run(children)] : children });
+const bullet = (children) => new Paragraph({ numbering: { reference: 'b', level: 0 }, spacing: { after: 25 }, children: typeof children === 'string' ? [run(children)] : children });
+const plain = (children, after = 40) => new Paragraph({ spacing: { after }, children: typeof children === 'string' ? [run(children)] : children });
+const kv = (k, v) => new Paragraph({ spacing: { after: 30 }, children: [run(k + ': ', { bold: true }), run(v)] });
+
+const children = [
+  new Paragraph({ spacing: { after: 20 }, children: [new TextRun({ text: 'Nichodemus Werre Amollo', font: FONT, size: 40, bold: true, color: INK })] }),
+  new Paragraph({ spacing: { after: 50 }, children: [run('Data Analyst  ·  Statistician and epidemiologist', { color: TERRA, size: 21 })] }),
+  new Paragraph({ spacing: { after: 40 }, children: [
+    run('Nairobi, Kenya  ·  +254 725 737 867  ·  ', { color: MUTED, size: 18 }),
+    link('nichodemuswerre@gmail.com', 'mailto:nichodemuswerre@gmail.com', { color: MUTED, size: 18 }),
+    run('  ·  ', { color: MUTED, size: 18 }),
+    link('gondamol.github.io', 'https://gondamol.github.io', { color: MUTED, size: 18 }),
+  ] }),
+
+  section('Profile'),
+  plain('I work on programme and research data in health and development: designing instruments, checking data while it is still being collected, and turning it into analysis and tools that programme teams use. I have done this since 2016 in Kenya, Uganda and Rwanda, at KEMRI, a three-country university programme, and now Georgetown University’s gui²de, where I work on the Kenya HealthFin Diaries. My research is on how Kenya pays for hypertension, diabetes and disability care. I also founded GPAK Girls, an NGO for teenage mothers in Homa Bay, where I support monitoring, evaluation and policy work part time.', 40),
+
+  section('Experience'),
+  roleHead('Data Analyst', '2025 – present'),
+  org('Georgetown University gui²de  ·  East Africa'),
+  lead('Data analyst on the Kenya HealthFin Diaries (FSD Kenya, Ekko Insights, gui²de), a household panel in nine counties, and developer of the Re:BUiLD targeting app for IRC.'),
+  bullet('Write the review logic and Stata do-files for each diaries form (provider visits, SHA registration, member roster, health issues, cash flows) and produce household-level reports for every field researcher.'),
+  bullet('Run a weekly correction cycle with field supervisors: issues out on Monday, fixes due Saturday, checks re-run the next Monday to confirm.'),
+  bullet('Built the high-frequency check pages, study downloads and RA dashboard inside the study’s Query Builder web app (read-only SQL on MySQL), including a faster cash flow export.'),
+  bullet('Designed the monthly 30-point RA score (schedule, completion and data quality from the database, plus supervisor ratings) that selects the RA of the month; also a Streamlit leaderboard.'),
+  bullet('Ran SurveyCTO high-frequency checks and back-checks for the screening and baseline rounds; manage audio, transcripts and tracking for the life history interviews.'),
+  bullet('Built the Re:BUiLD cash-plus targeting app in Shiny, turning causal forest estimates for 6,260 participants into a per-person recommendation for IRC caseworkers, with a check that app predictions match the analysis pipeline.'),
+
+  roleHead('Senior Statistician and Data Systems Lead', '2023 – 2025'),
+  org('Kenya Medical Research Institute (KEMRI)  ·  Nairobi and Kisumu'),
+  bullet('Designed the REDCap oncology registry and its quality checks, and cleaned years of scattered records so they could be analysed.'),
+  bullet('Ran survival, loss-to-follow-up and regression analyses on mortality and care among cancer patients with and without HIV, presented as abstracts in J Clin Oncol (2025).'),
+  bullet('Built the Kisumu cancer surveillance dashboard, launched with county health leadership.'),
+
+  roleHead('Senior Research Data Manager and Evaluation Lead', '2021 – 2023'),
+  org('JOOUST and VLIR-UOS Regional Programme  ·  Kenya, Uganda, Rwanda'),
+  bullet('Agreed common variable definitions and quality rules with partners in three countries so their datasets could be pooled without hand reconciliation.'),
+  bullet('Supported randomised and quasi-experimental evaluations of education and livelihoods work, from analysis plan to partner reports.'),
+  bullet('Trained more than 30 enumerators and analysts to run the data pipelines themselves.'),
+
+  roleHead('Data Analyst and MEL Specialist', '2017 – 2021'),
+  org('LERIS Hub  ·  Kenya and Uganda'),
+  bullet('Set up indicators, data collection and reporting for health and livelihoods programmes, and the field quality checks that went with them; designed XLSForm instruments and trained enumerators.'),
+
+  roleHead('Data Systems Analyst', '2016 – 2017'),
+  org('Lake Region Community Development Initiative  ·  Western Kenya'),
+  bullet('Moved community project records from paper to mobile data collection (ODK, KoboToolbox) and set up routine reporting.'),
+
+  roleHead('Founder (part time, voluntary)', '2018 – present'),
+  org('GPAK Girls  ·  Homa Bay'),
+  lead('NGO supporting pregnant girls and teenage mothers aged 13 to 23 in western Kenya; registered with the NGOs Co-ordination Board in 2020.'),
+  bullet('Wrote the MEAL framework (2026), which counts a referral as complete only when the service is received and follows girls up at three months.'),
+  bullet('Drafted the safeguarding and PSEA policy and the financial management and internal controls policy.'),
+  bullet('Worked on the 2026 consultation with young mothers and mentors (survey of 36, focus group of 16, seven mentors) that shaped the next programme proposal.'),
+
+  section('Selected consultancies'),
+  kv('CMMB / Global Fund, 2024', 'PMTCT effectiveness study: protocol, statistical analysis plan, analysis and report.'),
+  kv('Dalberg / Medicines for Malaria Venture, 2024', 'RAS uptake study: quantitative and qualitative analysis and report.'),
+  kv('NEPHAK, 2023', 'Community health logistics dashboards and indicator definitions.'),
+
+  section('Education'),
+  roleHead('MSc Epidemiology and Biostatistics', 'expected 2026'),
+  org('Jaramogi Oginga Odinga University of Science and Technology (JOOUST)'),
+  lead('Thesis on financial determinants of hypertension and diabetes care in seven rural primary health facilities in Kisumu County; published in BMC Public Health (2026).'),
+  roleHead('BSc Statistics, Second Class Upper Division', '2016'),
+  org('University of Nairobi'),
+
+  section('Teaching'),
+  roleHead('Part-time lecturer, biostatistics and applied R', '2020 – present'),
+  org('JOOUST, Bondo'),
+
+  section('Publications and preprints'),
+  plain([run('ORCID 0009-0008-1501-601X', { color: MUTED, size: 17 })], 50),
+  plain([run('Amollo NW', { bold: true }), run(', Ogol J, Museve E, Owenga JA, Aduda DO, Onguru D (2026). Financial determinants of effective hypertension and diabetes care in rural primary health facilities in Kisumu, Kenya. '), run('BMC Public Health', { italics: true }), run(' 26:1275.')]),
+  plain([run('Amollo NW', { bold: true }), run(', Ogol J (2026). Insurance coverage, healthcare use, and outpatient payment among adults with disability in Kenya before the SHA transition. '), run('medRxiv', { italics: true }), run(' preprint.')]),
+  plain([run('Amollo NW', { bold: true }), run(', Hyera HF, Ouma OJ (2026). Health insurance coverage, affordability barriers, and treatment gaps among Kenyan adults with diagnosed hypertension or diabetes before the SHA transition. '), run('medRxiv', { italics: true }), run(' preprint.')]),
+  plain([run('Amollo N', { bold: true }), run(', Ogol J, Owenga JA (2026). Type 2 diabetes remission in sub-Saharan Africa: why pragmatic lifestyle trials are a health system priority. '), run('Qeios', { italics: true }), run(' preprint.')]),
+  plain([run('Ouma OJ, Omondi D, Museve E, Akinyi I, '), run('Amollo NW', { bold: true }), run(', et al. (2026). Addressing priority gaps in access and quality of NCD services in primary care settings in rural Kenya. '), run('BMC Primary Care', { italics: true }), run(' 27:192.')]),
+  plain([run('Mangale DI, Adhiambo H, Adagi PA, et al., '), run('Amollo NW', { bold: true }), run(', Odeny TA (2025). Characteristics and mortality risk among esophageal cancer patients with varied HIV status seeking care in western Kenya. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
+  plain([run('Odeny TA, Adhiambo HF, Mangale DI, et al., '), run('Amollo NW', { bold: true }), run(', Atieno D (2025). Survival disparities in cervical cancer patients with and without HIV at JOOTRH. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
+
+  section('Skills'),
+  kv('Statistics', 'R, Stata, Python; regression, survival analysis, causal forests, quasi-experimental designs, mixed methods'),
+  kv('Data', 'SQL (MySQL, PostgreSQL), REDCap, high-frequency checks, back-checks, data cleaning pipelines, Git'),
+  kv('Field collection', 'SurveyCTO, ODK, KoboToolbox, CommCare, XLSForm, DHIS2 / KHIS'),
+  kv('MEL', 'MEAL frameworks, indicator design, theory of change, safeguarding and data protection'),
+  kv('Reporting', 'Shiny, Streamlit, Quarto, Power BI, Tableau'),
+  kv('Certifications', 'M&E in Global Health and Economic Evaluation (University of Washington); Biomedical Research Ethics (CITI); Research Methodology (Johns Hopkins); AWS Cloud Practitioner; Google Data Analytics; Advanced R (DataCamp)'),
+  kv('Languages', 'English and Kiswahili (fluent), Dholuo (native)'),
+  plain([run('Referees available on request.', { italics: true, color: MUTED })], 0),
+];
+
+const doc = new Document({
+  creator: 'Nichodemus Werre Amollo',
+  title: 'Nichodemus Amollo CV',
+  styles: { default: { document: { run: { font: FONT, size: 19, color: INK }, paragraph: { spacing: { line: 245 } } } } },
+  numbering: { config: [{ reference: 'b', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 300, hanging: 220 } } } }] }] },
+  sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 850, bottom: 850, left: 1000, right: 1000 } } }, children }],
+});
+
+Packer.toBuffer(doc).then((b) => { fs.writeFileSync(process.argv[2], b); console.log('wrote', process.argv[2]); });

@@ -14,12 +14,12 @@ toc: false
   <div class="lx-hero-inner">
     <span class="section-eyebrow">Life</span>
     <h1 class="lx-hero-heading">Beyond data,<br><em>practice and purpose.</em></h1>
-    <p class="lx-hero-lead">The habits, values, and experiences that shape how I work and how I serve. Philosophy, farm life, physical discipline, and community building — each informing the other.</p>
+    <p class="lx-hero-lead">The habits, values, and experiences that shape how I work and how I serve. Philosophy, farm life, physical discipline, and community building, each informing the other.</p>
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════════
-     LIFE PILLARS — Card Grid
+     LIFE PILLARS: Card Grid
 ═══════════════════════════════════════════ -->
 <section class="lx-section reveal-on-scroll">
   <div class="lx-section-inner">
@@ -48,7 +48,7 @@ toc: false
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
         </div>
         <h3>Physical Discipline</h3>
-        <p>Strength training, running, and movement — the practice that keeps my mind stable and focused.</p>
+        <p>Strength training, running, and movement. It is the practice that keeps my mind stable and focused.</p>
         <span class="lx-pillar-arrow">Explore ↓</span>
       </a>
 
@@ -71,7 +71,7 @@ toc: false
 <section class="lx-quote-hero reveal-on-scroll">
   <div class="lx-quote-inner">
     <blockquote class="lx-quote-text">"He who has a <em>why</em> to live can bear almost any <em>how</em>."</blockquote>
-    <cite class="lx-quote-author">— Friedrich Nietzsche</cite>
+    <cite class="lx-quote-author">Friedrich Nietzsche</cite>
   </div>
 </section>
 
@@ -105,9 +105,9 @@ toc: false
         </div>
         <p>My spiritual life brings together multiple streams of wisdom that I see as complementary paths to integrity and inner peace.</p>
         <ul class="lx-practice-list">
-          <li>Ancestral reverence — connected to identity and heritage</li>
-          <li>Christian faith — compassion, service, and love</li>
-          <li>Buddhist morality — mindfulness, non-attachment, ethical presence</li>
+          <li>Ancestral reverence: connected to identity and heritage</li>
+          <li>Christian faith: compassion, service, and love</li>
+          <li>Buddhist morality: mindfulness, non-attachment, ethical presence</li>
         </ul>
       </article>
 
@@ -129,13 +129,13 @@ toc: false
 </section>
 
 <!-- ═══════════════════════════════════════════
-     FARM LIFE — Photo gallery with context
+     FARM LIFE: Photo gallery with context
 ═══════════════════════════════════════════ -->
 <section class="lx-section lx-section--dark" id="farm">
   <div class="lx-section-inner reveal-on-scroll">
     <span class="section-eyebrow light">Farm & Nature</span>
     <h2 class="section-h light">Where theory meets reality</h2>
-    <p class="section-sub light">The farm in Homa Bay is where analysis becomes lived experience. When I work on food systems, risk, and cash flow, I am writing from first-hand knowledge — not from distance.</p>
+    <p class="section-sub light">The farm in Homa Bay is where analysis becomes lived experience. When I work on food systems, risk, and cash flow, I am writing from first-hand knowledge, not from a distance.</p>
 
     <div class="gallery-grid" style="margin:2rem 0 0;">
       <div class="gal-item gal-large">
@@ -143,7 +143,7 @@ toc: false
           <img src="../img/foundation for water pan i started it and love this labour.jpeg"
                alt="Building foundations for the water pan project in Western Kenya"
                class="gal-img" onerror="this.remove()">
-          <div class="gal-overlay"><span class="gal-label">Water Pan — Western Kenya</span></div>
+          <div class="gal-overlay"><span class="gal-label">Water pan, western Kenya</span></div>
         </div>
       </div>
 
@@ -389,7 +389,7 @@ toc: false
 </section>
 
 <!-- ═══════════════════════════════════════════
-     DAILY RHYTHM — Timeline
+     DAILY RHYTHM: Timeline
 ═══════════════════════════════════════════ -->
 <section class="lx-section lx-section--dark">
   <div class="lx-section-inner reveal-on-scroll">

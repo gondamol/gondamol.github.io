@@ -1,6 +1,6 @@
 ---
 title: "Software"
-subtitle: "Public tools in planning — scoped to real research ops pain"
+subtitle: "Public tools in planning, scoped to real research ops pain"
 page-layout: article
 toc: false
 ---

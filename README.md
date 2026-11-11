@@ -1,6 +1,6 @@
 # Nic | Data
 
-Quarto + Quarto-rendered portfolio for Nichodemus Amollo — research data management, analytics engineering, and AI/system design from Nairobi, Kenya.
+Quarto + Quarto-rendered portfolio for Nichodemus Amollo: research data management, analytics engineering, and AI/system design from Nairobi, Kenya.
 
 ## What you find here
 
