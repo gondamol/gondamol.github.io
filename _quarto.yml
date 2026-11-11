@@ -7,6 +7,7 @@ project:
     - "projects/index.qmd"
     - "projects/health-financial-diaries/index.qmd"
     - "projects/rebuild-targeting/index.qmd"
+    - "projects/gpak-girls/index.qmd"
     - "projects/analytics-engineering/healthcare-readmission-risk/index.qmd"
     - "projects/data-engineering/etl-pipeline-architecture/index.qmd"
     - "projects/ai-applications/research-brief-generator/index.qmd"
@@ -30,7 +31,7 @@ project:
     - "tidy-tuesday/food-security.qmd"
     - "tidy-tuesday/financial-inclusion.qmd"
     - "tidy-tuesday/income-inequality-health.qmd"
-    # Curated writing only (KEEP set) — SEO career posts excluded from render/listing
+    # Curated writing only (KEEP set); SEO career posts excluded from render/listing
     - "posts/47-facility-decision-space-chronic-care/index.qmd"
     - "posts/kisumu-cancer-dashboard/index.qmd"
     - "posts/30-health-financial-diaries-explainer/index.qmd"
@@ -48,7 +49,7 @@ website:
   page-navigation: false
   title: "Nichodemus Amollo"
   site-url: "https://gondamol.github.io"
-  description: "Statistician and epidemiologist in Nairobi, Kenya. Research data systems for health and development programmes, and research on health financing and chronic care."
+  description: "Statistician and epidemiologist in Nairobi, Kenya. Programme and research data for health and development, MEL, and research on health financing and chronic care."
   favicon: "img/profile.jpeg"
 
   navbar:
@@ -80,7 +81,7 @@ website:
 
   page-footer:
     background: dark
-    left: "<span class='footer-title'>Nichodemus Amollo</span><span class='footer-meta'>Statistician and epidemiologist · Research data systems and health financing</span>"
+    left: "<span class='footer-title'>Nichodemus Amollo</span><span class='footer-meta'>Statistician and epidemiologist · Programme data, MEL and health financing</span>"
     center: "<a href='tel:+254725737867' class='footer-phone'>+254 725 737 867</a><span class='footer-meta'>Nairobi, Kenya · Open to remote and hybrid work</span>"
     right:
       - icon: github

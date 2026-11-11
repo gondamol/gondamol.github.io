@@ -8,7 +8,7 @@ categories: [Cancer Research, Data Management, KEMRI, Tableau, Public Health]
 
 On 26 November 2024, Kisumu County leadership launched a **cancer epidemiology dashboard** built on multi-year oncology records from Jaramogi Oginga Odinga Teaching and Referral Hospital (JOOTRH). I served as **Research Data Manager** under Principal Investigator **Dr. Thomas Odeny** (Washington University in St. Louis), with KEMRI and county partners.
 
-This note describes the data system and my role — not a product pitch.
+This note describes the data system and my part in it.
 
 ![Dashboard launch ceremony with county leadership and the research team](dashboard-launch.jpg)
 
@@ -90,8 +90,8 @@ Claims about “first in the region” are easy to overstate; what is defensible
 
 The November 2024 launch included county leadership (including Governor Anyang' Nyong'o), health officials, the PI, JOOTRH cancer leadership, and clinical staff. Coverage is public:
 
-1. [KEMRI — Innovative cancer dashboard unveiled](https://www.kemri.go.ke/innovative-cancer-dashboard-unveiled-totransform-cancer-care/)  
-2. [The Standard — Kisumu launches cancer dashboard](https://www.standardmedia.co.ke/counties/article/2001506798/kisumu-launches-innovative-cancer-dashboard-to-track-cancer-patients)
+1. [KEMRI: Innovative cancer dashboard unveiled](https://www.kemri.go.ke/innovative-cancer-dashboard-unveiled-totransform-cancer-care/)  
+2. [The Standard: Kisumu launches cancer dashboard](https://www.standardmedia.co.ke/counties/article/2001506798/kisumu-launches-innovative-cancer-dashboard-to-track-cancer-patients)
 
 ![Launch ceremony with stakeholders](launch-ceremony.jpg)
 
@@ -113,6 +113,6 @@ The November 2024 launch included county leadership (including Governor Anyang' 
 
 ## Related
 
-- [Projects — field delivery](../../projects/index.html)  
+- [Projects](../../projects/index.html)  
 - [Research](../../research/publications.html)  
 - [CV](../../cv/index.html)

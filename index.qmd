@@ -1,7 +1,7 @@
 ---
 title: ""
 pagetitle: "Nichodemus Amollo | Statistician and epidemiologist"
-description: "Statistician and epidemiologist in Nairobi. Research data systems at Georgetown gui²de East Africa; research on health financing and chronic care in Kenya."
+description: "Statistician and epidemiologist in Nairobi. Data Analyst at Georgetown gui²de East Africa, working on the Kenya HealthFin Diaries; research on health financing and chronic care; founder of GPAK Girls."
 page-layout: full
 title-block-banner: false
 toc: false
@@ -21,9 +21,9 @@ format:
   <div>
     <p class="s-intro__name" role="heading" aria-level="1">Nichodemus Amollo</p>
     <p class="s-intro__role">Statistician and epidemiologist · Nairobi, Kenya</p>
-    <p class="s-lede">I build the research data systems that health and development programmes depend on, and I study how health financing shapes chronic care in Kenya.</p>
-    <p>I am a Data Analyst at <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">Georgetown University's gui²de</a> in East Africa. My research looks at insurance coverage, facility financing and treatment gaps for people living with hypertension, diabetes and disability, with a focus on Kenya's move from NHIF to the Social Health Authority.</p>
-    <p>I also founded <a href="https://www.gpakgirls.org/team">GPAK Girls</a>, a Homa Bay organisation that supports adolescent mothers and pregnant girls in western Kenya.</p>
+    <p class="s-lede">I work on the data side of health and development programmes: the questionnaires, the checks that run while data is still coming in, and the analysis and tools people use to decide what to do next.</p>
+    <p>I'm a Data Analyst at <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">Georgetown University's gui²de</a> in East Africa. Most of my time goes to the Kenya HealthFin Diaries with FSD Kenya and Ekko Insights, where field researchers visit the same households every couple of weeks and record how they pay for health care. I also built the caseworker app for IRC's Re:BUiLD cash-plus targeting work.</p>
+    <p>Outside gui²de I research how Kenya pays for hypertension and diabetes care, and I founded <a href="https://www.gpakgirls.org/team">GPAK Girls</a>, an NGO in Homa Bay that works with teenage mothers. There I do the monitoring and evaluation, the data systems and a good share of the proposal writing.</p>
     <ul class="s-links" aria-label="Contact and profiles">
       <li><a href="mailto:nichodemuswerre@gmail.com">Email</a></li>
       <li><a href="cv/index.html">CV</a></li>
@@ -35,19 +35,56 @@ format:
   <img class="s-intro__photo" src="img/new profile pic.jpeg" alt="Portrait of Nichodemus Amollo">
 </section>
 
-<section class="s-section" aria-labelledby="news-h">
-  <h2 class="s-label" id="news-h">News</h2>
-  <ul class="s-news">
-    <li><time datetime="2026-09">Sep 2026</time><span>New preprint on <a href="https://doi.org/10.64898/2026.09.20.26363504">insurance, healthcare use and outpatient payment among adults with disability in Kenya</a> before the SHA transition (<em>medRxiv</em>).</span></li>
-    <li><time datetime="2026-09">Sep 2026</time><span>New preprint arguing that <a href="https://doi.org/10.32388/GDWWI3">pragmatic lifestyle trials for type 2 diabetes remission</a> are a health system priority in sub-Saharan Africa (<em>Qeios</em>).</span></li>
-    <li><time datetime="2026-05">May 2026</time><span>New preprint on <a href="https://doi.org/10.64898/2026.05.14.26353157">insurance coverage and treatment gaps among Kenyan adults with diagnosed hypertension or diabetes</a> (<em>medRxiv</em>).</span></li>
-    <li><time datetime="2026-04">Apr 2026</time><span>Co-authored paper on <a href="https://doi.org/10.1186/s12875-026-03295-5">participatory design of NCD services in rural Kenya</a> published in <em>BMC Primary Care</em>.</span></li>
-    <li><time datetime="2026-03">Mar 2026</time><span>First-author paper on <a href="https://doi.org/10.1186/s12889-026-26963-8">financing hypertension and diabetes care in rural Kisumu</a> published in <em>BMC Public Health</em>.</span></li>
+<section class="s-section" aria-labelledby="work-h">
+  <h2 class="s-label" id="work-h">Work</h2>
+  <ul class="s-work">
+    <li>
+      <a class="s-work__row" href="projects/health-financial-diaries/index.html">
+        <img class="s-work__thumb" src="img/diaries/field-team-performance-dashboard.png" alt="" loading="lazy">
+        <div>
+          <p class="s-work__title">Kenya HealthFin Diaries</p>
+          <p class="s-work__meta">Georgetown gui²de · FSD Kenya · Ekko Insights</p>
+          <p class="s-work__desc">A household panel in nine counties. I run the data checks for each form, the weekly correction cycle with field researchers, the exports the team analyses from, and the monthly scoring that picks the RA of the month.</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="s-work__row" href="projects/gpak-girls/index.html">
+        <img class="s-work__thumb" src="img/gpak/gpak_logo_mark_color.svg" alt="" loading="lazy" style="object-fit:contain;padding:1.2rem;background:#fff;">
+        <div>
+          <p class="s-work__title">MEAL for a small NGO</p>
+          <p class="s-work__meta">GPAK Girls · Homa Bay</p>
+          <p class="s-work__desc">A monitoring framework where a referral only counts once the girl actually got the service, and a consultation with 36 young mothers, a focus group and the mentors that shaped GPAK's next programme.</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="s-work__row" href="projects/rebuild-targeting/index.html">
+        <img class="s-work__thumb" src="img/rebuild/rebuild-targeting-02.png" alt="" loading="lazy">
+        <div>
+          <p class="s-work__title">Cash-plus targeting app</p>
+          <p class="s-work__meta">IRC Re:BUiLD · Georgetown gui²de</p>
+          <p class="s-work__desc">A Shiny app that takes gui²de's causal forest estimates for 6,260 participants and tells a caseworker whether adding the networking component is worth its cost for one person.</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="s-work__row" href="posts/kisumu-cancer-dashboard/index.html">
+        <img class="s-work__thumb" src="img/with kisumu health team and professor nyongo during lauch of kisumu cancer dashboard .jpeg" alt="" loading="lazy">
+        <div>
+          <p class="s-work__title">Kisumu cancer dashboard</p>
+          <p class="s-work__meta">KEMRI · Oncology</p>
+          <p class="s-work__desc">REDCap registry design, data cleaning and survival analysis for the county cancer dashboard, launched with Kisumu health leadership.</p>
+        </div>
+      </a>
+    </li>
   </ul>
+  <p class="s-more"><a href="projects/index.html">All projects →</a></p>
 </section>
 
 <section class="s-section" aria-labelledby="research-h">
-  <h2 class="s-label" id="research-h">Selected research</h2>
+  <h2 class="s-label" id="research-h">Research</h2>
+  <p>My research asks why people with hypertension, diabetes or a disability in Kenya still pay out of pocket or go without care, and what changes as the country moves from NHIF to the Social Health Authority.</p>
   <ol class="s-pubs">
     <li class="s-pub">
       <p class="s-pub__title"><a href="https://doi.org/10.1186/s12889-026-26963-8">Financial determinants of effective hypertension and diabetes care in rural primary health facilities in Kisumu, Kenya: a mixed-methods study</a></p>
@@ -68,56 +105,30 @@ format:
   <p class="s-more"><a href="research/publications.html">All publications and summaries →</a></p>
 </section>
 
-<section class="s-section" aria-labelledby="work-h">
-  <h2 class="s-label" id="work-h">Selected work</h2>
-  <ul class="s-work">
-    <li>
-      <a class="s-work__row" href="projects/health-financial-diaries/index.html">
-        <img class="s-work__thumb" src="img/diaries/field-team-performance-dashboard.png" alt="" loading="lazy">
-        <div>
-          <p class="s-work__title">Health financial diaries data system</p>
-          <p class="s-work__meta">Georgetown gui²de · FSD Kenya</p>
-          <p class="s-work__desc">Data architecture for a 300-household, twelve-month diaries panel: automated high-frequency checks, an RA leaderboard and a live issues app that supervisors used during collection.</p>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="s-work__row" href="projects/rebuild-targeting/index.html">
-        <img class="s-work__thumb" src="img/rebuild/rebuild-targeting-02.png" alt="" loading="lazy">
-        <div>
-          <p class="s-work__title">Cash-plus targeting recommender</p>
-          <p class="s-work__meta">IRC Re:BUiLD · Georgetown gui²de</p>
-          <p class="s-work__desc">A Shiny app that turns gui²de's causal forest models over 6,260 participants into a recommendation caseworkers can read, with the cost reasoning attached.</p>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="s-work__row" href="posts/kisumu-cancer-dashboard/index.html">
-        <img class="s-work__thumb" src="img/with kisumu health team and professor nyongo during lauch of kisumu cancer dashboard .jpeg" alt="" loading="lazy">
-        <div>
-          <p class="s-work__title">Kisumu cancer surveillance dashboard</p>
-          <p class="s-work__meta">KEMRI · Oncology</p>
-          <p class="s-work__desc">REDCap registry design, quality control and survival analysis behind a county-facing cancer dashboard, launched with Kisumu health leadership.</p>
-        </div>
-      </a>
-    </li>
+<section class="s-section" aria-labelledby="news-h">
+  <h2 class="s-label" id="news-h">Recent</h2>
+  <ul class="s-news">
+    <li><time datetime="2026-09">Sep 2026</time><span>Preprint on <a href="https://doi.org/10.64898/2026.09.20.26363504">insurance, healthcare use and outpatient payment among adults with disability in Kenya</a> (<em>medRxiv</em>).</span></li>
+    <li><time datetime="2026-09">Sep 2026</time><span>Preprint arguing for <a href="https://doi.org/10.32388/GDWWI3">pragmatic lifestyle trials for type 2 diabetes remission</a> in sub-Saharan Africa (<em>Qeios</em>).</span></li>
+    <li><time datetime="2026-05">May 2026</time><span>Preprint on <a href="https://doi.org/10.64898/2026.05.14.26353157">insurance coverage and treatment gaps among Kenyan adults with hypertension or diabetes</a> (<em>medRxiv</em>).</span></li>
+    <li><time datetime="2026-04">Apr 2026</time><span>Co-authored paper on <a href="https://doi.org/10.1186/s12875-026-03295-5">NCD services in rural Kenyan primary care</a> in <em>BMC Primary Care</em>.</span></li>
+    <li><time datetime="2026-03">Mar 2026</time><span>First-author paper on <a href="https://doi.org/10.1186/s12889-026-26963-8">financing hypertension and diabetes care in rural Kisumu</a> in <em>BMC Public Health</em>.</span></li>
   </ul>
-  <p class="s-more"><a href="projects/index.html">All projects →</a></p>
 </section>
 
 <section class="s-section" aria-labelledby="writing-h">
   <h2 class="s-label" id="writing-h">Writing</h2>
   <ul class="s-list">
     <li><a href="posts/47-facility-decision-space-chronic-care/index.html">When clinics can diagnose but cannot buy medicines</a><span class="s-list__meta">What the BMC Public Health paper means for chronic care budgets</span></li>
-    <li><a href="posts/30-health-financial-diaries-explainer/index.html">The systems behind a year of health financial diaries</a><span class="s-list__meta">Quality checks and live field apps on a streaming study database</span></li>
-    <li><a href="posts/48-from-field-to-model/index.html">From field to model</a><span class="s-list__meta">Why domain knowledge still decides whether a targeting model is useful</span></li>
+    <li><a href="posts/30-health-financial-diaries-explainer/index.html">The systems behind a year of health financial diaries</a><span class="s-list__meta">How the checks and field tools fit together</span></li>
+    <li><a href="posts/48-from-field-to-model/index.html">From field to model</a><span class="s-list__meta">Why knowing the programme still decides whether a targeting model is any use</span></li>
   </ul>
   <p class="s-more"><a href="blogs/index.html">All writing →</a></p>
 </section>
 
 <section class="s-section" aria-labelledby="contact-h">
   <h2 class="s-label" id="contact-h">Contact</h2>
-  <p>I am open to research collaborations on health financing and chronic care, and to roles leading research data systems for health and development programmes. The best way to reach me is <a href="mailto:nichodemuswerre@gmail.com">nichodemuswerre@gmail.com</a>.</p>
+  <p>I'm interested in MEL, impact measurement and research data roles with health and development programmes in East Africa, and in research collaborations on health financing and chronic care. Email me at <a href="mailto:nichodemuswerre@gmail.com">nichodemuswerre@gmail.com</a>.</p>
 </section>
 
 </main>

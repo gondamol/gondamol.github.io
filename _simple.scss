@@ -346,6 +346,13 @@
   display: block;
 }
 
+.s-figure--shot img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--border);
+}
+
 .s-figure figcaption {
   text-align: left;
   margin-top: 0.5rem;

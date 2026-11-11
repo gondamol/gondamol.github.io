@@ -1,5 +1,7 @@
 ---
 title: ""
+pagetitle: "Projects | Nichodemus Amollo"
+description: "Field data systems, MEAL and research work by Nichodemus Amollo: Kenya HealthFin Diaries, GPAK Girls, IRC Re:BUiLD targeting and the Kisumu cancer dashboard."
 page-layout: full
 toc: false
 execute:
@@ -12,326 +14,80 @@ format:
 ---
 
 ```{=html}
-<div class="section-pad">
-<div class="section-inner">
-  <span class="section-eyebrow">Portfolio</span>
-  <h1 class="section-h" style="font-size:clamp(2.4rem,4vw,3.4rem);margin-top:0.5rem;margin-bottom:0.8rem;">
-    Selected work
-  </h1>
-  <p class="section-sub">
-    Field delivery and original research first. Methods-lab demos are labeled and kept secondary —
-    they never outrank programme systems you can open and inspect.
-  </p>
+<main class="s-page">
 
-  <div class="proj-filters" role="tablist" aria-label="Filter projects by type" style="margin-bottom:3rem;">
-    <button class="proj-filter active" data-filter="all" role="tab" aria-selected="true">All</button>
-    <button class="proj-filter" data-filter="delivery" role="tab" aria-selected="false">Field delivery</button>
-    <button class="proj-filter" data-filter="research" role="tab" aria-selected="false">Research</button>
-    <button class="proj-filter" data-filter="lab" role="tab" aria-selected="false">Methods lab</button>
-  </div>
+<header>
+  <p class="s-title" role="heading" aria-level="1">Projects</p>
+  <p class="s-lede">Work done for real programmes comes first. Practice projects on public or synthetic data are at the bottom, labelled as such.</p>
+</header>
 
-  <!-- ─── FIELD DELIVERY ───────────────── -->
-  <div class="proj-section-header" style="margin-bottom:1.2rem;">
-    <span class="section-eyebrow" style="margin-bottom:0;">Field delivery &amp; programme systems</span>
-  </div>
-  <div class="project-grid allProjects" style="margin-bottom:5rem;">
-
-    <a href="health-financial-diaries/index.html" class="proj-card proj-featured" data-category="delivery">
-      <div class="proj-thumb" style="background:#0f1f18;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-        <img src="../img/diaries/field-team-performance-dashboard.png"
-             alt="RA performance dashboard for health financial diaries"
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;"
-             onerror="this.remove()">
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#7fbf7f;">Georgetown gui2de · Health financial diaries</p>
-        <h3 class="proj-title">Diaries systems: 300 households, one year</h3>
-        <p class="proj-desc">HFCs, automated quality workflows, an RA leaderboard, and a fuel/issues app that aggregated field problems in real time as data streamed into the study database.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>HFC</span><span>Streamlit</span><span>Live ops apps</span><span>300 HH</span></span>
-          <span class="proj-arrow">Open case study →</span>
+<section class="s-section" aria-labelledby="field-h">
+  <h2 class="s-label" id="field-h">Programmes and studies</h2>
+  <ul class="s-work">
+    <li>
+      <a class="s-work__row" href="health-financial-diaries/index.html">
+        <img class="s-work__thumb" src="../img/diaries/field-team-performance-dashboard.png" alt="" loading="lazy">
+        <div>
+          <p class="s-work__title">Kenya HealthFin Diaries</p>
+          <p class="s-work__meta">Georgetown gui²de · FSD Kenya · Ekko Insights · 2025 to now</p>
+          <p class="s-work__desc">Checks for each questionnaire form, a weekly correction cycle with the field team, faster exports from the study database, and a monthly score for every RA.</p>
         </div>
-      </div>
-    </a>
-
-    <a href="rebuild-targeting/index.html" class="proj-card proj-half" data-category="delivery">
-      <div class="proj-thumb" style="background:#1a2030;height:180px;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-        <img src="../img/rebuild/rebuild-targeting-02.png"
-             alt="Re:BUiLD targeting app hero"
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;"
-             onerror="this.remove()">
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#8cb5d9;">Application · IRC Re:BUiLD · gui2de</p>
-        <h3 class="proj-title">Cash-plus targeting recommender</h3>
-        <p class="proj-desc">Shiny decision-support for IRC field teams. Application layer from causal forest targeting models — Cash vs Cash + Network with cost-aware rationale. Live app.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>Shiny</span><span>Causal forest</span><span>6,260 participants</span></span>
-          <span class="proj-arrow">Case study &amp; live app →</span>
+      </a>
+    </li>
+    <li>
+      <a class="s-work__row" href="gpak-girls/index.html">
+        <img class="s-work__thumb" src="../img/gpak/gpak_logo_mark_color.svg" alt="" loading="lazy" style="object-fit:contain;padding:1.2rem;background:#fff;">
+        <div>
+          <p class="s-work__title">MEAL for a small NGO</p>
+          <p class="s-work__meta">GPAK Girls · Homa Bay · 2026</p>
+          <p class="s-work__desc">A MEAL framework that counts services received rather than referrals made, a consultation with young mothers and mentors, and the safeguarding and finance policies that go with it.</p>
         </div>
-      </div>
-    </a>
-
-    <a href="../posts/kisumu-cancer-dashboard/index.html" class="proj-card proj-half" data-category="delivery">
-      <div class="proj-thumb" style="background:#2a1a1a;height:180px;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff0d;"></div>
-        <img src="../img/with kisumu health team and professor nyongo during lauch of kisumu cancer dashboard .jpeg"
-             alt="Kisumu cancer dashboard launch"
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.55;"
-             onerror="this.remove()">
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#e07f7f;">KEMRI · Oncology data systems</p>
-        <h3 class="proj-title">Kisumu cancer surveillance dashboard</h3>
-        <p class="proj-desc">Research data management for multi-year oncology records: REDCap architecture, quality systems, survival analysis, and a county-facing dashboard launched with local leadership.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>REDCap</span><span>Survival analysis</span><span>Tableau</span></span>
-          <span class="proj-arrow">Read delivery story →</span>
+      </a>
+    </li>
+    <li>
+      <a class="s-work__row" href="rebuild-targeting/index.html">
+        <img class="s-work__thumb" src="../img/rebuild/rebuild-targeting-02.png" alt="" loading="lazy">
+        <div>
+          <p class="s-work__title">Cash-plus targeting app</p>
+          <p class="s-work__meta">IRC Re:BUiLD · Georgetown gui²de · 2026</p>
+          <p class="s-work__desc">Shiny app on top of a causal forest fitted to 6,260 participants. A caseworker enters one person's details and sees the estimated gain from adding networking support, set against its cost.</p>
         </div>
-      </div>
-    </a>
-
-  </div>
-
-  <!-- ─── RESEARCH ────────────────────── -->
-  <div class="proj-section-header" style="margin-bottom:1.2rem;">
-    <span class="section-eyebrow" style="margin-bottom:0;">Research &amp; evidence</span>
-  </div>
-  <div class="project-grid allProjects" style="margin-bottom:5rem;">
-
-    <a href="../research/thesis.html" class="proj-card proj-featured" data-category="research">
-      <div class="proj-thumb" style="background:#1a2e1a;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-        <img src="../img/ncd manuscript.png"
-             alt="NCD financing manuscript"
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.45;"
-             onerror="this.remove()">
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#7fbf7f;">MSc research · BMC Public Health 2026</p>
-        <h3 class="proj-title">Financial determinants of NCD care in rural primary facilities</h3>
-        <p class="proj-desc">Mixed-methods study across seven public primary care facilities in Seme Sub-County: facility decision space, stockouts, and financing architecture for hypertension and diabetes care.</p>
-
-        <div class="proj-thesis-plot" aria-label="Manuscript facility findings plot">
-          <p class="proj-thesis-plot-title">Manuscript data snapshot from 7 facilities</p>
-          <div class="proj-thesis-bars">
-            <div class="proj-thesis-bar" data-value="85.7">
-              <div class="proj-thesis-head">
-                <span class="proj-thesis-label">Frequent medicine stockouts</span>
-                <span class="proj-thesis-value">85.7%</span>
-              </div>
-              <div class="proj-thesis-track"><span class="proj-thesis-fill"></span></div>
-            </div>
-            <div class="proj-thesis-bar" data-value="100">
-              <div class="proj-thesis-head">
-                <span class="proj-thesis-label">Facilities without direct spending autonomy</span>
-                <span class="proj-thesis-value">100%</span>
-              </div>
-              <div class="proj-thesis-track"><span class="proj-thesis-fill"></span></div>
-            </div>
-            <div class="proj-thesis-bar" data-value="28.6">
-              <div class="proj-thesis-head">
-                <span class="proj-thesis-label">Facilities receiving direct county funding</span>
-                <span class="proj-thesis-value">28.6%</span>
-              </div>
-              <div class="proj-thesis-track"><span class="proj-thesis-fill"></span></div>
-            </div>
-            <div class="proj-thesis-bar" data-value="0">
-              <div class="proj-thesis-head">
-                <span class="proj-thesis-label">Facilities with dedicated NCD budget line</span>
-                <span class="proj-thesis-value">0%</span>
-              </div>
-              <div class="proj-thesis-track"><span class="proj-thesis-fill"></span></div>
-            </div>
-          </div>
+      </a>
+    </li>
+    <li>
+      <a class="s-work__row" href="../posts/kisumu-cancer-dashboard/index.html">
+        <img class="s-work__thumb" src="../img/with kisumu health team and professor nyongo during lauch of kisumu cancer dashboard .jpeg" alt="" loading="lazy">
+        <div>
+          <p class="s-work__title">Kisumu cancer dashboard</p>
+          <p class="s-work__meta">KEMRI · 2023 to 2025</p>
+          <p class="s-work__desc">REDCap registry design, cleaning of years of oncology records, survival analysis by HIV status, and a county dashboard launched with Kisumu health leadership.</p>
         </div>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>First author</span><span>Mixed methods</span><span>Health financing</span></span>
-          <span class="proj-arrow">Read thesis →</span>
-        </div>
-      </div>
-    </a>
+      </a>
+    </li>
+  </ul>
+</section>
 
-    <a href="case-studies/ncd-financing-impact/index.html" class="proj-card proj-half" data-category="research">
-      <div class="proj-thumb" style="background:#1c2c1d;height:180px;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#7fbf7f;">Operations framing · Health financing</p>
-        <h3 class="proj-title">NCD financing as an operations problem</h3>
-        <p class="proj-desc">Reframes the Kisumu chronic-care financing work for strategy and operations audiences: bottlenecks, levers, and scenario logic.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>Case study</span><span>Scenario model</span></span>
-          <span class="proj-arrow">Open →</span>
-        </div>
-      </div>
-    </a>
+<section class="s-section" aria-labelledby="research-h">
+  <h2 class="s-label" id="research-h">Research</h2>
+  <ul class="s-list">
+    <li><a href="../research/thesis.html">Financial determinants of NCD care in rural primary facilities</a><span class="s-list__meta">MSc thesis, published in BMC Public Health (2026). Seven facilities in Seme Sub-County: none had a budget line for NCDs and none could spend directly.</span></li>
+    <li><a href="case-studies/ncd-financing-impact/index.html">NCD financing as an operations problem</a><span class="s-list__meta">The same study written for programme and operations readers, with a simple scenario model.</span></li>
+    <li><a href="../posts/47-facility-decision-space-chronic-care/index.html">When clinics can diagnose but cannot buy medicines</a><span class="s-list__meta">Short essay on what the paper means for county budgets.</span></li>
+    <li><a href="../research/publications.html">All publications</a><span class="s-list__meta">Papers and preprints on insurance, disability, hypertension and diabetes in Kenya.</span></li>
+  </ul>
+</section>
 
-    <a href="../posts/47-facility-decision-space-chronic-care/index.html" class="proj-card proj-half" data-category="research">
-      <div class="proj-thumb" style="background:#1e2a1e;height:180px;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff0d;"></div>
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#7fbf7f;">Public essay · Health systems</p>
-        <h3 class="proj-title">When clinics can diagnose but cannot buy medicines</h3>
-        <p class="proj-desc">Plain-language argument from the BMC paper: budgets, approval chains, and facility decision space.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>Essay</span><span>Policy translation</span></span>
-          <span class="proj-arrow">Read essay →</span>
-        </div>
-      </div>
-    </a>
+<section class="s-section" aria-labelledby="practice-h">
+  <h2 class="s-label" id="practice-h">Practice projects</h2>
+  <p class="s-muted">Built on public or synthetic data to try out methods and tools. None of these is a deployed programme system.</p>
+  <ul class="s-list">
+    <li><a href="customer-intelligence/index.html">Customer intelligence on a public retail ledger</a><span class="s-list__meta">Python, DuckDB and scikit-learn on 1.07 million invoice lines from the UCI Online Retail II dataset, with a Streamlit dashboard.</span></li>
+    <li><a href="data-engineering/etl-pipeline-architecture/index.html">ETL pipeline for survey and facility data</a><span class="s-list__meta">How raw extracts move into validated reporting tables in R.</span></li>
+    <li><a href="analytics-engineering/healthcare-readmission-risk/index.html">Readmission risk model</a><span class="s-list__meta">Feature design and validation on synthetic discharge data.</span></li>
+    <li><a href="dashboards/health-financing-real-time/index.html">Health financing KPI dashboard</a><span class="s-list__meta">Shiny mock-up for reimbursement delays and stockout risk, with made-up data.</span></li>
+    <li><a href="ai-applications/research-brief-generator/index.html">Research brief generator</a><span class="s-list__meta">Turns long research documents into short briefs with a fixed structure, using an LLM.</span></li>
+  </ul>
+</section>
 
-  </div>
-
-  <!-- ─── METHODS LAB ───────────────── -->
-  <div class="proj-section-header" style="margin-bottom:1.2rem;">
-    <span class="section-eyebrow" style="margin-bottom:0;">Methods lab</span>
-  </div>
-  <p class="section-sub" style="margin-top:-0.5rem;margin-bottom:1.5rem;">
-    Labeled demonstrations and tooling samples. Useful for methods conversation — not primary programme evidence.
-  </p>
-  <div class="project-grid allProjects" style="margin-bottom:2rem;">
-
-    <a href="data-engineering/etl-pipeline-architecture/index.html" class="proj-card proj-half" data-category="lab">
-      <div class="proj-thumb" style="background:#162233;height:180px;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#8cb5d9;">Demonstration · ETL</p>
-        <h3 class="proj-title">ETL pipeline architecture</h3>
-        <p class="proj-desc">How raw survey and facility extracts move into validated reporting layers with reproducible R workflows and QA rules.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>Demo</span><span>R</span><span>Validation</span></span>
-          <span class="proj-arrow">Open →</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="customer-intelligence/index.html" class="proj-card proj-featured" data-category="lab">
-      <div class="proj-thumb" style="background:#101820;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-        <img src="../img/customer-intelligence/05-decision-support.png"
-             alt="Decision support screen showing a customer's evidence, the rule that fired, and the suggested action"
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0.92;"
-             onerror="this.remove()">
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#8cb5d9;">Live dashboard · Real open data (UCI, CC BY 4.0)</p>
-        <h3 class="proj-title">Customer intelligence &amp; decision analytics</h3>
-        <p class="proj-desc">An end-to-end analytics product on a real, openly published transaction ledger — 1.07m invoice lines from a UK giftware wholesaler. Real data quality defects, seasonally-aligned experimental design, cross-validated models, a recommender that beats its baseline, and a decision engine that stops at a suggested action with its reasoning attached.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>Python</span><span>DuckDB &amp; SQL</span><span>scikit-learn</span><span>Streamlit</span><span>1.07m rows</span></span>
-          <span class="proj-arrow">Case study &amp; live dashboard →</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="analytics-engineering/healthcare-readmission-risk/index.html" class="proj-card proj-half" data-category="lab">
-      <div class="proj-thumb" style="background:#111a24;height:180px;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#8cb5d9;">Demonstration · Predictive workflow</p>
-        <h3 class="proj-title">Healthcare readmission risk (synthetic)</h3>
-        <p class="proj-desc">Portfolio demonstration of feature design, validation, and operational scoring on synthetic discharge data — not a deployed clinical product.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>Demo</span><span>XGBoost</span><span>Synthetic data</span></span>
-          <span class="proj-arrow">Open →</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="ai-applications/research-brief-generator/index.html" class="proj-card proj-half" data-category="lab">
-      <div class="proj-thumb" style="background:#1a2030;height:180px;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#8cb5d9;">Demonstration · LLM workflow</p>
-        <h3 class="proj-title">Research brief generator</h3>
-        <p class="proj-desc">Structured workflow for turning long-form research inputs into implementation-style briefs with a consistent schema.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>Demo</span><span>Python</span><span>LLM</span></span>
-          <span class="proj-arrow">Open →</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="dashboards/health-financing-real-time/index.html" class="proj-card proj-half" data-category="lab">
-      <div class="proj-thumb" style="background:#15251d;height:180px;">
-        <div class="proj-thumb-pattern" style="--dot:#ffffff10;"></div>
-      </div>
-      <div class="proj-body">
-        <p class="proj-domain" style="color:#8cb5d9;">Demonstration · Dashboard concept</p>
-        <h3 class="proj-title">Health financing KPI dashboard (synthetic)</h3>
-        <p class="proj-desc">Shiny concept for reimbursement lag, stockout risk, and facility priorities — illustrative data only.</p>
-        <div class="proj-footer">
-          <span class="proj-tags"><span>Demo</span><span>Shiny</span><span>KPIs</span></span>
-          <span class="proj-arrow">Open →</span>
-        </div>
-      </div>
-    </a>
-
-  </div>
-
-</div>
-</div>
-
-<script>
-(function() {
-  var filters = document.querySelectorAll('.proj-filter');
-  var cards = document.querySelectorAll('.allProjects .proj-card');
-  var chartFills = document.querySelectorAll('.proj-thesis-fill');
-
-  function animateThesisPlot() {
-    chartFills.forEach(function(fill) {
-      var parent = fill.closest('.proj-thesis-bar');
-      if (!parent) return;
-      var value = Number(parent.dataset.value || 0);
-      fill.style.width = Math.max(0, Math.min(100, value)) + '%';
-    });
-  }
-
-  if (chartFills.length) {
-    if ('IntersectionObserver' in window) {
-      var chart = document.querySelector('.proj-thesis-plot');
-      if (chart) {
-        var seen = false;
-        var observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting && !seen) {
-              seen = true;
-              animateThesisPlot();
-            }
-          });
-        }, {threshold: 0.25});
-        observer.observe(chart);
-      } else {
-        animateThesisPlot();
-      }
-    } else {
-      animateThesisPlot();
-    }
-  }
-
-  filters.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      filters.forEach(function(b) {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      this.classList.add('active');
-      this.setAttribute('aria-selected', 'true');
-      var f = this.getAttribute('data-filter');
-      cards.forEach(function(card) {
-        var cat = card.getAttribute('data-category') || '';
-        var show = (f === 'all') || (cat === f);
-        card.style.display = show ? '' : 'none';
-      });
-    });
-  });
-})();
-</script>
+</main>
 ```

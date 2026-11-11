@@ -19,31 +19,33 @@ format:
 <header class="s-intro">
   <div>
     <p class="s-title" role="heading" aria-level="1">About</p>
-    <p class="s-lede">I grew up near Lake Victoria in Homa Bay, western Kenya, where I learned to pay attention: to the weather, to the lake, to what people say and what they don't. That instinct has served me well in data work.</p>
+    <p class="s-lede">I grew up near Lake Victoria in Homa Bay, western Kenya. I studied statistics at the University of Nairobi and have worked with programme and research data since 2016.</p>
   </div>
   <img class="s-intro__photo" src="../img/new profile pic.jpeg" alt="Portrait of Nichodemus Amollo">
 </header>
 
-<p>At KEMRI I managed oncology data, and it taught me something no methods course quite captures: data quality is a moral act. Every row is a person waiting for a diagnosis. That sense of responsibility has travelled with me into every job since.</p>
+<p>My first job was with a community development organisation in western Kenya, moving project records off paper and onto phones. Later I ran monitoring systems for health and livelihoods programmes at LERIS Hub, and coordinated data across Kenya, Uganda and Rwanda for a JOOUST and VLIR-UOS programme, mostly remotely during COVID-19.</p>
 
-<p>Over eight years I have worked across the whole research lifecycle: designing digital survey tools for communities without internet, building the databases that receive the data, running high-frequency quality systems, leading field teams across three countries, and delivering reports and apps that programme teams actually use. Today I am a Data Analyst at <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">Georgetown University's gui²de</a> in East Africa, where I build the data systems for studies including the Kenya HealthFin Diaries with FSD Kenya and the Re:BUiLD cash-plus targeting app for IRC.</p>
+<p>At KEMRI I managed oncology data in Kisumu. Every row in that registry was a patient, often one still waiting on a diagnosis or a treatment decision, and a missing date or a duplicate record had consequences for real people. I still think about data quality that way.</p>
 
-<p>I hold a BSc in Statistics from the University of Nairobi and am completing an MSc in Epidemiology and Biostatistics at JOOUST, where I also lecture part time. My research is on health financing and chronic care in Kenya; you can read it on the <a href="../research/publications.html">research page</a>.</p>
+<p>Today I'm a Data Analyst at <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">Georgetown University's gui²de</a> in East Africa. I spend most of my time on the <a href="../projects/health-financial-diaries/index.html">Kenya HealthFin Diaries</a> with FSD Kenya and Ekko Insights, and I built the <a href="../projects/rebuild-targeting/index.html">Re:BUiLD targeting app</a> for IRC.</p>
 
-<p>What makes me useful is that I can work at both ends. I can sit with a community health worker and explain why data completeness matters, then walk into a boardroom, or ship a caseworker tool, so that findings and models become decisions.</p>
+<p>I'm finishing an MSc in Epidemiology and Biostatistics at JOOUST, where I also teach biostatistics part time. My thesis became a <a href="https://doi.org/10.1186/s12889-026-26963-8">paper in <em>BMC Public Health</em></a> on why rural clinics in Kisumu can diagnose hypertension and diabetes but often can't buy the medicines. More is on the <a href="../research/publications.html">research page</a>.</p>
+
+<p>The part of the work I like most is the handover: sitting with a field team to explain why a check exists, or showing a programme manager what the numbers mean for next month's plan.</p>
 
 <section class="s-section" aria-labelledby="gpak-h">
   <h2 class="s-label" id="gpak-h">GPAK Girls</h2>
-  <p>In 2018, while serving as a volunteer local missionary with CGEC, I travelled from homestead to homestead in western Kenya and kept meeting girls whose problems the policies on paper had supposedly solved. I started paying for what I could out of my own earnings. That became <a href="https://www.gpakgirls.org/team">Girl Pride Africa Kenya (GPAK Girls)</a>.</p>
+  <p>In 2018, while serving as a volunteer local missionary with CGEC, I travelled from homestead to homestead in western Kenya and kept meeting girls whose problems the policies on paper had supposedly solved. I started paying what I could from my own salary. That became <a href="https://www.gpakgirls.org/team">Girl Pride Africa Kenya (GPAK Girls)</a>.</p>
   <p>From 2018 to 2020 it ran largely on personal contributions while we built the structure needed to operate legally. LARCOD became our first partner organisation, and GPAK Girls was registered with the NGOs Co-ordination Board of Kenya in April 2020. Based in Homa Bay, it supports adolescent mothers and pregnant girls through psychosocial and mental health support, health referrals, education, livelihoods and family strengthening.</p>
-  <p>A Director and programme team now run the organisation day to day. I contribute part time on data, technology, monitoring and evaluation, leadership and fundraising.</p>
+  <p>A Director and programme team now run it day to day. I help part time with monitoring and evaluation, data, policy and proposals. In 2026 I wrote its <a href="../projects/gpak-girls/index.html">MEAL framework</a> and its safeguarding and financial controls policies.</p>
 </section>
 
 <section class="s-section" aria-labelledby="now-h">
   <h2 class="s-label" id="now-h">Now</h2>
   <dl class="s-facts">
     <dt>Work</dt>
-    <dd>Data Analyst, Georgetown University gui²de East Africa</dd>
+    <dd>Data Analyst, Georgetown University gui²de East Africa (Kenya HealthFin Diaries)</dd>
     <dt>Study</dt>
     <dd>MSc Epidemiology and Biostatistics, JOOUST (final thesis stage)</dd>
     <dt>Teaching</dt>
@@ -57,26 +59,9 @@ format:
   </dl>
 </section>
 
-<section class="s-section" aria-labelledby="highlights-h">
-  <h2 class="s-label" id="highlights-h">A few highlights</h2>
-  <ul class="s-list">
-    <li>Built the end-to-end data system for a 300-household, twelve-month health financial diaries panel at gui²de, pairing automated high-frequency checks with an <a href="https://ra-leaderboard.streamlit.app/">RA performance leaderboard</a> and a live issues app so supervisors fixed field problems during collection rather than at cleaning.</li>
-    <li>Delivered the production application layer for <a href="https://rebuild.shinyapps.io/rebuild-targeting/">Re:BUiLD cash-plus targeting</a>, turning gui²de causal forest models over 6,260 participants into a caseworker-facing recommender.</li>
-    <li>Ran the KEMRI oncology data systems (REDCap registry design, quality control and survival analysis) behind the Kisumu cancer surveillance dashboard launched with county health leadership.</li>
-    <li>Led distributed field teams across Kenya, Uganda and Tanzania, holding quality standards through remote coordination during the COVID-19 pandemic.</li>
-    <li>First-author paper in <a href="https://doi.org/10.1186/s12889-026-26963-8"><em>BMC Public Health</em></a> (2026) on financing constraints and chronic care in rural Kisumu, plus three first-author preprints since.</li>
-  </ul>
-</section>
-
-<section class="s-section" aria-labelledby="values-h">
-  <h2 class="s-label" id="values-h">What drives the work</h2>
-  <p>I believe data has a side. It either serves the people it was collected from, or it serves the institutions that collected it. My goal is always the former.</p>
-  <p>That shows up in how I approach M&amp;E: as a learning system, not a compliance checklist. It shows up in how I train enumerators: I want them to understand why a question is structured the way it is, not just how to tap the screen. And it shows up in how I write reports: I want to change a decision, not demonstrate that I can run a regression.</p>
-</section>
-
 <section class="s-section" aria-labelledby="life-h">
   <h2 class="s-label" id="life-h">Outside work</h2>
-  <p>I keep goats and tend a kitchen garden in Homa Bay. There is something honest about agriculture; it keeps development work grounded in reality. I also love football, running, hiking and long conversations over tea that go further than they were supposed to.</p>
+  <p>I keep goats and tend a kitchen garden in Homa Bay. Farming keeps me close to the kind of life many of the households in our surveys live. I also play football, run, hike, and will happily talk for too long over tea.</p>
   <figure class="s-figure">
     <img src="../img/we brought local east african goats in the new pen.jpeg" alt="Local East African goats in the new pen in Homa Bay" loading="lazy">
     <figcaption>The goat pen in Homa Bay. More in <a href="../personal/index.html">Life</a>.</figcaption>
@@ -85,7 +70,7 @@ format:
 
 <section class="s-section" aria-labelledby="contact-h">
   <h2 class="s-label" id="contact-h">Working together</h2>
-  <p>I am strongest owning a programme's data architecture end to end, as an embedded systems lead or a senior collaborator accountable for the whole chain: instruments, study databases, quality governance, analysis and the decision tools on top. I also take on research partnerships on health financing and service delivery evidence.</p>
+  <p>I'm looking at MEL, impact measurement and research data roles with health and development programmes, and I'm open to research partnerships on health financing and chronic care.</p>
   <p>Email <a href="mailto:nichodemuswerre@gmail.com">nichodemuswerre@gmail.com</a>, or see the <a href="../cv/index.html">full CV</a>.</p>
 </section>
 

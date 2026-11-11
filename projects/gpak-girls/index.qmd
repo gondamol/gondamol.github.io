@@ -1,0 +1,54 @@
+---
+title: ""
+pagetitle: "MEAL at GPAK Girls | Nichodemus Amollo"
+description: "Monitoring, evaluation and policy work for GPAK Girls, a Homa Bay NGO that supports teenage mothers: a MEAL framework built around services received, a consultation with young mothers, and the policies behind them."
+page-layout: full
+toc: false
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+    code-copy: false
+---
+
+```{=html}
+<main class="s-page">
+
+<header>
+  <p class="s-intro__role" style="margin-bottom:0.6rem !important;"><a href="../index.html">Projects</a> · GPAK Girls, Homa Bay</p>
+  <p class="s-title" role="heading" aria-level="1">MEAL for a small NGO</p>
+  <p class="s-lede">GPAK Girls works with pregnant girls and teenage mothers aged 13 to 23 in western Kenya. I founded it in 2018. These days a Director and programme team run it, and I help part time with monitoring and evaluation, data, policy and proposals.</p>
+</header>
+
+<p>Small NGOs often report what is easy to count: girls reached, sessions held, referrals made. GPAK's framework tries to measure something harder, which is whether a girl actually got back to school or into care, and stayed there.</p>
+
+<section class="s-section" aria-labelledby="meal-h">
+  <h2 class="s-label" id="meal-h">The MEAL framework</h2>
+  <p>I wrote GPAK's monitoring, evaluation, accountability and learning framework in October 2026. The rule it is built on: a referral counts as complete only when the girl has received the service. "Attended, service not received" counts as not completed, and every completed referral gets a check three months later to see whether she is still in antenatal, postnatal or HIV care.</p>
+  <p>The same idea runs through the other indicators. For school re-entry we count girls still enrolled at the end of the school year. For livelihoods we look at whether graduates have an income activity six months after training. Every indicator is split by age group (13 to 17 and 18 to 23), county and type of support.</p>
+  <p>The framework also covers how data moves and who sees it. Each girl gets a participant code at intake, and names sit in a separate locked file. HIV status never appears on anything that leaves that file. Partners get aggregated figures only, and small numbers that could point to a girl in one village or school are not reported. It follows Kenya's Data Protection Act 2019, since nearly every record is about a minor's health.</p>
+  <p>Some parts are still open. Baselines and targets get set per project with each funder, and GPAK's registration with the Data Protection Commissioner is in progress.</p>
+</section>
+
+<section class="s-section" aria-labelledby="listen-h">
+  <h2 class="s-label" id="listen-h">Asking the girls first</h2>
+  <p>Before designing the next programme, the team asked the people it was for. Between late July and mid-August 2026 we surveyed 36 pregnant adolescents and young mothers in North and West Karachuonyo, held a focus group with 16 adolescent mothers in Kibiri, and surveyed seven mentors. I worked on the tools with the programme team and wrote the focus group guide.</p>
+  <p>The answers changed the design. Most of the girls already knew which services they needed. What stopped them was getting there and keeping going: 33 of the 36 raised stigma or judgement without being asked, 22 had missed or delayed a clinic visit, and 27 had missed school, work or an appointment because nobody could watch the baby.</p>
+  <p>So the proposal that came out of it, Dada Imara, does not add new clinics or classes. Mentors and a referral officer help girls reach services that already exist, with confidential referrals, help with transport and childcare, and follow-up until the outcome of each referral is written down.</p>
+</section>
+
+<section class="s-section" aria-labelledby="policy-h">
+  <h2 class="s-label" id="policy-h">Policies behind it</h2>
+  <p>Alongside the MEAL framework I drafted GPAK's safeguarding and PSEA policy and its financial management and internal controls policy, which went to the advisory committee in October 2026. Funders ask for these documents during due diligence, and a small organisation that works with minors needs them in place anyway.</p>
+</section>
+
+<section class="s-section" aria-labelledby="note-h">
+  <h2 class="s-label" id="note-h">A note on what's here</h2>
+  <p>This page describes methods and documents. It has no photos of participants and no individual records. GPAK's own site is <a href="https://www.gpakgirls.org/">gpakgirls.org</a>.</p>
+  <p><a href="../../about/index.html">How GPAK started</a> · <a href="../index.html">All projects</a></p>
+</section>
+
+</main>
+```

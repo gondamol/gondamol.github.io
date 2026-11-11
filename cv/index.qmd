@@ -223,9 +223,9 @@ format:
       <div>
         <p class="cvx-kicker">Curriculum Vitae</p>
         <h1 class="cvx-name">Nichodemus Amollo</h1>
-        <p class="cvx-roleline">Data Analyst · Health and Development Programmes</p>
+        <p class="cvx-roleline">Data Analyst · Statistician and epidemiologist</p>
         <p class="cvx-claim">
-          I own the research data architecture that programmes depend on to make decisions they can defend — study databases, quality governance, analytic pipelines, and the decision products built on top.
+          I work on programme and research data in health and development: designing instruments, checking data while it is still being collected, and turning it into analysis and tools that programme teams use. Currently on the Kenya HealthFin Diaries at Georgetown gui²de.
         </p>
         <div class="cvx-contact">
           <span class="cv-contact-chip">Nairobi, Kenya</span>
@@ -241,10 +241,10 @@ format:
     </div>
 
     <div class="cvx-proof">
-      <div><b>8+</b><span>years building research data systems</span></div>
-      <div><b>3</b><span>countries under one evidence architecture</span></div>
-      <div><b>300</b><span>household, 12-month diaries panel</span></div>
-      <div><b>6,260</b><span>participants scored in production</span></div>
+      <div><b>2016</b><span>working with programme data since</span></div>
+      <div><b>9</b><span>counties in the diaries panel</span></div>
+      <div><b>6,260</b><span>participants behind the targeting app</span></div>
+      <div><b>4</b><span>first-author papers and preprints, 2026</span></div>
     </div>
   </div>
 
@@ -255,56 +255,72 @@ format:
 
       <article class="cvx-role">
         <div class="cvx-role-head">
-          <span class="cvx-yr">2025 — Present</span>
+          <span class="cvx-yr">2025 – Present</span>
           <h3 class="cvx-title">Data Analyst</h3>
-          <p class="cvx-org">Georgetown University gui2de · East Africa</p>
+          <p class="cvx-org">Georgetown University gui²de · East Africa</p>
         </div>
-        <p class="cvx-lead">Own the research data architecture and statistical operations for the health systems and implementation portfolio, from instrument design through the decision products partners use.</p>
+        <p class="cvx-lead">Data analyst on the <a href="../projects/health-financial-diaries/index.html">Kenya HealthFin Diaries</a> (FSD Kenya, Ekko Insights, gui²de), a household panel in nine counties, and developer of the Re:BUiLD targeting app for IRC.</p>
         <ul>
-          <li>Architected the end-to-end data system for a <a href="../projects/health-financial-diaries/index.html">year-long health financial diaries panel across 300 households</a>, pairing automated high-frequency checks with a live issue-aggregation application so supervisors resolved field problems while collection was still running rather than at cleaning.</li>
-          <li>Built a <a href="https://ra-leaderboard.streamlit.app/" target="_blank">research assistant performance leaderboard</a> directly on the streaming study database, turning enumerator quality into a metric field leadership manages daily instead of discovering at end of round.</li>
-          <li>Delivered the production application layer for <a href="https://rebuild.shinyapps.io/rebuild-targeting/" target="_blank">Re:BUiLD cash-plus targeting</a> with IRC, translating causal forest models over 6,260 participants into a caseworker-facing recommender that scores Cash against Cash + Network with cost-aware rationale.</li>
-          <li>Set the analysis and reproducibility standards the team works to across R, Stata, SQL, Power BI, Streamlit, and Shiny, and mentor analysts on the workflows that keep partner deliverables auditable.</li>
+          <li>Write the review logic and Stata do-files for each diaries form (provider visits, SHA registration, member roster, health issues, cash flows) and produce household-level reports for every field researcher.</li>
+          <li>Run a weekly correction cycle with field supervisors: issues out on Monday, fixes due Saturday, checks re-run the next Monday to confirm.</li>
+          <li>Built the high-frequency check pages, study downloads and RA dashboard inside the study's Query Builder web app (read-only SQL on MySQL), including a faster cash flow export.</li>
+          <li>Designed the monthly 30-point RA score (schedule, completion and data quality from the database, plus supervisor ratings) that picks the RA of the month; also a <a href="https://ra-leaderboard.streamlit.app/" target="_blank">Streamlit leaderboard</a>.</li>
+          <li>Ran SurveyCTO high-frequency checks and back-checks for the screening and baseline rounds, and manage audio, transcripts and tracking for the life history interviews.</li>
+          <li>Built the <a href="https://rebuild.shinyapps.io/rebuild-targeting/" target="_blank">Re:BUiLD cash-plus targeting app</a> in Shiny, which turns causal forest estimates for 6,260 participants into a per-person recommendation for caseworkers, with a check that the app's predictions match the analysis pipeline.</li>
         </ul>
       </article>
 
       <article class="cvx-role">
         <div class="cvx-role-head">
-          <span class="cvx-yr">2023 — 2025</span>
+          <span class="cvx-yr">2023 – 2025</span>
           <h3 class="cvx-title">Senior Statistician and Data Systems Lead</h3>
           <p class="cvx-org">KEMRI · Nairobi and Kisumu</p>
         </div>
-        <p class="cvx-lead">Led the data systems behind multi-year oncology and non-communicable disease surveillance, accountable for registry design, analytic method, and the products that reached county decision-makers.</p>
+        <p class="cvx-lead">Oncology and NCD surveillance data in Kisumu, from registry design to the county dashboard.</p>
         <ul>
-          <li>Designed the REDCap registry architecture and multi-language quality control layer that made years of fragmented oncology records analysable, and built the pipelines that kept them current.</li>
-          <li>Established survival, loss-to-follow-up, regression, and forecasting workflows that converted registry records into published evidence on mortality risk and care disparities among patients with and without HIV.</li>
-          <li>Delivered a <a href="../posts/kisumu-cancer-dashboard/index.html">county-facing cancer surveillance dashboard</a>, launched with Kisumu health leadership, replacing manual reporting cycles with a shared operational view.</li>
+          <li>Designed the REDCap registry and its quality checks, and cleaned years of scattered oncology records so they could be analysed.</li>
+          <li>Ran survival, loss-to-follow-up and regression analyses on mortality and care among cancer patients with and without HIV, presented as abstracts in <em>J Clin Oncol</em> (2025).</li>
+          <li>Built the <a href="../posts/kisumu-cancer-dashboard/index.html">Kisumu cancer surveillance dashboard</a>, launched with county health leadership.</li>
         </ul>
       </article>
 
       <article class="cvx-role">
         <div class="cvx-role-head">
-          <span class="cvx-yr">2021 — 2023</span>
+          <span class="cvx-yr">2021 – 2023</span>
           <h3 class="cvx-title">Senior Research Data Manager and Evaluation Lead</h3>
-          <p class="cvx-org">JOOUST and VLIR UOS Regional Programme · Kenya, Uganda, Rwanda</p>
+          <p class="cvx-org">JOOUST and VLIR-UOS Regional Programme · Kenya, Uganda, Rwanda</p>
         </div>
-        <p class="cvx-lead">Owned the evidence architecture for a three-country programme, giving distributed partners one set of data structures, definitions, and quality rules.</p>
+        <p class="cvx-lead">Data management and evaluation support for a three-country education and livelihoods programme.</p>
         <ul>
-          <li>Standardised schemas, variable definitions, and quality protocols across three countries so partner datasets could be pooled and compared rather than reconciled by hand each cycle.</li>
-          <li>Directed the analytic cycle across education and livelihoods portfolios, supporting randomised and quasi-experimental designs from analysis plan through partner-facing reporting.</li>
-          <li>Trained more than 30 enumerators and analysts in reproducible practice, leaving partner institutions able to run the pipelines without external support.</li>
+          <li>Agreed common variable definitions and quality rules with partners in three countries so their datasets could be pooled without hand reconciliation.</li>
+          <li>Supported randomised and quasi-experimental evaluations from analysis plan to partner reports.</li>
+          <li>Trained more than 30 enumerators and analysts to run the data pipelines themselves.</li>
+        </ul>
+      </article>
+
+      <article class="cvx-role">
+        <div class="cvx-role-head">
+          <span class="cvx-yr">2018 – Present</span>
+          <h3 class="cvx-title">Founder (part time, voluntary)</h3>
+          <p class="cvx-org">GPAK Girls · Homa Bay</p>
+        </div>
+        <p class="cvx-lead">NGO supporting pregnant girls and teenage mothers aged 13 to 23 in western Kenya. Registered 2020.</p>
+        <ul>
+          <li>Wrote the <a href="../projects/gpak-girls/index.html">MEAL framework</a> (2026), which counts a referral as complete only when the service is received and follows girls up at three months.</li>
+          <li>Drafted the safeguarding and PSEA policy and the financial management and internal controls policy.</li>
+          <li>Worked on the 2026 consultation with young mothers and mentors (a survey of 36, a focus group of 16, seven mentors) that shaped the next programme proposal.</li>
         </ul>
       </article>
 
       <h2 class="cvx-spine-h" style="margin-top:2.5rem;">Earlier roles</h2>
       <div class="cvx-earlier">
         <div class="cvx-earlier-item">
-          <span class="cvx-yr">2017 — 2021</span>
-          <p><strong>Data Analyst and MEL Specialist</strong> — <em>LERIS Hub, Kenya and Uganda.</em> Designed the monitoring architecture — indicator logic, collection workflows, and reporting layer — for health and livelihoods programmes, and built the field quality assurance routines that kept the data defensible under funder scrutiny.</p>
+          <span class="cvx-yr">2017 – 2021</span>
+          <p><strong>Data Analyst and MEL Specialist</strong>, <em>LERIS Hub, Kenya and Uganda.</em> Set up indicators, data collection and reporting for health and livelihoods programmes, and the field quality checks that went with them.</p>
         </div>
         <div class="cvx-earlier-item">
-          <span class="cvx-yr">2016 — 2017</span>
-          <p><strong>Data Systems Analyst</strong> — <em>Lake Region Community Development Initiative, Western Kenya.</em> Implemented mobile data collection pipelines and reporting flows, moving community project data off paper into structured, auditable capture.</p>
+          <span class="cvx-yr">2016 – 2017</span>
+          <p><strong>Data Systems Analyst</strong>, <em>Lake Region Community Development Initiative, Western Kenya.</em> Moved community project records from paper to mobile data collection and set up the reporting.</p>
         </div>
       </div>
     </div>
@@ -315,23 +331,27 @@ format:
         <h2 class="cvx-rail-h">Core competencies</h2>
         <div class="cvx-comp">
           <div>
-            <h4>Research data architecture &amp; engineering</h4>
-            <div class="cvx-tags"><span>PostgreSQL</span><span>SQL</span><span>Schema design</span><span>ETL</span><span>REDCap</span><span>Git</span></div>
+            <h4>Databases and pipelines</h4>
+            <div class="cvx-tags"><span>MySQL</span><span>PostgreSQL</span><span>SQL</span><span>Schema design</span><span>ETL</span><span>REDCap</span><span>Git</span></div>
           </div>
           <div>
-            <h4>Data integrity &amp; quality governance</h4>
-            <div class="cvx-tags"><span>High-frequency checks</span><span>Automated validation</span><span>Multi-language QC</span><span>Audit trails</span></div>
+            <h4>Data quality</h4>
+            <div class="cvx-tags"><span>High-frequency checks</span><span>Back-checks</span><span>Correction tracking</span><span>Disclosure control</span></div>
           </div>
           <div>
-            <h4>Statistical, causal &amp; ML methods</h4>
+            <h4>MEL</h4>
+            <div class="cvx-tags"><span>MEAL frameworks</span><span>Indicator design</span><span>Theory of change</span><span>Safeguarding</span><span>Data protection</span></div>
+          </div>
+          <div>
+            <h4>Statistics and methods</h4>
             <div class="cvx-tags"><span>R</span><span>Stata</span><span>Python</span><span>Survival analysis</span><span>Forecasting</span><span>Causal forest</span><span>Quasi-experimental</span></div>
           </div>
           <div>
-            <h4>Field data &amp; surveillance infrastructure</h4>
+            <h4>Field data collection</h4>
             <div class="cvx-tags"><span>ODK</span><span>KoboToolbox</span><span>SurveyCTO</span><span>CommCare</span><span>XLSForm</span><span>DHIS2 / KHIS</span></div>
           </div>
           <div>
-            <h4>Decision support &amp; evidence translation</h4>
+            <h4>Dashboards and reporting</h4>
             <div class="cvx-tags"><span>Shiny</span><span>Streamlit</span><span>Power BI</span><span>Tableau</span><span>Quarto</span><span>Policy briefing</span></div>
           </div>
         </div>
@@ -340,7 +360,7 @@ format:
       <div class="cvx-railsec">
         <h2 class="cvx-rail-h">Education</h2>
         <div class="cvx-block">
-          <span class="cvx-yr">2022 — 2026 expected</span>
+          <span class="cvx-yr">2022 – 2026 expected</span>
           <h4>MSc, Epidemiology and Biostatistics</h4>
           <p>Jaramogi Oginga Odinga University of Science and Technology. Thesis: financial determinants of effective hypertension and diabetes care across seven rural primary health facilities in Kisumu County.</p>
         </div>
@@ -354,9 +374,9 @@ format:
       <div class="cvx-railsec">
         <h2 class="cvx-rail-h">Teaching</h2>
         <div class="cvx-block">
-          <span class="cvx-yr">2020 — Present</span>
+          <span class="cvx-yr">2020 – Present</span>
           <h4>Part-Time Lecturer, Biostatistics and Applied R</h4>
-          <p>JOOUST, Bondo. Supervise students through the full arc of a research question — design, analysis, and interpretation they can defend.</p>
+          <p>JOOUST, Bondo. Teach biostatistics and applied R, and supervise student research projects from design to analysis.</p>
         </div>
       </div>
 

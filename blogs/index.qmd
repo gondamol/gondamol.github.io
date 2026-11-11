@@ -59,14 +59,14 @@ listing:
 
       <div class="bx-metric-card">
         <span class="bx-metric-num">12</span>
-        <span class="bx-metric-label">Curated public notes — research, field systems, and methods</span>
+        <span class="bx-metric-label">Notes on research, field data and methods</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════════
-     FEATURED PICKS — Magazine Layout
+     FEATURED PICKS: magazine layout
 ═══════════════════════════════════════════ -->
 <section class="bx-section reveal-on-scroll">
   <div class="bx-section-inner">
@@ -86,7 +86,7 @@ listing:
       <a class="bx-pick-card bx-pick--secondary" href="../posts/30-health-financial-diaries-explainer/index.html">
         <span class="bx-tag bx-tag--health">Field systems</span>
         <h4>Health financial diaries</h4>
-        <p>High-frequency household finance data — context for the systems case study.</p>
+        <p>How the checks and field tools on the HealthFin Diaries fit together.</p>
       </a>
 
       <a class="bx-pick-card bx-pick--secondary" href="../posts/48-from-field-to-model/index.html">
