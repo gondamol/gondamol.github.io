@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7eb7eaf8d394759bc94994cf5767bdd6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-b5f4aeaaa92c5b458225865a31a18900.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -202,7 +202,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Customer Intelligence &amp; Decision Analytics</h1>
-<p class="subtitle lead">From data to decisions — an end-to-end analytics product on a real, open transaction ledger</p>
+<p class="subtitle lead">From data to decisions: an end-to-end analytics product on a real, open transaction ledger</p>
 </div>
 
 
@@ -222,7 +222,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div style="padding:4.5rem 0 2.25rem;">
   <span class="section-eyebrow">Analytics product · Real open data · Live dashboard</span>
   <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Turning a messy transaction ledger into decisions someone can act on.</h1>
-  <p class="section-sub" style="margin-bottom:1.6rem;">Two years of real invoices from a UK giftware wholesaler — 1,067,371 lines, published by the UCI Machine Learning Repository — turned into account intelligence, calibrated predictive scores, and an explainable suggested action. Built end to end: acquisition, quality, analytical model, models, decision engine, and a deployed, live application.</p>
+  <p class="section-sub" style="margin-bottom:1.6rem;">Two years of real invoices from a UK giftware wholesaler (1,067,371 lines, published by the UCI Machine Learning Repository), turned into account intelligence, calibrated predictive scores, and an explainable suggested action. Built end to end: acquisition, quality, analytical model, models, decision engine, and a deployed, live application.</p>
   <p style="margin:0;">
     <a href="https://nic-customer-intelligence.streamlit.app/" class="btn-primary" target="_blank" rel="noopener">Open the live dashboard ↗</a>
     <a href="https://github.com/gondamol/customer-intelligence" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
@@ -239,11 +239,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <figcaption style="font-size:0.78rem;color:var(--muted,#6b6b6b);margin-top:0.6rem;">The executive view: what is happening, why, where the opportunity is, and what to consider doing. Champions are 18.3% of accounts and 66.9% of revenue. <a href="https://nic-customer-intelligence.streamlit.app/" target="_blank" rel="noopener">Open it live ↗</a></figcaption>
 </figure>
 <div class="callout-highlight">
-<p><strong>Data:</strong> <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II</a> — Chen, D. (2012), UCI Machine Learning Repository, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Scores and recommendations are my own work and are decision <strong>support</strong>: nothing in the system is an automated decision.</p>
+<p><strong>Data:</strong> <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II</a>: Chen, D. (2012), UCI Machine Learning Repository, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Scores and recommendations are my own work and are decision <strong>support</strong>: nothing in the system is an automated decision.</p>
 </div>
 <section id="why-i-rebuilt-this-on-real-data" class="level2">
 <h2 class="anchored" data-anchor-id="why-i-rebuilt-this-on-real-data">Why I rebuilt this on real data</h2>
-<p>I first built this on data I generated myself. It looked good — the attrition model scored <strong>0.93</strong> — and that was the problem. A model that good on invented data is measuring how knowable the invention was.</p>
+<p>I first built this on data I generated myself. It looked good. The attrition model scored <strong>0.93</strong>, and that was the problem. A model that good on invented data is measuring how knowable the invention was.</p>
 <p>So I sourced open, properly licensed transaction data and rebuilt on it. The architecture did not change. What the numbers mean did.</p>
 <table class="caption-top table">
 <thead>
@@ -282,11 +282,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="the-data-engineering-is-the-substance">The data engineering is the substance</h2>
 <p>The source is one flat sheet of invoice lines. Almost everything interesting about it is a problem:</p>
 <ul>
-<li><strong><code>Invoice</code> and <code>StockCode</code> mix integers with alphanumeric codes.</strong> Read as numbers — which is what a naive load does — every credit note and administrative row silently disappears.</li>
+<li><strong><code>Invoice</code> and <code>StockCode</code> mix integers with alphanumeric codes.</strong> Read as numbers, which is what a naive load does, every credit note and administrative row silently disappears.</li>
 <li><strong>0.57% of stock codes are not products at all</strong>: postage, carriage, manual adjustments, discounts, samples, bank charges, an <strong>Amazon commission of −£260,764</strong>, bad-debt write-offs, gift vouchers, and seventeen rows described as <em>“This is a test product”</em>.</li>
-<li><strong><code>M</code> and <code>m</code> are the same manual-adjustment code</strong>, entered two ways. Unified — but for administrative codes only, because product codes are case-significant: <code>84031A</code> and <code>84031B</code> are different items.</li>
+<li><strong><code>M</code> and <code>m</code> are the same manual-adjustment code</strong>, entered two ways. Unified, but for administrative codes only, because product codes are case-significant: <code>84031A</code> and <code>84031B</code> are different items.</li>
 <li><strong>22,950 negative quantities.</strong> Returns are <em>separated</em>, not netted off. Netting makes an account that buys £10,000 and returns £9,000 identical to one that buys £1,000 and returns nothing.</li>
-<li><strong>243,007 lines carry no customer identifier.</strong> Real revenue that belongs to nobody. It stays in the revenue totals and is excluded from every account-level figure — and the site says so, because that is the difference between a measurement and a claim.</li>
+<li><strong>243,007 lines carry no customer identifier.</strong> Real revenue that belongs to nobody. It stays in the revenue totals and is excluded from every account-level figure, and the site says so, because that is the difference between a measurement and a claim.</li>
 <li><strong>5,305 stock codes and no categories.</strong> A derived keyword taxonomy carries 87.7% of revenue into eleven named categories. A published judgement, not a fact about the data.</li>
 </ul>
 </section>
@@ -297,7 +297,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 score   features months 13–24  (Dec 10 – Nov 11) → outcome 25–27  (Dec 11 – Feb 12, unobserved)
 </pre>
 <p>Both feature windows are twelve whole months, so seasonality averages out inside them. <strong>Both outcome windows are December–February</strong>, so the model is applied to the season it was trained on. A test enforces it.</p>
-<p>The same reasoning fixed the growth model. The obvious target — “beats its own annual quarterly run-rate” — is wrong in a seasonal business: in a low quarter most accounts fall below their annual average whatever they do, and the model spends its capacity learning the calendar. Comparing <strong>the same quarter a year earlier</strong> moved ROC-AUC from <strong>0.62 to 0.68</strong> on identical features.</p>
+<p>The same reasoning fixed the growth model. The obvious target (“beats its own annual quarterly run-rate”) is wrong in a seasonal business: in a low quarter most accounts fall below their annual average whatever they do, and the model spends its capacity learning the calendar. Comparing <strong>the same quarter a year earlier</strong> moved ROC-AUC from <strong>0.62 to 0.68</strong> on identical features.</p>
 </section>
 <section id="what-the-models-do" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-models-do">What the models do</h2>
@@ -328,23 +328,23 @@ score   features months 13–24  (Dec 10 – Nov 11) → outcome 25–27  (Dec 1
 <tr class="odd">
 <td><strong>Next best product</strong></td>
 <td>What should we lead with?</td>
-<td>hit@5 <strong>0.314</strong> vs 0.211 popularity — <strong>1.49× lift</strong></td>
+<td>hit@5 <strong>0.314</strong> vs 0.211 popularity, <strong>1.49× lift</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Both classifiers are quoted <strong>cross-validated with a spread</strong>, not on a single held-out split. Re-running the project with the rows in a different order moved a held-out AUC by 0.05 — about two standard errors on this sample, and enough to report as an improvement something that is only a different shuffle. The single split flattered both models by 0.03–0.04, in the same direction.</p>
+<p>Both classifiers are quoted <strong>cross-validated with a spread</strong>, not on a single held-out split. Re-running the project with the rows in a different order moved a held-out AUC by 0.05, about two standard errors on this sample, and enough to report as an improvement something that is only a different shuffle. The single split flattered both models by 0.03–0.04, in the same direction.</p>
 <p>Both are calibrated in the large to three decimal places: predicted 0.451 against observed 0.454, and 0.239 against 0.240.</p>
 <section id="a-defect-that-roc-auc-could-not-see" class="level3">
 <h3 class="anchored" data-anchor-id="a-defect-that-roc-auc-could-not-see">A defect that ROC-AUC could not see</h3>
-<p>An account that had ordered the <em>previous month</em>, and was active in eight months of twelve, was scored at a <strong>97.6% probability of lapsing</strong>. Its largest month sat fourteen standard deviations above the book mean and its returned value twenty — so the linear model was extrapolating far outside anything it had been trained on, and the sigmoid had saturated. I found it on the live dashboard, on the flagship page.</p>
-<p><strong>The AUC did not move when I fixed it.</strong> It is a ranking metric, the ranking was fine, and only the scores were nonsense — the same blind spot that had earlier hidden a calibration failure in this project.</p>
+<p>An account that had ordered the <em>previous month</em>, and was active in eight months of twelve, was scored at a <strong>97.6% probability of lapsing</strong>. Its largest month sat fourteen standard deviations above the book mean and its returned value twenty, so the linear model was extrapolating far outside anything it had been trained on, and the sigmoid had saturated. I found it on the live dashboard, on the flagship page.</p>
+<p><strong>The AUC did not move when I fixed it.</strong> It is a ranking metric, the ranking was fine, and only the scores were nonsense. It was the same blind spot that had earlier hidden a calibration failure in this project.</p>
 <p>The fix is standard: log-transform the heavy-tailed money and count features before standardising. Monotone, so nothing about the ordering changes; defined at zero, which matters because most of these are zero for somebody; and it turns “fourteen standard deviations” into “a large account”. Afterwards that account scores <strong>0.112</strong>, no account exceeds 0.90, and discrimination is unchanged at 0.734. A test now fails the build if it returns.</p>
 </section>
 <section id="two-negative-results-published" class="level3">
 <h3 class="anchored" data-anchor-id="two-negative-results-published">Two negative results, published</h3>
-<p>A <strong>category-expansion classifier</strong> scored ROC-AUC <strong>0.550</strong> — barely above chance. A <strong>category-level recommender</strong> then failed to beat a popularity baseline (0.927 against 0.936).</p>
+<p>A <strong>category-expansion classifier</strong> scored ROC-AUC <strong>0.550</strong>, barely above chance. A <strong>category-level recommender</strong> then failed to beat a popularity baseline (0.927 against 0.936).</p>
 <p>Both failed for the same structural reason, and finding it mattered more than either model would have: <strong>the median account already buys 9 of the 12 categories</strong>. “The top three you don’t buy” is most of what is left, so there is almost nothing to predict.</p>
-<p>Reframed to <strong>product</strong> level — 400 products, median account buys 18 — the problem is real, and item-to-item collaborative filtering beats popularity by 1.49× at k=5. It can also name the product an account manager should lead with, which a propensity score never could.</p>
+<p>Reframed to <strong>product</strong> level (400 products; the median account buys 18), the problem is real, and item-to-item collaborative filtering beats popularity by 1.49× at k=5. It can also name the product an account manager should lead with, which a propensity score never could.</p>
 <p>The answer was to change the question, not to reach for a bigger model.</p>
 <figure style="margin:1.75rem 0 2rem;" class="figure">
   <img src="../../img/customer-intelligence/05-decision-support.png" alt="Decision support page showing one account's evidence, the rule that fired, what to lead with, and the constraints on acting" style="width:100%;height:auto;border:1px solid var(--border,#e3e0d9);border-radius:8px;display:block;" class="figure-img">
@@ -354,21 +354,21 @@ score   features months 13–24  (Dec 10 – Nov 11) → outcome 25–27  (Dec 1
 </section>
 <section id="from-prediction-to-action" class="level2">
 <h2 class="anchored" data-anchor-id="from-prediction-to-action">From prediction to action</h2>
-<p>A probability is not a decision. The decision engine is a transparent ordered rule set rather than a model — a recommendation has to be arguable by the account manager who receives it, the rules encode commercial policy that should change deliberately, and learning actions from last year learns last year’s policy including its mistakes.</p>
+<p>A probability is not a decision. The decision engine is a transparent ordered rule set rather than a model. A recommendation has to be arguable by the account manager who receives it, the rules encode commercial policy that should change deliberately, and learning actions from last year learns last year’s policy including its mistakes.</p>
 <p>The ordering <em>is</em> the policy:</p>
 <ol type="1">
-<li><strong>Service failure</strong> — a 20%+ return rate is not a sales opportunity.</li>
-<li><strong>Too new to judge</strong> — onboarding, not a low-value label.</li>
-<li><strong>Not scored</strong> — says so, rather than implying a judgement never made.</li>
-<li><strong>Retention</strong> — graded by what the account is worth and how far past its own usual gap it has drifted.</li>
-<li><strong>Growth</strong> — only on an account that is not going anywhere.</li>
-<li><strong>Deliberately nothing</strong> — a reachable outcome, recorded as a decision.</li>
+<li><strong>Service failure:</strong> a 20%+ return rate is not a sales opportunity.</li>
+<li><strong>Too new to judge:</strong> onboarding, not a low-value label.</li>
+<li><strong>Not scored:</strong> says so, rather than implying a judgement never made.</li>
+<li><strong>Retention:</strong> graded by what the account is worth and how far past its own usual gap it has drifted.</li>
+<li><strong>Growth:</strong> only on an account that is not going anywhere.</li>
+<li><strong>Deliberately nothing:</strong> a reachable outcome, recorded as a decision.</li>
 </ol>
 <p><strong>17% of accounts reach a named account manager, and they hold 53% of revenue.</strong> An engine routing much more than that to human contact has produced a wish list rather than a plan, so the check sits on the page.</p>
 <section id="the-accounts-the-models-refuse-to-score" class="level3">
 <h3 class="anchored" data-anchor-id="the-accounts-the-models-refuse-to-score">The accounts the models refuse to score</h3>
 <p>Only <strong>1,703 of 5,914</strong> accounts have an established ordering rhythm. The rest carry no score, sit in a <strong>“Not scored”</strong> quadrant, and their recommendation says why.</p>
-<p>That was a bug I had to fix. Filling their risk with 1.0 to make the arithmetic work put them in the <em>Retain</em> quadrant — flagged as high-risk on the strength of a number the model had explicitly declined to produce. Enforcing eligibility at scoring time as well as training time cut the account-manager workload from 45% of the book to 17%.</p>
+<p>That was a bug I had to fix. Filling their risk with 1.0 to make the arithmetic work put them in the <em>Retain</em> quadrant, flagged as high-risk on the strength of a number the model had explicitly declined to produce. Enforcing eligibility at scoring time as well as training time cut the account-manager workload from 45% of the book to 17%.</p>
 </section>
 </section>
 <section id="the-data-quality-section-is-real-now" class="level2">
@@ -377,11 +377,11 @@ score   features months 13–24  (Dec 10 – Nov 11) → outcome 25–27  (Dec 1
   <article class="cv-stat-card"><span class="cv-stat-num">97.3%</span><span class="cv-stat-label">of records conform to the quality rules</span></article>
   <article class="cv-stat-card"><span class="cv-stat-num">22.6%</span><span class="cv-stat-label">of the ledger belongs to no customer at all</span></article>
 </div>
-<p>Both figures describe the same data. Conformance is a row-weighted average and at these defect rates it is arithmetically bound to look reassuring — it is the wrong number to lead with. The one that changes what the analysis can <em>claim</em> is the second.</p>
+<p>Both figures describe the same data. Conformance is a row-weighted average and at these defect rates it is arithmetically bound to look reassuring, so it is the wrong number to lead with. The one that changes what the analysis can <em>claim</em> is the second.</p>
 <p>Twenty-two rules across seven dimensions found 235,143 unattributable lines, 34,058 exact duplicates, 3,427 negative quantities on invoices that are not credit notes, 1,215 stock codes carrying conflicting descriptions, and seventeen test rows in production data. None of it was injected.</p>
 <section id="how-do-i-know-the-checks-work" class="level3">
 <h3 class="anchored" data-anchor-id="how-do-i-know-the-checks-work">How do I know the checks work?</h3>
-<p>On real data the answer is not known in advance, so the checks cannot be graded against it. So they are graded elsewhere: the synthetic generator from the first version of this project is retained as a <strong>validation harness</strong>. It injects sixteen defect types in known quantities, and the reconciliation of injected against detected is a test the build must pass. The complementary test matters as much — the same rules run over the <em>undamaged</em> data must all pass, or a check that always fires would look like a working detector.</p>
+<p>On real data the answer is not known in advance, so the checks cannot be graded against it. So they are graded elsewhere: the synthetic generator from the first version of this project is retained as a <strong>validation harness</strong>. It injects sixteen defect types in known quantities, and the reconciliation of injected against detected is a test the build must pass. The complementary test matters as much: the same rules run over the <em>undamaged</em> data must all pass, or a check that always fires would look like a working detector.</p>
 <p>Prove the instrument reads correctly against a known answer, then point it at data where the answer is unknown.</p>
 <figure style="margin:1.75rem 0 2rem;" class="figure">
   <img src="../../img/customer-intelligence/06-data-quality.png" alt="Data quality and governance page showing provenance, licensing, and the real defects found in the source data" style="width:100%;height:auto;border:1px solid var(--border,#e3e0d9);border-radius:8px;display:block;" class="figure-img">
@@ -395,7 +395,7 @@ score   features months 13–24  (Dec 10 – Nov 11) → outcome 25–27  (Dec 1
 <li><strong>Attribution.</strong> CC BY 4.0 makes credit a condition of use, not a courtesy. The source, publisher, licence and citation are carried in code and shown on every page.</li>
 <li><strong>Provenance.</strong> Each file is downloaded from its original publisher at build time and cached by SHA-256. A source that changes upstream is reported rather than silently changing every figure downstream.</li>
 <li><strong>Leakage.</strong> Training and scoring features come from the <em>same SQL file</em> with a different window. A test greps the SQL for any month literal reaching into the outcome window.</li>
-<li><strong>Eligibility.</strong> Models refuse to score outside the population they were fitted on. Ineligible accounts get null, not zero — zero is a prediction, null is an admission.</li>
+<li><strong>Eligibility.</strong> Models refuse to score outside the population they were fitted on. Ineligible accounts get null, not zero. Zero is a prediction, null is an admission.</li>
 <li><strong>Nothing dropped silently.</strong> Every removed line is counted with the rule and the reasoning, including the 235,143 that belong to nobody.</li>
 </ul>
 </section>
@@ -419,7 +419,7 @@ score   features months 13–24  (Dec 10 – Nov 11) → outcome 25–27  (Dec 1
 <td>High-frequency checks and automated quality workflows on the health financial diaries study</td>
 </tr>
 <tr class="even">
-<td>Conformance log — nothing dropped silently</td>
+<td>Conformance log: nothing dropped silently</td>
 <td>Data quality architecture for multi-year oncology records</td>
 </tr>
 <tr class="odd">
@@ -444,7 +444,7 @@ score   features months 13–24  (Dec 10 – Nov 11) → outcome 25–27  (Dec 1
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<p>One business, two years, one country of origin — a UK giftware wholesaler selling largely to trade customers, so nothing generalises without re-fitting. The lapse label is <em>behavioural</em>, not contractual: a wholesale customer cannot cancel, only stop ordering. 22.6% of the ledger is unattributable, so every per-account figure describes the 77% that can be attributed. The product taxonomy is derived by keyword rules — a published judgement covering 87.7% of revenue. 1,752 accounts train the lapse model, which is small and is why the reported spreads are what they are. Two years is two Christmases: enough to align the windows seasonally, not enough to model seasonality itself. And no causal claim is supported anywhere — permutation importance measures what a model relies on, not what causes an account to lapse.</p>
+<p>One business, two years, one country of origin: a UK giftware wholesaler selling largely to trade customers, so nothing generalises without re-fitting. The lapse label is <em>behavioural</em>, not contractual: a wholesale customer cannot cancel, only stop ordering. 22.6% of the ledger is unattributable, so every per-account figure describes the 77% that can be attributed. The product taxonomy is derived by keyword rules, a published judgement covering 87.7% of revenue. 1,752 accounts train the lapse model, which is small and is why the reported spreads are what they are. Two years is two Christmases: enough to align the windows seasonally, not enough to model seasonality itself. And no causal claim is supported anywhere. Permutation importance measures what a model relies on, not what causes an account to lapse.</p>
 </section>
 <section id="running-it" class="level2">
 <h2 class="anchored" data-anchor-id="running-it">Running it</h2>
@@ -452,7 +452,7 @@ score   features months 13–24  (Dec 10 – Nov 11) → outcome 25–27  (Dec 1
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> customer-intelligence</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> setup      <span class="co"># create the environment</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> run        <span class="co"># open the application — derived artefacts are committed</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> run        <span class="co"># open the application (derived artefacts are committed)</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> all        <span class="co"># or rebuild everything from the published source</span></span></code></pre></div>
 <p>The application starts immediately: the artefacts it reads are in the repository, so there is no build step and no data download at start-up. <code>make all</code> re-fetches Online Retail II from UCI and rebuilds the whole pipeline. 123 tests cover the source adapter, the conformed layer, seasonal window alignment, leakage controls, model behaviour, the decision rules and the recommender.</p>
 <div style="margin:2.5rem 0 1rem;">

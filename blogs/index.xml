@@ -443,29 +443,29 @@
 
 
 
-<p>Bad instruments waste money quietly. Enumerators work hard, households give time, and the dataset still cannot answer the research question. These are the failure modes I look for when reviewing questionnaires before a pilot — and again after the first HFC cycle.</p>
+<p>Bad instruments waste money quietly. Enumerators work hard, households give time, and the dataset still cannot answer the research question. These are the failure modes I look for when reviewing questionnaires before a pilot, and again after the first HFC cycle.</p>
 <section id="ten-design-failures-and-what-to-do" class="level2">
 <h2 class="anchored" data-anchor-id="ten-design-failures-and-what-to-do">Ten design failures (and what to do)</h2>
 <ol type="1">
-<li><strong>Double-barreled questions</strong> — Ask one thing per item.<br>
+<li><strong>Double-barreled questions:</strong> Ask one thing per item.<br>
 </li>
-<li><strong>Leading wording</strong> — If the “right” answer is obvious, you are measuring social desirability.<br>
+<li><strong>Leading wording:</strong> If the “right” answer is obvious, you are measuring social desirability.<br>
 </li>
-<li><strong>Unrealistic recall periods</strong> — “How much did you spend on health last year?” is often fiction; diaries and shorter windows exist for a reason.<br>
+<li><strong>Unrealistic recall periods:</strong> “How much did you spend on health last year?” is often fiction; diaries and shorter windows exist for a reason.<br>
 </li>
-<li><strong>Broken skip logic</strong> — Test every path on a device, not only on paper.<br>
+<li><strong>Broken skip logic:</strong> Test every path on a device, not only on paper.<br>
 </li>
-<li><strong>Overlapping numeric ranges</strong> — 0–5 and 5–10 both claim 5.<br>
+<li><strong>Overlapping numeric ranges:</strong> 0–5 and 5–10 both claim 5.<br>
 </li>
-<li><strong>Missing refuse / don’t know</strong> — Forced answers create noise that looks like data.<br>
+<li><strong>Missing refuse / don’t know:</strong> Forced answers create noise that looks like data.<br>
 </li>
-<li><strong>Internal jargon</strong> — Acronyms that make sense in Nairobi HQ may not in a rural interview.<br>
+<li><strong>Internal jargon:</strong> Acronyms that make sense in Nairobi HQ may not in a rural interview.<br>
 </li>
-<li><strong>Too many open text fields</strong> — Open text is expensive to code and easy to abandon.<br>
+<li><strong>Too many open text fields:</strong> Open text is expensive to code and easy to abandon.<br>
 </li>
-<li><strong>No unique IDs</strong> — Household, visit, and person IDs must be stable before the first interview.<br>
+<li><strong>No unique IDs:</strong> Household, visit, and person IDs must be stable before the first interview.<br>
 </li>
-<li><strong>Translation as an afterthought</strong> — Back-translation and field pilot in the interview language are part of design, not polish.</li>
+<li><strong>Translation as an afterthought:</strong> Back-translation and field pilot in the interview language are part of design, not polish.</li>
 </ol>
 </section>
 <section id="the-pilot-is-not-optional" class="level2">
@@ -480,7 +480,7 @@
 </li>
 <li>Questions that produce nonsense when taken literally</li>
 </ul>
-<p>Then the form version is locked for the wave — or versioned explicitly if it must change.</p>
+<p>Then the form version is locked for the wave, or versioned explicitly if it must change.</p>
 </section>
 <section id="after-the-form-ships" class="level2">
 <h2 class="anchored" data-anchor-id="after-the-form-ships">After the form ships</h2>
@@ -531,19 +531,19 @@
 
 
 <p>Power is not a ritual number you paste into a proposal. It is a design claim: given the sample you can actually field, the variation you should expect, and the effect size that would matter for a decision, <strong>how often would a real effect be detected?</strong></p>
-<p>Underpowered evaluations waste partners and communities twice — once in the field, and again when a null result is over-interpreted as “no impact.”</p>
+<p>Underpowered evaluations waste partners and communities twice: once in the field, and again when a null result is over-interpreted as “no impact.”</p>
 <section id="what-i-want-on-the-table-before-sample-size-is-fixed" class="level2">
 <h2 class="anchored" data-anchor-id="what-i-want-on-the-table-before-sample-size-is-fixed">What I want on the table before sample size is fixed</h2>
 <ol type="1">
-<li><strong>Primary outcome</strong> — one main estimand, not twelve co-primary wishes<br>
+<li><strong>Primary outcome:</strong> one main estimand, not twelve co-primary wishes<br>
 </li>
-<li><strong>Minimum effect that would change a decision</strong> — programme-relevant, not only statistically convenient<br>
+<li><strong>Minimum effect that would change a decision:</strong> programme-relevant, not only statistically convenient<br>
 </li>
-<li><strong>Clustering</strong> — schools, facilities, villages: design effects are not optional footnotes<br>
+<li><strong>Clustering:</strong> schools, facilities, villages: design effects are not optional footnotes<br>
 </li>
-<li><strong>Attrition</strong> — especially in multi-wave household work<br>
+<li><strong>Attrition:</strong> especially in multi-wave household work<br>
 </li>
-<li><strong>Multiple comparisons</strong> — if you will look at many outcomes, say so in the analysis plan</li>
+<li><strong>Multiple comparisons:</strong> if you will look at many outcomes, say so in the analysis plan</li>
 </ol>
 </section>
 <section id="practical-habits" class="level2">
@@ -553,7 +553,7 @@
 </li>
 <li>Prefer transparent assumptions over black-box software defaults you cannot defend<br>
 </li>
-<li>If the affordable sample cannot detect a policy-relevant effect, redesign the question or the study — do not pretend</li>
+<li>If the affordable sample cannot detect a policy-relevant effect, redesign the question or the study. Do not pretend</li>
 </ul>
 </section>
 <section id="link-to-field-systems" class="level2">
@@ -689,7 +689,7 @@
 </tr>
 </tbody>
 </table>
-<p>I pick tools with partners, connectivity, IRB constraints, and handoff in mind — not brand preference.</p>
+<p>I pick tools with partners, connectivity, IRB constraints, and handoff in mind, not brand preference.</p>
 </section>
 <section id="design-rules-that-prevent-expensive-failures" class="level2">
 <h2 class="anchored" data-anchor-id="design-rules-that-prevent-expensive-failures">Design rules that prevent expensive failures</h2>
@@ -757,18 +757,18 @@
 
 <p>In public health, “reproducible research” is often introduced with crisis statistics and lab metaphors. Those debates matter. In the work I do, the more urgent version is plainer:</p>
 <p><strong>Can another analyst on the team re-run the quality checks and the core tables next month without calling me?</strong></p>
-<p>If the answer is no, the study is already at risk — especially when data are still streaming from the field.</p>
+<p>If the answer is no, the study is already at risk, especially when data are still streaming from the field.</p>
 <section id="what-reproducibility-means-on-a-field-study" class="level2">
 <h2 class="anchored" data-anchor-id="what-reproducibility-means-on-a-field-study">What reproducibility means on a field study</h2>
 <p>For household diaries, multi-country evaluations, or clinical chart abstraction, I treat reproducibility as four concrete things:</p>
 <ol type="1">
-<li><strong>Raw is sacred</strong> — immutable extracts or locked REDCap exports with dates and versions<br>
+<li><strong>Raw is sacred:</strong> immutable extracts or locked REDCap exports with dates and versions<br>
 </li>
-<li><strong>Cleaning is code</strong> — R or Stata scripts with named rules, not a one-off Excel “final_v7”<br>
+<li><strong>Cleaning is code:</strong> R or Stata scripts with named rules, not a one-off Excel “final_v7”<br>
 </li>
-<li><strong>HFC is scheduled</strong> — high-frequency checks run on a rhythm, with logs of what failed<br>
+<li><strong>HFC is scheduled:</strong> high-frequency checks run on a rhythm, with logs of what failed<br>
 </li>
-<li><strong>Outputs are rebuildable</strong> — Quarto/R Markdown (or equivalent) can regenerate tables and briefs</li>
+<li><strong>Outputs are rebuildable:</strong> Quarto/R Markdown (or equivalent) can regenerate tables and briefs</li>
 </ol>
 <p>That is closer to research data management than to a philosophy seminar.</p>
 </section>
