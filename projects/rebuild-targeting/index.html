@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="A Shiny app for IRC caseworkers that turns gui²de’s causal forest targeting models for Re:BUiLD into a per-person, cost-aware recommendation.">
 
-<title>Re:BUiLD Cash-Plus Targeting – Nichodemus Amollo</title>
+<title>Re:BUiLD targeting app | Nichodemus Amollo – Nichodemus Amollo</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -38,14 +39,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../img/profile.jpeg" rel="icon" type="image/jpeg">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5b61d80a60d45eb4a3d9c80e6fe33b00.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a5d990d806b59b005a1c5eff8bbc0f68.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7eb7eaf8d394759bc94994cf5767bdd6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,18 +98,18 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Nichodemus Amollo</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -156,193 +158,74 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#my-role-accurate-credit" id="toc-my-role-accurate-credit" class="nav-link active" data-scroll-target="#my-role-accurate-credit">My role (accurate credit)</a></li>
-  <li><a href="#programme-context" id="toc-programme-context" class="nav-link" data-scroll-target="#programme-context">Programme context</a></li>
-  <li><a href="#problem-the-app-solves" id="toc-problem-the-app-solves" class="nav-link" data-scroll-target="#problem-the-app-solves">Problem the app solves</a></li>
-  <li><a href="#what-the-recommender-does" id="toc-what-the-recommender-does" class="nav-link" data-scroll-target="#what-the-recommender-does">What the recommender does</a></li>
-  <li><a href="#methods-spine-for-technical-readers" id="toc-methods-spine-for-technical-readers" class="nav-link" data-scroll-target="#methods-spine-for-technical-readers">Methods spine (for technical readers)</a></li>
-  <li><a href="#caveats-the-product-is-honest-about" id="toc-caveats-the-product-is-honest-about" class="nav-link" data-scroll-target="#caveats-the-product-is-honest-about">Caveats the product is honest about</a></li>
-  <li><a href="#what-this-demonstrates" id="toc-what-this-demonstrates" class="nav-link" data-scroll-target="#what-this-demonstrates">What this demonstrates</a></li>
-  <li><a href="#links" id="toc-links" class="nav-link" data-scroll-target="#links">Links</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Re:BUiLD Cash-Plus Targeting</h1>
-<p class="subtitle lead">Shiny recommender for IRC field teams — application layer from causal targeting models</p>
-</div>
+<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
+<main class="s-page">
 
-
+<header>
+  <p class="s-intro__role" style="margin-bottom:0.6rem !important;"><a href="../index.html">Projects</a> · IRC Re:BUiLD · Georgetown gui²de</p>
+  <p class="s-title" role="heading" aria-level="1">Cash-plus targeting app</p>
+  <p class="s-lede">Networking support helps some cash recipients a lot more than others, and it costs more to deliver than cash. I built the app that tells an IRC caseworker, for one person, whether adding it is likely to pay off.</p>
+  <ul class="s-links" style="margin-bottom:2rem;">
+    <li><a href="https://rebuild.shinyapps.io/rebuild-targeting/">Open the app</a></li>
+    <li><a href="https://gui2de.georgetown.edu/our-work/refugees/rebuild/">gui²de Re:BUiLD page</a></li>
+  </ul>
 </header>
 
+<p>Re:BUiLD (Refugees in East Africa: Boosting Urban Innovations for Livelihoods Development) is an International Rescue Committee programme, supported by the IKEA Foundation, for refugees and host-community residents in Kampala and Nairobi. Georgetown's gui²de runs the research.</p>
 
-<div style="padding:4.5rem 0 1.5rem;">
-  <span class="section-eyebrow">Application development · Georgetown gui2de · IRC Re:BUiLD</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">From targeting models to a field recommender.</h1>
-  <p class="section-sub" style="margin-bottom:1.25rem;">
-    I built the Shiny application that turns gui2de cash-plus targeting analysis into a decision-support tool for IRC caseworkers: score one applicant or a batch, compare Cash only versus Cash + Network, and see a plain-language rationale with cost-aware economics.
-  </p>
-  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.5rem;">
-    <a href="https://rebuild.shinyapps.io/rebuild-targeting/" class="btn-solid" target="_blank" rel="noopener">Open live app →</a>
-    <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/" class="btn-ghost" target="_blank" rel="noopener">gui2de profile →</a>
-    <a href="https://gui2de.georgetown.edu/our-work/refugees/rebuild/" class="btn-ghost" target="_blank" rel="noopener">gui2de Re:BUiLD page →</a>
-  </div>
-</div>
-<div class="cv-stat-grid" style="margin-bottom:2.5rem;">
-  <article class="cv-stat-card"><span class="cv-stat-num">6,260</span><span class="cv-stat-label">Programme participants in the training sample</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">2</span><span class="cv-stat-label">Cities — Kampala and Nairobi</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">16</span><span class="cv-stat-label">Applicant features in the parsimonious model</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">App</span><span class="cv-stat-label">Named Application role on the product</span></article>
-</div>
-<section id="my-role-accurate-credit" class="level2">
-<h2 class="anchored" data-anchor-id="my-role-accurate-credit">My role (accurate credit)</h2>
-<p>On the product’s Targeting Development Team I am listed as <strong>Application</strong> (gui2de East Africa): I developed the Shiny recommender from the targeting models so field teams could use the analysis operationally.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Role</th>
-<th>Person</th>
-<th>Unit</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Academic lead: targeting</td>
-<td>Andrew Zeitlin</td>
-<td>gui2de</td>
-</tr>
-<tr class="even">
-<td>Analyst</td>
-<td>Ethan Sager</td>
-<td>gui2de</td>
-</tr>
-<tr class="odd">
-<td><strong>Application</strong></td>
-<td><strong>Nichodemus Amollo</strong></td>
-<td><strong>gui2de East Africa</strong></td>
-</tr>
-<tr class="even">
-<td>Project management</td>
-<td>Alex Wendo</td>
-<td>gui2de East Africa</td>
-</tr>
-</tbody>
-</table>
-<p>I do not claim sole ownership of the causal forest or the working-paper analysis. I claim the <strong>application layer</strong>: assessment UX, economics inputs, recommendation presentation, batch workflow, and deployment of a tool caseworkers can run.</p>
-<figure style="margin:1.5rem 0 2rem;border:1px solid var(--border);background:#fff;padding:0.75rem;max-width:720px;" class="figure">
-  <img src="../../img/rebuild/rebuild-targeting-03.png" alt="Targeting Development Team credits showing Application: Nichodemus Amollo" style="width:100%;height:auto;display:block;" class="figure-img">
-  <figcaption style="font-size:0.85rem;color:var(--muted);padding:0.75rem 0.25rem 0.25rem;">
-    On-product team credit — Application: Nichodemus Amollo, gui2de East Africa.
-  </figcaption>
-</figure>
+<p>The gui²de team fitted a causal forest to 6,260 Wave 2 participants to estimate how much extra monthly income the Cash + Network arm gives each person compared with cash alone. That estimate is useful to an analyst and close to useless to a caseworker with an applicant in front of them. The app closes that gap.</p>
+
+<section class="s-section" aria-labelledby="role-h">
+  <h2 class="s-label anchored" id="role-h">Who did what</h2>
+  <p>I wrote the application. The model and the working paper belong to the targeting team, and the app lists everyone's role:</p>
+  <dl class="s-facts">
+    <dt>Academic lead</dt><dd>Andrew Zeitlin, gui²de</dd>
+    <dt>Analyst</dt><dd>Ethan Sager, gui²de</dd>
+    <dt>Application</dt><dd>Nichodemus Amollo, gui²de East Africa</dd>
+    <dt>Project management</dt><dd>Alex Wendo, gui²de East Africa</dd>
+  </dl>
+  <figure class="s-figure s-figure--shot figure">
+    <img src="../../img/rebuild/rebuild-targeting-03.png" alt="Targeting Development Team credits in the app, showing Application: Nichodemus Amollo" loading="lazy" class="figure-img">
+    <figcaption>Team credits inside the app.</figcaption>
+  </figure>
 </section>
-<section id="programme-context" class="level2">
-<h2 class="anchored" data-anchor-id="programme-context">Programme context</h2>
-<p><strong>Re:BUiLD</strong> (Refugees in East Africa: Boosting Urban Innovations for Livelihoods Development) is a multi-year initiative led by the <strong>International Rescue Committee</strong> with support from the <strong>IKEA Foundation</strong>, pairing livelihoods services for refugee and host-community residents of Kampala and Nairobi with rigorous evidence generation. Georgetown <strong>gui2de</strong> supports the research and evidence layer.</p>
-<p>Live tool: <a href="https://rebuild.shinyapps.io/rebuild-targeting/" target="_blank">rebuild.shinyapps.io/rebuild-targeting</a></p>
+
+<section class="s-section" aria-labelledby="how-h">
+  <h2 class="s-label anchored" id="how-h">How it works</h2>
+  <p>The caseworker enters the screening details the model uses, such as age, baseline monthly revenue, refugee status and language fluency. There are sixteen in all. The modelling team left out fine-grained location on purpose, since the simpler model carries across neighbourhoods better.</p>
+  <p>The app then shows the estimated extra income from adding networking, and sets it against the cost of delivering networking, the cost of delivering cash and the benefit of the cash itself. If the gain beats the opportunity cost, it recommends Cash + Network; otherwise Cash only. Each recommendation comes with the numbers behind it, and the caseworker makes the final call. There is also a batch upload for scoring a whole list of applicants.</p>
+  <figure class="s-figure s-figure--shot figure">
+    <img src="../../img/rebuild/rebuild-targeting-01.png" alt="Assessment screen with programme costs and applicant profile on the left and a Cash + Network recommendation with expected net gain on the right" loading="lazy" class="figure-img">
+    <figcaption>The assessment screen: programme costs and the applicant on the left, the recommendation and expected net gain on the right.</figcaption>
+  </figure>
 </section>
-<section id="problem-the-app-solves" class="level2">
-<h2 class="anchored" data-anchor-id="problem-the-app-solves">Problem the app solves</h2>
-<p>Average treatment effects hide real heterogeneity: networking helps some participants much more than others, and networking is more expensive to deliver than cash. Field teams need a <strong>participant-specific, cost-aware recommendation</strong> that still leaves the final call with the caseworker.</p>
+
+<section class="s-section" aria-labelledby="checks-h">
+  <h2 class="s-label anchored" id="checks-h">Keeping the app and the model in step</h2>
+  <p>The model files come straight from the analysis pipeline in R (<code>grf</code> and <code>policytree</code>) and are never edited by hand. To make sure the app builds its inputs the way the forest expects, a validation step runs a random sample of known participants through the app and checks that its estimates match what the fitted model predicts for them directly.</p>
+  <p>There are limits. The model was fitted on these two cities and this wave, so it shouldn't be carried to a new country without refitting, and deployments should use participant IDs that don't identify anyone.</p>
 </section>
-<section id="what-the-recommender-does" class="level2">
-<h2 class="anchored" data-anchor-id="what-the-recommender-does">What the recommender does</h2>
-<ol type="1">
-<li><strong>Enter a profile</strong> — screening characteristics (e.g.&nbsp;age, baseline monthly revenue, refugee status, language fluency, and related fields).<br>
-</li>
-<li><strong>See the prediction</strong> — estimated change in monthly income if networking is added to cash, weighed against delivery cost.<br>
-</li>
-<li><strong>Review with judgement</strong> — clear <strong>Cash only</strong> or <strong>Cash + Network</strong> recommendation with rationale and cost-benefit comparison.</li>
-</ol>
-<p>Also supports <strong>batch upload</strong> so programmes can score a list of applicants, not only one-by-one.</p>
-<figure style="margin:1.5rem 0 2rem;border:1px solid var(--border);background:#fff;padding:0.75rem;" class="figure">
-  <img src="../../img/rebuild/rebuild-targeting-02.png" alt="Re:BUiLD targeting app home page introducing cash-plus targeting for IRC field teams" style="width:100%;height:auto;display:block;" class="figure-img">
-  <figcaption style="font-size:0.85rem;color:var(--muted);padding:0.75rem 0.25rem 0.25rem;">
-    Product home: decision support for IRC field teams, grounded in a causal forest trained on 6,260 real programme participants.
-  </figcaption>
-</figure>
+
+<section class="s-section">
+  <figure class="s-figure s-figure--shot figure">
+    <img src="../../img/rebuild/rebuild-targeting-02.png" alt="Home page of the Re:BUiLD targeting app for IRC field teams" loading="lazy" class="figure-img">
+    <figcaption>The app's home page.</figcaption>
+  </figure>
+  <p><a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">gui²de profile</a> · <a href="../../posts/48-from-field-to-model/index.html">From field to model</a> · <a href="../index.html">All projects</a></p>
 </section>
-<section id="methods-spine-for-technical-readers" class="level2">
-<h2 class="anchored" data-anchor-id="methods-spine-for-technical-readers">Methods spine (for technical readers)</h2>
-<ul>
-<li><strong>Model family:</strong> causal forest (Wager &amp; Athey; <code>grf</code> in R)<br>
-</li>
-<li><strong>Estimand:</strong> conditional average treatment effect (CATE) of Cash + Network versus Cash only<br>
-</li>
-<li><strong>Training sample:</strong> 6,260 Wave 2 programme participants across Uganda and Kenya (Kampala and Nairobi)<br>
-</li>
-<li><strong>Decision rule (app logic):</strong> compare CATE to an opportunity-cost expression built from programme economics (cost of cash, cost of networking, benefit of cash)<br>
-</li>
-<li><strong>UX requirement:</strong> every recommendation needs a <strong>rationale</strong> and a <strong>cost-benefit comparison</strong>, not only a score</li>
-</ul>
-<figure style="margin:1.5rem 0 2rem;border:1px solid var(--border);background:#fff;padding:0.75rem;" class="figure">
-  <img src="../../img/rebuild/rebuild-targeting-01.png" alt="Participant assessment screen recommending Cash + Network with expected net gain" style="width:100%;height:auto;display:block;" class="figure-img">
-  <figcaption style="font-size:0.85rem;color:var(--muted);padding:0.75rem 0.25rem 0.25rem;">
-    Assessment UI: programme economics and applicant profile on the left; recommended placement, expected extra income, and net gain on the right.
-  </figcaption>
-</figure>
-</section>
-<section id="caveats-the-product-is-honest-about" class="level2">
-<h2 class="anchored" data-anchor-id="caveats-the-product-is-honest-about">Caveats the product is honest about</h2>
-<ul>
-<li>Recommendations are <strong>advisory</strong>; caseworkers keep final judgement<br>
-</li>
-<li>Model fit is specific to the training contexts and waves; do not casually extrapolate to new countries without re-training<br>
-</li>
-<li>Cross-site transport of targeting rules is a research concern, not something the app pretends is solved<br>
-</li>
-<li>Use non-identifying participant IDs unless the deployment environment is approved for identifiable data</li>
-</ul>
-</section>
-<section id="what-this-demonstrates" class="level2">
-<h2 class="anchored" data-anchor-id="what-this-demonstrates">What this demonstrates</h2>
-<ol type="1">
-<li>Turning <strong>research models into field software</strong> under partner branding and real users<br>
-</li>
-<li>Clear <strong>role boundaries</strong> (application vs academic lead vs analyst)<br>
-</li>
-<li>Cost-aware causal targeting presented in language caseworkers can use<br>
-</li>
-<li>Deployment discipline (Shiny, methodology tab, batch + single assessment paths)</li>
-</ol>
-</section>
-<section id="links" class="level2">
-<h2 class="anchored" data-anchor-id="links">Links</h2>
-<ul>
-<li><a href="https://rebuild.shinyapps.io/rebuild-targeting/" target="_blank">Live Re:BUiLD targeting app</a><br>
-</li>
-<li><a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/" target="_blank">gui2de profile — Nichodemus Amollo</a><br>
-</li>
-<li><a href="https://gui2de.georgetown.edu/our-work/refugees/rebuild/" target="_blank">gui2de Re:BUiLD research page</a><br>
-</li>
-<li><a href="../index.html">Back to Projects</a></li>
-</ul>
-<p><a href="mailto:nichodemuswerre@gmail.com" class="btn-solid" style="margin-top:1.5rem;display:inline-block;">Get in touch →</a></p>
+
+</main>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
@@ -596,11 +479,30 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/gondamol\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -614,8 +516,70 @@ ul.task-list li input[type="checkbox"] {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -629,6 +593,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -791,44 +756,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -927,11 +902,14 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><span class="footer-title">Nichodemus Amollo</span><span class="footer-meta">Statistician and epidemiologist · Research data systems and health financing</span></p>
+<p><span class="footer-title">Nichodemus Amollo</span><span class="footer-meta">Statistician and epidemiologist · Programme data, MEL and health financing</span></p>
 </div>   
     <div class="nav-footer-center">
 <p><a href="tel:+254725737867" class="footer-phone">+254 725 737 867</a><span class="footer-meta">Nairobi, Kenya · Open to remote and hybrid work</span></p>

@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Data checks, correction cycles, exports and field team scoring for the Kenya HealthFin Diaries, a household panel run by FSD Kenya, Ekko Insights and Georgetown gui²de.">
 
-<title>Health Financial Diaries Systems – Nichodemus Amollo</title>
+<title>Kenya HealthFin Diaries | Nichodemus Amollo – Nichodemus Amollo</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -38,14 +39,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../img/profile.jpeg" rel="icon" type="image/jpeg">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5b61d80a60d45eb4a3d9c80e6fe33b00.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a5d990d806b59b005a1c5eff8bbc0f68.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7eb7eaf8d394759bc94994cf5767bdd6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,18 +98,18 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Nichodemus Amollo</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -156,187 +158,75 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#role" id="toc-role" class="nav-link active" data-scroll-target="#role">Role</a></li>
-  <li><a href="#problem" id="toc-problem" class="nav-link" data-scroll-target="#problem">Problem</a></li>
-  <li><a href="#what-we-built" id="toc-what-we-built" class="nav-link" data-scroll-target="#what-we-built">What we built</a>
-  <ul class="collapse">
-  <li><a href="#study-scale-and-follow-up" id="toc-study-scale-and-follow-up" class="nav-link" data-scroll-target="#study-scale-and-follow-up">1. Study scale and follow-up</a></li>
-  <li><a href="#high-frequency-checks-hfcs" id="toc-high-frequency-checks-hfcs" class="nav-link" data-scroll-target="#high-frequency-checks-hfcs">2. High-frequency checks (HFCs)</a></li>
-  <li><a href="#automated-systems" id="toc-automated-systems" class="nav-link" data-scroll-target="#automated-systems">3. Automated systems</a></li>
-  <li><a href="#live-ops-apps" id="toc-live-ops-apps" class="nav-link" data-scroll-target="#live-ops-apps">4. Live ops apps</a></li>
-  </ul></li>
-  <li><a href="#field-team-performance-dashboard" id="toc-field-team-performance-dashboard" class="nav-link" data-scroll-target="#field-team-performance-dashboard">Field team performance dashboard</a></li>
-  <li><a href="#architecture-public-safe-view" id="toc-architecture-public-safe-view" class="nav-link" data-scroll-target="#architecture-public-safe-view">Architecture (public-safe view)</a></li>
-  <li><a href="#what-this-demonstrates" id="toc-what-this-demonstrates" class="nav-link" data-scroll-target="#what-this-demonstrates">What this demonstrates</a></li>
-  <li><a href="#related" id="toc-related" class="nav-link" data-scroll-target="#related">Related</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Health Financial Diaries Systems</h1>
-<p class="subtitle lead">Field streaming, HFCs, and live ops apps for a year-long household study</p>
-</div>
+<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
+<main class="s-page">
 
-
+<header>
+  <p class="s-intro__role" style="margin-bottom:0.6rem !important;"><a href="../index.html">Projects</a> · Georgetown gui²de</p>
+  <p class="s-title" role="heading" aria-level="1">Kenya HealthFin Diaries</p>
+  <p class="s-lede">How households in Kenya pay for health care, recorded every couple of weeks rather than remembered once a year. I'm one of the data analysts on the study.</p>
 </header>
 
+<p>The HealthFin Diaries are a collaboration between <a href="https://www.fsdkenya.org/">FSD Kenya</a>, Ekko Insights and Georgetown University's gui²de. Field researchers (RAs) visit the same households across nine counties and record every illness, clinic visit, SHA payment and shilling that comes in or goes out. Over a year that adds up to hundreds of thousands of cash flows.</p>
 
-<div style="padding:4.5rem 0 1.5rem;">
-  <span class="section-eyebrow">Field delivery · Georgetown gui2de</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Research data systems for a one-year household diaries study.</h1>
-  <p class="section-sub" style="margin-bottom:1.25rem;">
-    Three hundred households. High-frequency checks. Automated quality workflows. Live apps on the study database so supervisors could act while data was still streaming from the field — not only after the wave closed.
-  </p>
-  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.5rem;">
-    <a href="https://ra-leaderboard.streamlit.app/" class="btn-solid" target="_blank" rel="noopener">Open RA leaderboard →</a>
-    <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/" class="btn-ghost" target="_blank" rel="noopener">gui2de profile →</a>
-    <a href="../../posts/30-health-financial-diaries-explainer/index.html" class="btn-ghost">Related note →</a>
-  </div>
-</div>
-<div class="cv-stat-grid" style="margin-bottom:2.5rem;">
-  <article class="cv-stat-card"><span class="cv-stat-num">300</span><span class="cv-stat-label">Households followed for one year</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">HFC</span><span class="cv-stat-label">High-frequency quality checks in the field loop</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">Live</span><span class="cv-stat-label">Ops apps on the study database</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">97%</span><span class="cv-stat-label">Clean interviews (sample month snapshot)</span></article>
-</div>
-<section id="role" class="level2">
-<h2 class="anchored" data-anchor-id="role">Role</h2>
-<p><strong>Data Analyst</strong> on Georgetown University gui2de’s Health Financial Diaries work in East Africa, building the data architecture, high-frequency checks, automation, and field-facing performance products.</p>
-<p>This page describes systems and operational products that can be shown publicly. Raw diary records, household identifiers, and partner-restricted extracts stay private.</p>
+<p>Diaries data goes wrong in small ways that pile up. A new household member never gets a roster entry. A clinic visit has a cost but no provider. A cash flow is ten times the household's usual amount because someone added a zero. If nobody catches these within a week or two, the RA can't remember the visit and the household can't either. Most of my work is catching them early and making sure they get fixed.</p>
+
+<section class="s-section" aria-labelledby="checks-h">
+  <h2 class="s-label anchored" id="checks-h">Checks for each form</h2>
+  <p>For each questionnaire form I write the review logic with the study lead, then a Stata do-file that applies it and writes a report per household into each RA's folder. The forms so far cover provider visits, SHA registration, the member roster, health issue registrations and updates, and cash flows.</p>
+  <p>The cash flow checks run against the full export. They flag amounts more than two standard deviations from the mean for that category and for that household, cash flows coded 99, broken links between related entries over time, and in-kind flows that need a second look.</p>
+  <p>Earlier, for the screening and baseline rounds on SurveyCTO, I ran the high-frequency checks and back-check comparisons in Stata.</p>
 </section>
-<section id="problem" class="level2">
-<h2 class="anchored" data-anchor-id="problem">Problem</h2>
-<p>Year-long high-frequency household finance data fails in predictable ways if quality only happens at the end of a wave:</p>
-<ul>
-<li>Completeness and cleanliness drift by research assistant (RA) and by week<br>
-</li>
-<li>Issues compound while teams wait for a batch clean<br>
-</li>
-<li>Supervisors cannot see throughput, completion, or clean rates while the field is still active</li>
-</ul>
-<p>The design goal was a <strong>streaming ops loop</strong>: field capture → study database → automated checks → live apps for supervisors.</p>
+
+<section class="s-section" aria-labelledby="loop-h">
+  <h2 class="s-label anchored" id="loop-h">The weekly correction cycle</h2>
+  <p>A check is only useful if someone fixes what it finds. With the field supervisors we settled on a simple rhythm: issues go out to RAs on Monday, corrections are due by Saturday, and the following Monday I re-run the previous week's checks to confirm they were actually made. Spot checks get posted to a shared group so the whole team can see which problems keep coming back.</p>
+  <p>Before the September 2026 team meeting I prepared household-level outputs for every form and walked the RAs through them, so each person left knowing exactly which households needed a return visit.</p>
 </section>
-<section id="what-we-built" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-built">What we built</h2>
-<section id="study-scale-and-follow-up" class="level3">
-<h3 class="anchored" data-anchor-id="study-scale-and-follow-up">1. Study scale and follow-up</h3>
-<ul>
-<li><strong>300 households</strong> followed for <strong>one year</strong><br>
-</li>
-<li>High-frequency diary capture of health-related financial flows and related events<br>
-</li>
-<li>Digital field workflows feeding a central study database</li>
-</ul>
+
+<section class="s-section" aria-labelledby="db-h">
+  <h2 class="s-label anchored" id="db-h">Working on the study database</h2>
+  <p>The diaries run on the Financial Diaries platform: a tablet app that syncs to a central MySQL database, with a FuelPHP web app called Query Builder for reporting. I don't have write access, so everything I build is read-only SQL.</p>
+  <p>Inside Query Builder I built the high-frequency check pages, a set of one-click downloads for the Kenya study, and the RA dashboard. The cash flow download used to rebuild a pivot from every question each time, which was slow on a table this size. I wrote a faster version with fixed joins for the known follow-up questions that keeps the column headings the team already uses, with the old export as a fallback if it fails.</p>
 </section>
-<section id="high-frequency-checks-hfcs" class="level3">
-<h3 class="anchored" data-anchor-id="high-frequency-checks-hfcs">2. High-frequency checks (HFCs)</h3>
-<p>HFCs were not a report written after the fact. They were part of the daily operating rhythm: validation, completeness, and cleanliness signals that could surface problems early enough for field leadership to respond.</p>
+
+<section class="s-section" aria-labelledby="ra-h">
+  <h2 class="s-label anchored" id="ra-h">Scoring the field team</h2>
+  <p>Each RA gets a monthly score out of 30. Half comes from the database: keeping to the visit schedule, completing forms, and how many quality flags their interviews raise. The other half is scored by supervisors: journal quality, how quickly they respond to feedback, and team participation. The top score is RA of the month.</p>
+  <p>The monthly completion and quality SQL behind it runs to about 3,000 lines. There is also a <a href="https://ra-leaderboard.streamlit.app/">Streamlit version of the leaderboard</a>, which reads from cached extracts and stores supervisor scores in Supabase.</p>
+  <figure class="s-figure s-figure--shot figure">
+    <img src="../../img/diaries/field-team-performance-dashboard.png" alt="RA performance dashboard with names redacted, showing interviews, cash flows, completion and clean rates by RA" loading="lazy" class="figure-img">
+    <figcaption>One month on the RA dashboard, names redacted: 552 interviews, 45,238 cash flows, 90% average completion and 97% clean interviews.</figcaption>
+  </figure>
 </section>
-<section id="automated-systems" class="level3">
-<h3 class="anchored" data-anchor-id="automated-systems">3. Automated systems</h3>
-<p>Automated workflows reduced ad hoc spreadsheet firefighting: standardized extracts, quality rules, and reporting layers that could update as new field data arrived.</p>
+
+<section class="s-section" aria-labelledby="other-h">
+  <h2 class="s-label anchored" id="other-h">Other pieces</h2>
+  <ul class="s-list">
+    <li>Took over the audio files, transcripts and tracking for the life history interviews, with scripts that check recordings and keep the tracker in sync.</li>
+    <li>Built a Quarto dashboard for the February 2026 team retreat so the RAs could see what their own data showed: who the households are, what they spend on health, and how many have registered with SHA.</li>
+    <li>Started the groundwork for a public data release in the style of DHS and IPUMS, beginning with a variable-by-variable audit of what could identify a household.</li>
+  </ul>
 </section>
-<section id="live-ops-apps" class="level3">
-<h3 class="anchored" data-anchor-id="live-ops-apps">4. Live ops apps</h3>
-<p>Two products sat on top of the live database while data streamed from the field:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Product</th>
-<th>What it did</th>
-<th>Public access</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>RA leaderboard / performance</strong></td>
-<td>Field / RA monitoring — volume, completion, clean rates, rankings for supervisors</td>
-<td><a href="https://ra-leaderboard.streamlit.app/" target="_blank">ra-leaderboard.streamlit.app</a></td>
-</tr>
-<tr class="even">
-<td><strong>Fuel / issues app</strong></td>
-<td>Connected to the study database; <strong>aggregated field issues in real time</strong> as data streamed in</td>
-<td><strong>No public URL</strong> (internal ops tool)</td>
-</tr>
-</tbody>
-</table>
-<p>Fuel is intentionally not exposed publicly. It still belongs in this case study because it proves the streaming architecture: supervisors could see aggregated issues <strong>while</strong> field data was arriving, not only after wave closeout.</p>
+
+<section class="s-section" aria-labelledby="note-h">
+  <h2 class="s-label anchored" id="note-h">What stays private</h2>
+  <p>Household records, names, locations and partner extracts stay inside the study. Everything on this page describes methods and tools, and the dashboard image has RA names removed.</p>
+  <p><a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">gui²de profile</a> · <a href="../../posts/30-health-financial-diaries-explainer/index.html">Longer write-up</a> · <a href="../index.html">All projects</a></p>
 </section>
-</section>
-<section id="field-team-performance-dashboard" class="level2">
-<h2 class="anchored" data-anchor-id="field-team-performance-dashboard">Field team performance dashboard</h2>
-<p>Sample month snapshot from the RA performance product. <strong>Staff names are redacted</strong> for public display (shown as RA–1, RA–2, RA–3). Aggregate KPIs remain visible.</p>
-<figure style="margin:1.5rem 0 2rem;border:1px solid var(--border);background:#fff;padding:0.75rem;" class="figure">
-  <img src="../../img/diaries/field-team-performance-dashboard.png" alt="Redacted RA Performance Dashboard showing interviews, cashflows, completion and clean rates" style="width:100%;height:auto;display:block;" class="figure-img">
-  <figcaption style="font-size:0.85rem;color:var(--muted);padding:0.75rem 0.25rem 0.25rem;">
-    RA Performance Dashboard (names redacted) — sample month: 552 interviews · 45,238 cashflow events · 90% average completion · 97% clean interviews.
-  </figcaption>
-</figure>
-<p>These metrics matter because they are <strong>operational</strong>, not decorative: they tell supervisors who is completing work cleanly and where the quality system needs attention.</p>
-</section>
-<section id="architecture-public-safe-view" class="level2">
-<h2 class="anchored" data-anchor-id="architecture-public-safe-view">Architecture (public-safe view)</h2>
-<pre><code>Field RAs / instruments
-        ↓
-  Study database
-        ↓
-  HFCs + automated quality rules
-        ↓
-   ┌────────────────────┬────────────────────┐
-   │  RA leaderboard    │  Fuel / issues app │
-   │  (performance)     │  (live issue feed) │
-   └────────────────────┴────────────────────┘
-        ↓
-  Analysis &amp; policy products (partner channels)</code></pre>
-</section>
-<section id="what-this-demonstrates" class="level2">
-<h2 class="anchored" data-anchor-id="what-this-demonstrates">What this demonstrates</h2>
-<p>For research and programme hiring, this work shows:</p>
-<ol type="1">
-<li>Ownership of <strong>end-to-end research data systems</strong>, not only analysis at the end<br>
-</li>
-<li>Quality architecture under <strong>real field constraints</strong><br>
-</li>
-<li>Product thinking for <strong>field supervisors</strong>, not only for PIs or donors<br>
-</li>
-<li>Streaming design: act while data is arriving</li>
-</ol>
-</section>
-<section id="related" class="level2">
-<h2 class="anchored" data-anchor-id="related">Related</h2>
-<ul>
-<li><a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/" target="_blank">gui2de profile — Nichodemus Amollo</a><br>
-</li>
-<li><a href="../../posts/30-health-financial-diaries-explainer/index.html">Field note: systems behind a year of diaries</a><br>
-</li>
-<li><a href="../index.html">Back to Projects</a></li>
-</ul>
-<p><a href="mailto:nichodemuswerre@gmail.com" class="btn-solid" style="margin-top:1.5rem;display:inline-block;">Get in touch →</a></p>
+
+</main>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
@@ -590,11 +480,30 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/gondamol\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -608,8 +517,70 @@ ul.task-list li input[type="checkbox"] {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -623,6 +594,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -785,44 +757,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -921,11 +903,14 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><span class="footer-title">Nichodemus Amollo</span><span class="footer-meta">Statistician and epidemiologist · Research data systems and health financing</span></p>
+<p><span class="footer-title">Nichodemus Amollo</span><span class="footer-meta">Statistician and epidemiologist · Programme data, MEL and health financing</span></p>
 </div>   
     <div class="nav-footer-center">
 <p><a href="tel:+254725737867" class="footer-phone">+254 725 737 867</a><span class="footer-meta">Nairobi, Kenya · Open to remote and hybrid work</span></p>
