@@ -86,6 +86,8 @@ Pages are chunked without crossing page boundaries, so every citation's page num
 
 Answers and judge both used Claude Opus 5.5. The 131 unit tests run offline in CI at no cost.
 
+**Is the judge marking its own homework?** I judged one set of answers twice, with Claude Sonnet 5.5 and with Opus 5.5. The scores agree (0.96 and 0.95), and the same-model judge was slightly *stricter*, not more lenient. The two judges agree on 91% of claims, but Cohen's kappa is only 0.39: they mostly disagree on *which* claims are partly supported. Neither judge checks what an answer leaves out, which is what the manual review caught. So I trust the overall score, not individual "partial" labels, and not the score alone on safety.
+
 Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).
 
 **Failure cases I found, and what I did about them.**
@@ -103,7 +105,7 @@ Two decisions came from the data. I chose the relevance threshold (0.66) on a se
 
 ## What I'd change
 
-- **Have a clinician repeat the 10-answer review**, and use a different model as judge, before treating the faithfulness score as settled. The first-pass review found problems the judge missed, which is the case for a human one.
+- **Have a clinician repeat the 10-answer review**, and add an omission check to the judge (does the answer leave out a danger sign or referral on the cited pages?). The first-pass review found problems both judges missed.
 - **Test referral routing on new questions** written by someone else, and look for other lists whose items don't share the question's words (danger signs, follow-up checks), which routing does not cover yet.
 - **Test with health workers in Kiswahili and English**, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.
 - **Replace the rule-based PII scrubber** with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.
