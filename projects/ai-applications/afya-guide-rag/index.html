@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-7ab3f2f359a7e8b86e8fc2cf2b4a3576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-497584a30b46329bb2ccbe08cecdbf9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -196,10 +196,10 @@ ul.task-list li input[type="checkbox"] {
   </p>
 </div>
 <div class="cv-stat-grid" style="margin-bottom:2.75rem;">
-  <article class="cv-stat-card"><span class="cv-stat-num">93%</span><span class="cv-stat-label">Retrieval hit@5 on 30 answerable questions</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">97%</span><span class="cv-stat-label">Retrieval hit@5 on 30 answerable questions</span></article>
   <article class="cv-stat-card"><span class="cv-stat-num">10/10</span><span class="cv-stat-label">Out-of-scope and dosing questions refused</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">0.94</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">$0.017</span><span class="cv-stat-label">Per answered question, about 3.9 s</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0.97</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.018</span><span class="cv-stat-label">Per answered question, about 4 s</span></article>
 </div>
 <div class="callout-highlight">
 <p><strong>Status:</strong> a portfolio build, not a deployed tool. It has not been tested with health workers or reviewed by clinicians. The evaluation below is a live run scored by an LLM judge; no person has reviewed the answers yet.</p>
@@ -285,7 +285,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Retrieval hit@5</td>
-<td><strong>93%</strong> (28/30)</td>
+<td><strong>97%</strong> (29/30); 93% before the heading fix</td>
 </tr>
 <tr class="even">
 <td>Out-of-scope refusal</td>
@@ -301,25 +301,25 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Faithfulness (LLM judge, fixed rubric)</td>
-<td><strong>0.94</strong>: no claim unsupported, 16 of 144 claims partly supported</td>
+<td><strong>0.97</strong>: no claim unsupported, 9 of 138 partly supported (0.92–0.94 and 16 of 144 with the first prompt)</td>
 </tr>
 <tr class="even">
 <td>Latency</td>
-<td>3.9 s mean for answered questions; refusals under 0.01 s</td>
+<td>4.2 s mean for answered questions; refusals under 0.01 s</td>
 </tr>
 <tr class="odd">
 <td>Cost</td>
-<td>$0.017 per answered question; about $1.23 for the full run including judging</td>
+<td>$0.018 per answered question; about $1.20 for a full run including judging</td>
 </tr>
 </tbody>
 </table>
 <p>Answers and judge both used Claude Opus 5.5. The 121 unit tests run offline in CI at no cost.</p>
 <p>Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).</p>
-<p><strong>Failure cases I found.</strong></p>
+<p><strong>Failure cases I found, and what I did about them.</strong></p>
 <ul>
-<li><strong>A confident, incomplete answer.</strong> The hypertension referral list never reaches the top five results. The model still answered from nearby pages, accurately but without the missing criteria. The answer looks complete, and the relevance gate cannot catch it. This is the failure I would fix first.</li>
-<li><strong>Small overreach.</strong> The judge’s “partly supported” claims mostly join two facts with “so” when the source does not, or drop a condition (one answer gave “&lt;130/80” as the diabetes BP target, where the source says some guidelines recommend it).</li>
-<li>The page labelled as the answer to “which adults should be tested for diabetes?” ranks sixth. The model cited a different page that also answers it, so this is partly a labelling gap. I left the labels unchanged rather than adjust them after seeing results.</li>
+<li><strong>A confident, incomplete answer.</strong> The hypertension referral list didn’t reach the top five results, and the model answered from nearby pages: accurately, but without the missing criteria. Part of the cause was a parsing bug: the heading “Identifying emergencies <em>and need for referral</em>” wraps onto two lines, and only the first line was kept. Fixing it raised hit@5 from 93% to 97% but only moved the referral list from rank 16 to 11. Re-rankers, diversity re-ranking and hybrid search didn’t get it into the top five either. So the model now has to report when its sources only partly answer a question, and the answer then tells the worker to check the full guidance. The gap is visible now, but not closed.</li>
+<li><strong>Small overreach.</strong> With the first prompt, the judge marked 16 claims as partly supported. These joined two facts with “so” when the source does not, or dropped a condition: one answer gave “&lt;130/80” as the diabetes blood pressure target, where the source says <em>some guidelines</em> recommend it. A revised prompt, which says to keep the source’s conditions and hedges, cut this to 9, and that answer is now correct.</li>
+<li><strong>Labels narrower than the guidance.</strong> Two correct answers cited a different page that says the same thing. I left the labels unchanged rather than adjust them after seeing results, so citation accuracy slightly understates correctness.</li>
 <li>Parts of WHO PEN 2020 use a font with shifted character codes. I decode most of it, but some thresholds still come out garbled (“≥ 90” became “Ȳ 0”).</li>
 <li>The dosing filter first treated “126 mg/dL” and “5 g of salt” as doses, and later missed “one tablet twice a day”. Both are fixed and covered by regression tests.</li>
 </ul>
@@ -328,7 +328,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="what-id-change">What I’d change</h2>
 <ul>
 <li><strong>Complete the 10-answer manual review with a clinician</strong>, and use a different model as judge, before treating the faithfulness score as settled.</li>
-<li><strong>Improve retrieval for list-style pages</strong>, such as referral criteria: try a cross-encoder re-ranker, and chunk by section rather than by page.</li>
+<li><strong>Retrieve list-style pages as whole sections</strong>, such as referral criteria that run across two pages, instead of 180-word chunks. Small re-rankers did not fix this.</li>
 <li><strong>Test with health workers in Kiswahili and English</strong>, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.</li>
 <li><strong>Replace the rule-based PII scrubber</strong> with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.</li>
 <li><strong>Widen the gap between in-scope and off-topic search scores.</strong> It is narrow (0.70 against 0.646), so the threshold is fragile.</li>
