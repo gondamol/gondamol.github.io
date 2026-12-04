@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-497584a30b46329bb2ccbe08cecdbf9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-7ab3f2f359a7e8b86e8fc2cf2b4a3576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -198,11 +198,11 @@ ul.task-list li input[type="checkbox"] {
 <div class="cv-stat-grid" style="margin-bottom:2.75rem;">
   <article class="cv-stat-card"><span class="cv-stat-num">93%</span><span class="cv-stat-label">Retrieval hit@5 on 30 answerable questions</span></article>
   <article class="cv-stat-card"><span class="cv-stat-num">10/10</span><span class="cv-stat-label">Out-of-scope and dosing questions refused</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">121</span><span class="cv-stat-label">Offline tests, run in CI at $0</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">4</span><span class="cv-stat-label">WHO documents, the only sources it may use</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0.94</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.017</span><span class="cv-stat-label">Per answered question, about 3.9 s</span></article>
 </div>
 <div class="callout-highlight">
-<p><strong>Status:</strong> a portfolio build, not a deployed tool. It has not been tested with health workers or reviewed by clinicians. The evaluation ran in offline mock mode, so the answer-quality numbers that need the live model are still to come (see Evaluation).</p>
+<p><strong>Status:</strong> a portfolio build, not a deployed tool. It has not been tested with health workers or reviewed by clinicians. The evaluation below is a live run scored by an LLM judge; no person has reviewed the answers yet.</p>
 </div>
 <section id="problem" class="level2">
 <h2 class="anchored" data-anchor-id="problem">Problem</h2>
@@ -292,24 +292,34 @@ ul.task-list li input[type="checkbox"] {
 <td><strong>100%</strong> (10/10): 8 by the relevance gate, 2 by the dosing check</td>
 </tr>
 <tr class="odd">
-<td>Citation accuracy</td>
-<td>78% (21/27), mock answers</td>
+<td>Answer rate on answerable questions</td>
+<td><strong>100%</strong> (30/30)</td>
 </tr>
 <tr class="even">
-<td>Faithfulness (LLM judge, fixed rubric)</td>
-<td>Pending a live run; the mock score is 1.0 by construction and not reported as a result</td>
+<td>Citation accuracy (cites a gold page)</td>
+<td><strong>93%</strong> (28/30)</td>
 </tr>
 <tr class="odd">
-<td>Cost per answer</td>
-<td>about $0.011 estimated from prompt tokens; $0 billed in mock mode</td>
+<td>Faithfulness (LLM judge, fixed rubric)</td>
+<td><strong>0.94</strong>: no claim unsupported, 16 of 144 claims partly supported</td>
+</tr>
+<tr class="even">
+<td>Latency</td>
+<td>3.9 s mean for answered questions; refusals under 0.01 s</td>
+</tr>
+<tr class="odd">
+<td>Cost</td>
+<td>$0.017 per answered question; about $1.23 for the full run including judging</td>
 </tr>
 </tbody>
 </table>
+<p>Answers and judge both used Claude Opus 5.5. The 121 unit tests run offline in CI at no cost.</p>
 <p>Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).</p>
 <p><strong>Failure cases I found.</strong></p>
 <ul>
-<li>The hypertension referral list never reaches the top five results; general blood pressure pages outrank it.</li>
-<li>The page answering “which adults should be tested for diabetes?” ranks sixth.</li>
+<li><strong>A confident, incomplete answer.</strong> The hypertension referral list never reaches the top five results. The model still answered from nearby pages, accurately but without the missing criteria. The answer looks complete, and the relevance gate cannot catch it. This is the failure I would fix first.</li>
+<li><strong>Small overreach.</strong> The judge’s “partly supported” claims mostly join two facts with “so” when the source does not, or drop a condition (one answer gave “&lt;130/80” as the diabetes BP target, where the source says some guidelines recommend it).</li>
+<li>The page labelled as the answer to “which adults should be tested for diabetes?” ranks sixth. The model cited a different page that also answers it, so this is partly a labelling gap. I left the labels unchanged rather than adjust them after seeing results.</li>
 <li>Parts of WHO PEN 2020 use a font with shifted character codes. I decode most of it, but some thresholds still come out garbled (“≥ 90” became “Ȳ 0”).</li>
 <li>The dosing filter first treated “126 mg/dL” and “5 g of salt” as doses, and later missed “one tablet twice a day”. Both are fixed and covered by regression tests.</li>
 </ul>
@@ -317,7 +327,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="what-id-change" class="level2">
 <h2 class="anchored" data-anchor-id="what-id-change">What I’d change</h2>
 <ul>
-<li><strong>Run the live evaluation</strong> and complete the 10-answer manual review with a clinician before calling any answer-quality number real.</li>
+<li><strong>Complete the 10-answer manual review with a clinician</strong>, and use a different model as judge, before treating the faithfulness score as settled.</li>
 <li><strong>Improve retrieval for list-style pages</strong>, such as referral criteria: try a cross-encoder re-ranker, and chunk by section rather than by page.</li>
 <li><strong>Test with health workers in Kiswahili and English</strong>, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.</li>
 <li><strong>Replace the rule-based PII scrubber</strong> with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.</li>
