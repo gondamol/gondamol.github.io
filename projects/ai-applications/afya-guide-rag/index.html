@@ -198,11 +198,11 @@ ul.task-list li input[type="checkbox"] {
 <div class="cv-stat-grid" style="margin-bottom:2.75rem;">
   <article class="cv-stat-card"><span class="cv-stat-num">97%</span><span class="cv-stat-label">Answers citing a correct WHO page (29/30)</span></article>
   <article class="cv-stat-card"><span class="cv-stat-num">10/10</span><span class="cv-stat-label">Out-of-scope and dosing questions refused</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">0.96</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">$0.018</span><span class="cv-stat-label">Per answered question, about 4 s</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0.95</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.02</span><span class="cv-stat-label">Per answered question, about 4 s</span></article>
 </div>
 <div class="callout-highlight">
-<p><strong>Status:</strong> a portfolio build, not a deployed tool. It has not been tested with health workers or reviewed by clinicians. The evaluation below is a live run scored by an LLM judge; no person has reviewed the answers yet.</p>
+<p><strong>Status:</strong> a portfolio build, not a deployed tool. It has not been tested with health workers or reviewed by clinicians. The evaluation below is a live run scored by an LLM judge, plus a first-pass review of 10 answers against their cited pages done with an AI assistant, not a clinician.</p>
 </div>
 <section id="problem" class="level2">
 <h2 class="anchored" data-anchor-id="problem">Problem</h2>
@@ -301,15 +301,15 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Faithfulness (LLM judge, fixed rubric)</td>
-<td><strong>0.96</strong>: no claim unsupported, 11 of 141 partly supported (0.92–0.94 and 16 of 144 with the first prompt; ±0.02 is run-to-run noise)</td>
+<td><strong>0.95</strong>: no claim unsupported, 14 of 145 partly supported (0.92–0.94 and 16 of 144 with the first prompt; ±0.02 is run-to-run noise)</td>
 </tr>
 <tr class="even">
 <td>Latency</td>
-<td>4.3 s mean for answered questions; refusals under 0.01 s</td>
+<td>4.0 s mean for answered questions; refusals under 0.01 s</td>
 </tr>
 <tr class="odd">
 <td>Cost</td>
-<td>$0.018 per answered question ($0.023–0.028 for referral questions); about $1.25 for a full run including judging</td>
+<td>$0.020 per answered question (up to $0.030 for referral questions); about $1.25 for a full run including judging</td>
 </tr>
 </tbody>
 </table>
@@ -324,6 +324,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 I chose that rule after seeing this question fail, so it needs fresh referral questions to test it fairly. As a backstop, the model now reports when its sources only partly answer a question, and the answer then tells the worker to check the full guidance.</li>
 <li><strong>Small overreach.</strong> With the first prompt, the judge marked 16 claims as partly supported. These joined two facts with “so” when the source does not, or dropped a condition: one answer gave “&lt;130/80” as the diabetes blood pressure target, where the source says <em>some guidelines</em> recommend it. A revised prompt, which says to keep the source’s conditions and hedges, cut this to 9, and that answer is now correct.</li>
+<li><strong>What the scores missed.</strong> A page-by-page review of 10 answers (an AI-assisted first pass, not clinical sign-off) found three answers the judge scored as fully supported but that left out something a worker needs. The low blood sugar answer did not say what to do if the person gets worse. The foot care answer left out the urgent referral list on a page it had retrieved. The urgent referral answer wrote “above 200/110” where the source means a top number above 200 <em>or</em> a bottom number above 110. A third prompt version fixed all three: it adds when to refer whenever the sources give danger signs, and keeps thresholds exact. Its first draft made things worse: it told a worker to give glucose through a vein and added explanations not in the sources. I tightened it before the run I report. A fourth answer, on the “5As” of brief counselling, still misses the table that names them. It warns the reader that it may be incomplete, but it is not fixed.</li>
 <li><strong>Labels narrower than the guidance.</strong> Two correct answers cited a different page that says the same thing. I left the labels unchanged rather than adjust them after seeing results, so citation accuracy slightly understates correctness.</li>
 <li>Parts of WHO PEN 2020 use a font with shifted character codes. I decode most of it, but some thresholds still come out garbled (“≥ 90” became “Ȳ 0”).</li>
 <li>The dosing filter first treated “126 mg/dL” and “5 g of salt” as doses, and later missed “one tablet twice a day”. Both are fixed and covered by regression tests.</li>
@@ -332,7 +333,7 @@ I chose that rule after seeing this question fail, so it needs fresh referral qu
 <section id="what-id-change" class="level2">
 <h2 class="anchored" data-anchor-id="what-id-change">What I’d change</h2>
 <ul>
-<li><strong>Complete the 10-answer manual review with a clinician</strong>, and use a different model as judge, before treating the faithfulness score as settled.</li>
+<li><strong>Have a clinician repeat the 10-answer review</strong>, and use a different model as judge, before treating the faithfulness score as settled. The first-pass review found problems the judge missed, which is the case for a human one.</li>
 <li><strong>Test referral routing on new questions</strong> written by someone else, and look for other lists whose items don’t share the question’s words (danger signs, follow-up checks), which routing does not cover yet.</li>
 <li><strong>Test with health workers in Kiswahili and English</strong>, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.</li>
 <li><strong>Replace the rule-based PII scrubber</strong> with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.</li>
