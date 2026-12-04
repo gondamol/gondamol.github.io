@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-497584a30b46329bb2ccbe08cecdbf9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-7ab3f2f359a7e8b86e8fc2cf2b4a3576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -314,6 +314,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>Answers and judge both used Claude Opus 5.5. The 131 unit tests run offline in CI at no cost.</p>
+<p><strong>Is the judge marking its own homework?</strong> I judged one set of answers twice, with Claude Sonnet 5.5 and with Opus 5.5. The scores agree (0.96 and 0.95), and the same-model judge was slightly <em>stricter</em>, not more lenient. The two judges agree on 91% of claims, but Cohen’s kappa is only 0.39: they mostly disagree on <em>which</em> claims are partly supported. Neither judge checks what an answer leaves out, which is what the manual review caught. So I trust the overall score, not individual “partial” labels, and not the score alone on safety.</p>
 <p>Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).</p>
 <p><strong>Failure cases I found, and what I did about them.</strong></p>
 <ul>
@@ -333,7 +334,7 @@ I chose that rule after seeing this question fail, so it needs fresh referral qu
 <section id="what-id-change" class="level2">
 <h2 class="anchored" data-anchor-id="what-id-change">What I’d change</h2>
 <ul>
-<li><strong>Have a clinician repeat the 10-answer review</strong>, and use a different model as judge, before treating the faithfulness score as settled. The first-pass review found problems the judge missed, which is the case for a human one.</li>
+<li><strong>Have a clinician repeat the 10-answer review</strong>, and add an omission check to the judge (does the answer leave out a danger sign or referral on the cited pages?). The first-pass review found problems both judges missed.</li>
 <li><strong>Test referral routing on new questions</strong> written by someone else, and look for other lists whose items don’t share the question’s words (danger signs, follow-up checks), which routing does not cover yet.</li>
 <li><strong>Test with health workers in Kiswahili and English</strong>, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.</li>
 <li><strong>Replace the rule-based PII scrubber</strong> with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.</li>
