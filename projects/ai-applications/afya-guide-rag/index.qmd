@@ -27,13 +27,13 @@ format:
 <div class="cv-stat-grid" style="margin-bottom:2.75rem;">
   <article class="cv-stat-card"><span class="cv-stat-num">93%</span><span class="cv-stat-label">Retrieval hit@5 on 30 answerable questions</span></article>
   <article class="cv-stat-card"><span class="cv-stat-num">10/10</span><span class="cv-stat-label">Out-of-scope and dosing questions refused</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">121</span><span class="cv-stat-label">Offline tests, run in CI at $0</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">4</span><span class="cv-stat-label">WHO documents, the only sources it may use</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0.94</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.017</span><span class="cv-stat-label">Per answered question, about 3.9 s</span></article>
 </div>
 ```
 
 ::: {.callout-highlight}
-**Status:** a portfolio build, not a deployed tool. It has not been tested with health workers or reviewed by clinicians. The evaluation ran in offline mock mode, so the answer-quality numbers that need the live model are still to come (see Evaluation).
+**Status:** a portfolio build, not a deployed tool. It has not been tested with health workers or reviewed by clinicians. The evaluation below is a live run scored by an LLM judge; no person has reviewed the answers yet.
 :::
 
 ## Problem
@@ -78,22 +78,27 @@ Pages are chunked without crossing page boundaries, so every citation's page num
 |---|---|
 | Retrieval hit@5 | **93%** (28/30) |
 | Out-of-scope refusal | **100%** (10/10): 8 by the relevance gate, 2 by the dosing check |
-| Citation accuracy | 78% (21/27), mock answers |
-| Faithfulness (LLM judge, fixed rubric) | Pending a live run; the mock score is 1.0 by construction and not reported as a result |
-| Cost per answer | about $0.011 estimated from prompt tokens; $0 billed in mock mode |
+| Answer rate on answerable questions | **100%** (30/30) |
+| Citation accuracy (cites a gold page) | **93%** (28/30) |
+| Faithfulness (LLM judge, fixed rubric) | **0.94**: no claim unsupported, 16 of 144 claims partly supported |
+| Latency | 3.9 s mean for answered questions; refusals under 0.01 s |
+| Cost | $0.017 per answered question; about $1.23 for the full run including judging |
+
+Answers and judge both used Claude Opus 5.5. The 121 unit tests run offline in CI at no cost.
 
 Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).
 
 **Failure cases I found.**
 
-- The hypertension referral list never reaches the top five results; general blood pressure pages outrank it.
-- The page answering "which adults should be tested for diabetes?" ranks sixth.
+- **A confident, incomplete answer.** The hypertension referral list never reaches the top five results. The model still answered from nearby pages, accurately but without the missing criteria. The answer looks complete, and the relevance gate cannot catch it. This is the failure I would fix first.
+- **Small overreach.** The judge's "partly supported" claims mostly join two facts with "so" when the source does not, or drop a condition (one answer gave "<130/80" as the diabetes BP target, where the source says some guidelines recommend it).
+- The page labelled as the answer to "which adults should be tested for diabetes?" ranks sixth. The model cited a different page that also answers it, so this is partly a labelling gap. I left the labels unchanged rather than adjust them after seeing results.
 - Parts of WHO PEN 2020 use a font with shifted character codes. I decode most of it, but some thresholds still come out garbled ("≥ 90" became "Ȳ 0").
 - The dosing filter first treated "126 mg/dL" and "5 g of salt" as doses, and later missed "one tablet twice a day". Both are fixed and covered by regression tests.
 
 ## What I'd change
 
-- **Run the live evaluation** and complete the 10-answer manual review with a clinician before calling any answer-quality number real.
+- **Complete the 10-answer manual review with a clinician**, and use a different model as judge, before treating the faithfulness score as settled.
 - **Improve retrieval for list-style pages**, such as referral criteria: try a cross-encoder re-ranker, and chunk by section rather than by page.
 - **Test with health workers in Kiswahili and English**, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.
 - **Replace the rule-based PII scrubber** with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.
