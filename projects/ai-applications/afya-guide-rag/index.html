@@ -196,9 +196,9 @@ ul.task-list li input[type="checkbox"] {
   </p>
 </div>
 <div class="cv-stat-grid" style="margin-bottom:2.75rem;">
-  <article class="cv-stat-card"><span class="cv-stat-num">97%</span><span class="cv-stat-label">Retrieval hit@5 on 30 answerable questions</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">97%</span><span class="cv-stat-label">Answers citing a correct WHO page (29/30)</span></article>
   <article class="cv-stat-card"><span class="cv-stat-num">10/10</span><span class="cv-stat-label">Out-of-scope and dosing questions refused</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">0.97</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0.96</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
   <article class="cv-stat-card"><span class="cv-stat-num">$0.018</span><span class="cv-stat-label">Per answered question, about 4 s</span></article>
 </div>
 <div class="callout-highlight">
@@ -224,7 +224,7 @@ ul.task-list li input[type="checkbox"] {
     Q[Question] --&gt; P[Remove personal details]
     P --&gt; D{Dosing?}
     D -- yes --&gt; R[Refer to clinician]
-    D -- no --&gt; S[Search WHO pages&lt;br/&gt;FAISS + bge-small]
+    D -- no --&gt; S[Search WHO pages&lt;br/&gt;FAISS + bge-small;&lt;br/&gt;referral questions also get&lt;br/&gt;the referral sections]
     S --&gt; G{Relevant&lt;br/&gt;enough?}
     G -- no --&gt; N[Not covered in the&lt;br/&gt;guidance I have]
     G -- yes --&gt; B{Within&lt;br/&gt;budget?}
@@ -285,7 +285,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Retrieval hit@5</td>
-<td><strong>97%</strong> (29/30); 93% before the heading fix</td>
+<td><strong>97%</strong> (29/30); 93% before the heading fix. With referral routing, the right page is among the sources for 30/30</td>
 </tr>
 <tr class="even">
 <td>Out-of-scope refusal</td>
@@ -297,27 +297,32 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>Citation accuracy (cites a gold page)</td>
-<td><strong>93%</strong> (28/30)</td>
+<td><strong>97%</strong> (29/30)</td>
 </tr>
 <tr class="odd">
 <td>Faithfulness (LLM judge, fixed rubric)</td>
-<td><strong>0.97</strong>: no claim unsupported, 9 of 138 partly supported (0.92–0.94 and 16 of 144 with the first prompt)</td>
+<td><strong>0.96</strong>: no claim unsupported, 11 of 141 partly supported (0.92–0.94 and 16 of 144 with the first prompt; ±0.02 is run-to-run noise)</td>
 </tr>
 <tr class="even">
 <td>Latency</td>
-<td>4.2 s mean for answered questions; refusals under 0.01 s</td>
+<td>4.3 s mean for answered questions; refusals under 0.01 s</td>
 </tr>
 <tr class="odd">
 <td>Cost</td>
-<td>$0.018 per answered question; about $1.20 for a full run including judging</td>
+<td>$0.018 per answered question ($0.023–0.028 for referral questions); about $1.25 for a full run including judging</td>
 </tr>
 </tbody>
 </table>
-<p>Answers and judge both used Claude Opus 5.5. The 121 unit tests run offline in CI at no cost.</p>
+<p>Answers and judge both used Claude Opus 5.5. The 131 unit tests run offline in CI at no cost.</p>
 <p>Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).</p>
 <p><strong>Failure cases I found, and what I did about them.</strong></p>
 <ul>
-<li><strong>A confident, incomplete answer.</strong> The hypertension referral list didn’t reach the top five results, and the model answered from nearby pages: accurately, but without the missing criteria. Part of the cause was a parsing bug: the heading “Identifying emergencies <em>and need for referral</em>” wraps onto two lines, and only the first line was kept. Fixing it raised hit@5 from 93% to 97% but only moved the referral list from rank 16 to 11. Re-rankers, diversity re-ranking and hybrid search didn’t get it into the top five either. So the model now has to report when its sources only partly answer a question, and the answer then tells the worker to check the full guidance. The gap is visible now, but not closed.</li>
+<li><strong>A confident, incomplete answer, now fixed.</strong> For “When should a person with high blood pressure be referred?”, the referral list never reached the model. It answered accurately from nearby pages but missed most of the criteria. Two causes:
+<ul>
+<li><strong>A parsing bug.</strong> The heading “Identifying emergencies <em>and need for referral</em>” wraps onto two lines, and only the first line was kept. Fixing it raised hit@5 from 93% to 97%.</li>
+<li><strong>The list’s items never say “referral”; only its heading does.</strong> Re-rankers, diversity re-ranking, hybrid search and a general section-matching step all failed to surface it. What worked was routing by intent: questions about referring someone also get the sections headed “referral”. The answer now covers urgent and non-urgent criteria, citing the right pages, with every claim supported.</li>
+</ul>
+I chose that rule after seeing this question fail, so it needs fresh referral questions to test it fairly. As a backstop, the model now reports when its sources only partly answer a question, and the answer then tells the worker to check the full guidance.</li>
 <li><strong>Small overreach.</strong> With the first prompt, the judge marked 16 claims as partly supported. These joined two facts with “so” when the source does not, or dropped a condition: one answer gave “&lt;130/80” as the diabetes blood pressure target, where the source says <em>some guidelines</em> recommend it. A revised prompt, which says to keep the source’s conditions and hedges, cut this to 9, and that answer is now correct.</li>
 <li><strong>Labels narrower than the guidance.</strong> Two correct answers cited a different page that says the same thing. I left the labels unchanged rather than adjust them after seeing results, so citation accuracy slightly understates correctness.</li>
 <li>Parts of WHO PEN 2020 use a font with shifted character codes. I decode most of it, but some thresholds still come out garbled (“≥ 90” became “Ȳ 0”).</li>
@@ -328,10 +333,10 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="what-id-change">What I’d change</h2>
 <ul>
 <li><strong>Complete the 10-answer manual review with a clinician</strong>, and use a different model as judge, before treating the faithfulness score as settled.</li>
-<li><strong>Retrieve list-style pages as whole sections</strong>, such as referral criteria that run across two pages, instead of 180-word chunks. Small re-rankers did not fix this.</li>
+<li><strong>Test referral routing on new questions</strong> written by someone else, and look for other lists whose items don’t share the question’s words (danger signs, follow-up checks), which routing does not cover yet.</li>
 <li><strong>Test with health workers in Kiswahili and English</strong>, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.</li>
 <li><strong>Replace the rule-based PII scrubber</strong> with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.</li>
-<li><strong>Widen the gap between in-scope and off-topic search scores.</strong> It is narrow (0.70 against 0.646), so the threshold is fragile.</li>
+<li><strong>Widen the gap between in-scope and off-topic search scores.</strong> It is narrow (0.67 against 0.646), so the threshold is fragile.</li>
 </ul>
 <p style="font-size:0.8rem;color:var(--muted,#6b6b6b);margin-top:2.5rem;">
 Sources: WHO PEN (2020), HEARTS D (2020), HEARTS evidence-based treatment protocols (2018) and HEARTS healthy-lifestyle counselling (2018), all licensed CC BY-NC-SA 3.0 IGO. WHO does not endorse this project. Code under the MIT licence.
