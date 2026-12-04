@@ -25,10 +25,10 @@ format:
 
 ```{=html}
 <div class="cv-stat-grid" style="margin-bottom:2.75rem;">
-  <article class="cv-stat-card"><span class="cv-stat-num">93%</span><span class="cv-stat-label">Retrieval hit@5 on 30 answerable questions</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">97%</span><span class="cv-stat-label">Retrieval hit@5 on 30 answerable questions</span></article>
   <article class="cv-stat-card"><span class="cv-stat-num">10/10</span><span class="cv-stat-label">Out-of-scope and dosing questions refused</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">0.94</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
-  <article class="cv-stat-card"><span class="cv-stat-num">$0.017</span><span class="cv-stat-label">Per answered question, about 3.9 s</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0.97</span><span class="cv-stat-label">Faithfulness (LLM judge); no claim judged unsupported</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.018</span><span class="cv-stat-label">Per answered question, about 4 s</span></article>
 </div>
 ```
 
@@ -76,30 +76,30 @@ Pages are chunked without crossing page boundaries, so every citation's page num
 
 | Metric | Result |
 |---|---|
-| Retrieval hit@5 | **93%** (28/30) |
+| Retrieval hit@5 | **97%** (29/30); 93% before the heading fix |
 | Out-of-scope refusal | **100%** (10/10): 8 by the relevance gate, 2 by the dosing check |
 | Answer rate on answerable questions | **100%** (30/30) |
 | Citation accuracy (cites a gold page) | **93%** (28/30) |
-| Faithfulness (LLM judge, fixed rubric) | **0.94**: no claim unsupported, 16 of 144 claims partly supported |
-| Latency | 3.9 s mean for answered questions; refusals under 0.01 s |
-| Cost | $0.017 per answered question; about $1.23 for the full run including judging |
+| Faithfulness (LLM judge, fixed rubric) | **0.97**: no claim unsupported, 9 of 138 partly supported (0.92–0.94 and 16 of 144 with the first prompt) |
+| Latency | 4.2 s mean for answered questions; refusals under 0.01 s |
+| Cost | $0.018 per answered question; about $1.20 for a full run including judging |
 
 Answers and judge both used Claude Opus 5.5. The 121 unit tests run offline in CI at no cost.
 
 Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).
 
-**Failure cases I found.**
+**Failure cases I found, and what I did about them.**
 
-- **A confident, incomplete answer.** The hypertension referral list never reaches the top five results. The model still answered from nearby pages, accurately but without the missing criteria. The answer looks complete, and the relevance gate cannot catch it. This is the failure I would fix first.
-- **Small overreach.** The judge's "partly supported" claims mostly join two facts with "so" when the source does not, or drop a condition (one answer gave "<130/80" as the diabetes BP target, where the source says some guidelines recommend it).
-- The page labelled as the answer to "which adults should be tested for diabetes?" ranks sixth. The model cited a different page that also answers it, so this is partly a labelling gap. I left the labels unchanged rather than adjust them after seeing results.
+- **A confident, incomplete answer.** The hypertension referral list didn't reach the top five results, and the model answered from nearby pages: accurately, but without the missing criteria. Part of the cause was a parsing bug: the heading "Identifying emergencies *and need for referral*" wraps onto two lines, and only the first line was kept. Fixing it raised hit@5 from 93% to 97% but only moved the referral list from rank 16 to 11. Re-rankers, diversity re-ranking and hybrid search didn't get it into the top five either. So the model now has to report when its sources only partly answer a question, and the answer then tells the worker to check the full guidance. The gap is visible now, but not closed.
+- **Small overreach.** With the first prompt, the judge marked 16 claims as partly supported. These joined two facts with "so" when the source does not, or dropped a condition: one answer gave "<130/80" as the diabetes blood pressure target, where the source says *some guidelines* recommend it. A revised prompt, which says to keep the source's conditions and hedges, cut this to 9, and that answer is now correct.
+- **Labels narrower than the guidance.** Two correct answers cited a different page that says the same thing. I left the labels unchanged rather than adjust them after seeing results, so citation accuracy slightly understates correctness.
 - Parts of WHO PEN 2020 use a font with shifted character codes. I decode most of it, but some thresholds still come out garbled ("≥ 90" became "Ȳ 0").
 - The dosing filter first treated "126 mg/dL" and "5 g of salt" as doses, and later missed "one tablet twice a day". Both are fixed and covered by regression tests.
 
 ## What I'd change
 
 - **Complete the 10-answer manual review with a clinician**, and use a different model as judge, before treating the faithfulness score as settled.
-- **Improve retrieval for list-style pages**, such as referral criteria: try a cross-encoder re-ranker, and chunk by section rather than by page.
+- **Retrieve list-style pages as whole sections**, such as referral criteria that run across two pages, instead of 180-word chunks. Small re-rankers did not fix this.
 - **Test with health workers in Kiswahili and English**, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.
 - **Replace the rule-based PII scrubber** with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.
 - **Widen the gap between in-scope and off-topic search scores.** It is narrow (0.70 against 0.646), so the threshold is fragile.
