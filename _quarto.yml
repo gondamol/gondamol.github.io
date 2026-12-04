@@ -11,6 +11,7 @@ project:
     - "projects/analytics-engineering/healthcare-readmission-risk/index.qmd"
     - "projects/data-engineering/etl-pipeline-architecture/index.qmd"
     - "projects/ai-applications/research-brief-generator/index.qmd"
+    - "projects/ai-applications/afya-guide-rag/index.qmd"
     - "projects/case-studies/ncd-financing-impact/index.qmd"
     - "projects/dashboards/health-financing-real-time/index.qmd"
     - "projects/real-estate-feasibility-studio/index.qmd"

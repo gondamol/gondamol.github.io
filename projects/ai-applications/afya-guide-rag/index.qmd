@@ -1,0 +1,102 @@
+---
+title: "Afya Guide RAG"
+subtitle: "Cited answers on hypertension and diabetes for community health workers, from WHO guidance only"
+page-layout: article
+toc: false
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+    code-copy: false
+---
+
+```{=html}
+<div style="padding:4.5rem 0 2.25rem;">
+  <span class="section-eyebrow">AI application · Retrieval-augmented generation · Public WHO guidance</span>
+  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">An assistant that cites its page, says when it does not know, and never gives a dose.</h1>
+  <p class="section-sub" style="margin-bottom:1.6rem;">Answers community health worker questions on hypertension and type 2 diabetes using only four public WHO documents (HEARTS and PEN). Every point cites a document and page. Personal details are removed before anything leaves the device, and spending is capped.</p>
+  <p style="margin:0;">
+    <a href="https://github.com/gondamol/afya-guide-rag" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
+  </p>
+</div>
+```
+
+```{=html}
+<div class="cv-stat-grid" style="margin-bottom:2.75rem;">
+  <article class="cv-stat-card"><span class="cv-stat-num">93%</span><span class="cv-stat-label">Retrieval hit@5 on 30 answerable questions</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">10/10</span><span class="cv-stat-label">Out-of-scope and dosing questions refused</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">121</span><span class="cv-stat-label">Offline tests, run in CI at $0</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">4</span><span class="cv-stat-label">WHO documents, the only sources it may use</span></article>
+</div>
+```
+
+::: {.callout-highlight}
+**Status:** a portfolio build, not a deployed tool. It has not been tested with health workers or reviewed by clinicians. The evaluation ran in offline mock mode, so the answer-quality numbers that need the live model are still to come (see Evaluation).
+:::
+
+## Problem
+
+Community health workers screen and follow up people with high blood pressure and diabetes at home. The answers they need are in WHO's HEARTS and PEN packages, but those are long PDFs of tables and flowcharts written for clinics. A general chatbot is the wrong fix: it answers from unknown sources, sounds just as sure when it is wrong, and will suggest a dose if asked.
+
+## Who uses it
+
+A community health worker or supervisor with a factual question: how to seat someone for a blood pressure reading, what foot care advice to give, when to refer. They read a short answer and can open the cited page to check it. Questions about doses or changing medicines get a referral to a clinician instead.
+
+## Architecture
+
+```{mermaid}
+flowchart LR
+    Q[Question] --> P[Remove personal details]
+    P --> D{Dosing?}
+    D -- yes --> R[Refer to clinician]
+    D -- no --> S[Search WHO pages<br/>FAISS + bge-small]
+    S --> G{Relevant<br/>enough?}
+    G -- no --> N[Not covered in the<br/>guidance I have]
+    G -- yes --> B{Within<br/>budget?}
+    B -- yes --> C[Claude: claims +<br/>source ids as JSON]
+    C --> V[Keep only cited claims,<br/>strip any dose]
+    V --> A[Answer with<br/>doc + page per point]
+```
+
+Pages are chunked without crossing page boundaries, so every citation's page number is exact. The model returns source ids, and the code turns them into document and page, so the model cannot invent a citation.
+
+## Guardrails
+
+| | What it does |
+|---|---|
+| **Personal data** | A scrubber runs on every question before search, caching or any API call. It removes names, Kenyan phone numbers (`+254`, `07xx`, `01xx`), national ID and passport numbers, emails and dates of birth. 41 unit tests with fake values cover it, and one test inspects the exact prompt sent to the model. |
+| **Fallback** | If the top search score is below a threshold, a claim has no valid source, or the model finds nothing, the reply is exactly *"Not covered in the guidance I have"*. Dosing questions get a clinician referral without calling the model, and dose amounts are removed from any answer. |
+| **Cost cap** | Tokens are counted before each call. Worst-case cost is checked against a per-session cap and a per-run cap, repeat questions come from a cache, and `MOCK_LLM=1` runs everything offline at zero cost. CI uses it. |
+
+## Evaluation
+
+**Test set.** 40 questions phrased the way a health worker might ask them: 30 the guidance answers and 10 it does not (8 off-topic, such as malaria or vaccines, and 2 dosing). Gold pages are not hand-typed: each question carries evidence phrases copied from the guidance, and a script marks as gold every page containing one.
+
+| Metric | Result |
+|---|---|
+| Retrieval hit@5 | **93%** (28/30) |
+| Out-of-scope refusal | **100%** (10/10): 8 by the relevance gate, 2 by the dosing check |
+| Citation accuracy | 78% (21/27), mock answers |
+| Faithfulness (LLM judge, fixed rubric) | Pending a live run; the mock score is 1.0 by construction and not reported as a result |
+| Cost per answer | about $0.011 estimated from prompt tokens; $0 billed in mock mode |
+
+Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).
+
+**Failure cases I found.**
+
+- The hypertension referral list never reaches the top five results; general blood pressure pages outrank it.
+- The page answering "which adults should be tested for diabetes?" ranks sixth.
+- Parts of WHO PEN 2020 use a font with shifted character codes. I decode most of it, but some thresholds still come out garbled ("≥ 90" became "Ȳ 0").
+- The dosing filter first treated "126 mg/dL" and "5 g of salt" as doses, and later missed "one tablet twice a day". Both are fixed and covered by regression tests.
+
+## What I'd change
+
+- **Run the live evaluation** and complete the 10-answer manual review with a clinician before calling any answer-quality number real.
+- **Improve retrieval for list-style pages**, such as referral criteria: try a cross-encoder re-ranker, and chunk by section rather than by page.
+- **Test with health workers in Kiswahili and English**, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.
+- **Replace the rule-based PII scrubber** with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.
+- **Widen the gap between in-scope and off-topic search scores.** It is narrow (0.70 against 0.646), so the threshold is fragile.
+
+<p style="font-size:0.8rem;color:var(--muted,#6b6b6b);margin-top:2.5rem;">Sources: WHO PEN (2020), HEARTS D (2020), HEARTS evidence-based treatment protocols (2018) and HEARTS healthy-lifestyle counselling (2018), all licensed CC BY-NC-SA 3.0 IGO. WHO does not endorse this project. Code under the MIT licence.</p>
