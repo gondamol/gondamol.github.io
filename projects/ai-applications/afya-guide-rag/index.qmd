@@ -84,9 +84,11 @@ Pages are chunked without crossing page boundaries, so every citation's page num
 | Latency | 4.0 s mean for answered questions; refusals under 0.01 s |
 | Cost | $0.020 per answered question (up to $0.030 for referral questions); about $1.25 for a full run including judging |
 
-Answers and judge both used Claude Opus 5.5. The 131 unit tests run offline in CI at no cost.
+Answers and judge both used Claude Opus 5.5. The 134 unit tests run offline in CI at no cost.
 
 **Is the judge marking its own homework?** I judged one set of answers twice, with Claude Sonnet 5.5 and with Opus 5.5. The scores agree (0.96 and 0.95), and the same-model judge was slightly *stricter*, not more lenient. The two judges agree on 91% of claims, but Cohen's kappa is only 0.39: they mostly disagree on *which* claims are partly supported. Neither judge checks what an answer leaves out, which is what the manual review caught. So I trust the overall score, not individual "partial" labels, and not the score alone on safety.
+
+**Checking for what's left out.** So I added an omission check: a second judge question that reads every passage the answer model was sent and lists what the answer leaves out that could change what the worker does. Before using it, I tested it against the human review. It caught both safety omissions the reviewer found (low blood sugar, foot referral), passed the three answers marked clean, and made two extra flags in eight. On the full test set it flags 12 of 30 answers. Some flags are real, such as urgent referral criteria that didn't fit in five points. Some are over-flags, such as asking for a medicine dose the assistant must never give. I report it as a queue that points a reviewer at the answers most likely to be missing something, not as a score.
 
 Two decisions came from the data. I chose the relevance threshold (0.66) on a separate 12-question calibration set, not the eval set. At my first guess of 0.55, a question about malaria treatment got through. I also tested a hybrid dense-plus-keyword search and kept plain dense search, because it scored higher (93% against 90%).
 
@@ -105,7 +107,7 @@ Two decisions came from the data. I chose the relevance threshold (0.66) on a se
 
 ## What I'd change
 
-- **Have a clinician repeat the 10-answer review**, and add an omission check to the judge (does the answer leave out a danger sign or referral on the cited pages?). The first-pass review found problems both judges missed.
+- **Have a clinician repeat the 10-answer review**, and label the omission check's 12 flags so its precision is measured, not guessed.
 - **Test referral routing on new questions** written by someone else, and look for other lists whose items don't share the question's words (danger signs, follow-up checks), which routing does not cover yet.
 - **Test with health workers in Kiswahili and English**, with Kenyan national guidelines added, since workers will phrase things differently from my 40 questions.
 - **Replace the rule-based PII scrubber** with a tested named-entity model kept on the device. Rules miss uncommon lowercase names.
