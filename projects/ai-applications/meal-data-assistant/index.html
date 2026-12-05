@@ -193,7 +193,8 @@ ul.task-list li input[type="checkbox"] {
   <p class="section-sub" style="margin-bottom:1.6rem;">dbt and DuckDB turn a community health programme's raw exports into a tested indicator warehouse that logs every data problem it fixes. On top of it, a manager can ask "Which sub-county had the lowest referral completion rate last quarter?" and get an answer with its source rows. The same warehouse drafts the results section of the quarterly report. Every number in the text is checked against the warehouse before anyone sees it.</p>
   <p style="margin:0;">
     <a href="demo/" class="btn-solid">Try the recorded demo →</a>
-    <a href="https://github.com/gondamol/meal-data-assistant" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
+    <a href="dbt-docs/" class="btn-ghost" target="_blank" rel="noopener">dbt docs &amp; lineage ↗</a>
+    <a href="https://github.com/gondamol/meal-data-assistant" class="btn-ghost" target="_blank" rel="noopener">Repository ↗</a>
   </p>
 </div>
 <figure style="margin:0 0 2.75rem;" class="figure">
@@ -230,7 +231,7 @@ ul.task-list li input[type="checkbox"] {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart LR
-    R[Raw exports&lt;br/&gt;roster, households,&lt;br/&gt;visits, referrals] --&gt; DBT[dbt + DuckDB&lt;br/&gt;staging → marts&lt;br/&gt;32 models and tests]
+    R[Raw exports&lt;br/&gt;roster, households,&lt;br/&gt;visits, referrals] --&gt; DBT[dbt + DuckDB&lt;br/&gt;staging → marts&lt;br/&gt;41 models, seeds, tests]
     DBT --&gt; DQ[dq_issues&lt;br/&gt;every rule and&lt;br/&gt;rows affected]
     DBT --&gt; IV[indicator_values&lt;br/&gt;6 indicators ×&lt;br/&gt;quarter × place]
     IV &amp; DQ --&gt; T[Tools: indicators,&lt;br/&gt;data quality,&lt;br/&gt;read-only SQL,&lt;br/&gt;calculator]
@@ -247,6 +248,14 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>The warehouse.</strong> Staging models map misspelled sub-counties through a seed table. They give each bad visit exactly one reason it was excluded: duplicate, test or unknown CHV, a date after submission, or an unknown household. Marts build the facts, the dimensions, a data quality log and the indicator table. Rates are ratios of sums, so the programme figure equals the combined sub-county figures, and a dbt test checks this on every build. Referral completion counts only referrals with a full 30-day window before the export date, so the latest quarter is not understated.</p>
 <p><strong>The assistant.</strong> The model reaches numbers only through tools: the indicator table, the data quality log, a read-only SQL tool for counts the indicators don’t cover, and a calculator. Every row it sees gets an id (D1, Q1, C1…), and every fact in the answer must cite those ids.</p>
 <p><strong>The report drafter.</strong> The code pulls this quarter’s and last quarter’s figures and calculates every change and gap to target. One model call then writes the narrative. The model never has to compute a number. The indicator table at the end is rendered straight from the warehouse.</p>
+</section>
+<section id="engineering" class="level2">
+<h2 class="anchored" data-anchor-id="engineering">Engineering</h2>
+<ul>
+<li><strong>dbt, documented.</strong> Every model and key column is described, and the <a href="dbt-docs/">dbt docs site</a> shows the lineage from each raw export to each indicator.</li>
+<li><strong>Portable SQL.</strong> Dialect differences (date arithmetic, conditional counts, the quarter calendar) are kept in a few macros, so the same project builds on DuckDB locally and in CI, and on Google BigQuery. When I rewrote the models to be portable, the DuckDB output stayed identical: all 546 indicator rows matched.</li>
+<li><strong>Scheduled pipeline.</strong> A weekly GitHub Actions run rebuilds the warehouse, runs every test, writes a run report (data quality and indicators against target), and keeps the built warehouse and docs as a downloadable artifact.</li>
+</ul>
 </section>
 <section id="guardrails" class="level2">
 <h2 class="anchored" data-anchor-id="guardrails">Guardrails</h2>
@@ -326,7 +335,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Model: Claude Opus 5.5 with low effort. dbt runs 32 models, seeds and data tests on every build, and 34 unit tests run offline in CI. A warehouse test checks that every planted data problem is found at its exact count, and recomputes two indicators independently in plain Python.</p>
+<p>Model: Claude Opus 5.5 with low effort. dbt runs 41 models, seeds and data tests on every build, and 38 unit tests run offline in CI. A warehouse test checks that every planted data problem is found at its exact count, and recomputes two indicators independently in plain Python.</p>
 <p><strong>Failure cases, and what I did about them.</strong></p>
 <ul>
 <li><strong>All three misses are the check being strict, not wrong numbers.</strong> One answer counted “5 of the 9 sub-counties” by reading the rows instead of using a tool, so the count was removed. One correct fact was removed because “child under-5 visits” contains a 5. One correct answer was withheld because it added the data’s date range (“from 2025-Q1”), and 2025 was not in the row it cited. These were found on the test set, so I report them rather than tune the check to pass them.</li>
