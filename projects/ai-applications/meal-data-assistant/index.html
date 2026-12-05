@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>MEAL Data Assistant – Nichodemus Amollo</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../img/profile.jpeg" rel="icon" type="image/jpeg">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-497584a30b46329bb2ccbe08cecdbf9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="../../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<script>
+  (function() {
+    try {
+      var storageKey = 'nic-site-theme';
+      var storedTheme = localStorage.getItem(storageKey);
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = storedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.colorScheme = theme;
+    } catch (error) {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.style.colorScheme = 'light';
+    }
+  })();
+</script>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&amp;family=DM+Mono:wght@400&amp;family=Noto+Sans+Condensed:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Nichodemus Amollo</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../research/publications.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../blogs/index.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about/index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../cv/index.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/gondamol"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/nichodemusamollo/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="mailto:nichodemuswerre@gmail.com"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">MEAL Data Assistant</h1>
+<p class="subtitle lead">An indicator warehouse, an assistant that answers programme managers’ questions from it, and a donor report drafter</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div style="padding:4.5rem 0 2.25rem;">
+  <span class="section-eyebrow">AI application · Data engineering · MEAL · Synthetic programme data</span>
+  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">From raw field exports to checked indicators, answers and a donor report draft.</h1>
+  <p class="section-sub" style="margin-bottom:1.6rem;">dbt and DuckDB turn a community health programme's raw exports into a tested indicator warehouse that logs every data problem it fixes. On top of it, a manager can ask "Which sub-county had the lowest referral completion rate last quarter?" and get an answer with its source rows. The same warehouse drafts the results section of the quarterly report. Every number in the text is checked against the warehouse before anyone sees it.</p>
+  <p style="margin:0;">
+    <a href="demo/" class="btn-solid">Try the recorded demo →</a>
+    <a href="https://github.com/gondamol/meal-data-assistant" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
+  </p>
+</div>
+<figure style="margin:0 0 2.75rem;" class="figure">
+  <video src="demo/walkthrough.mp4" controls="" muted="" playsinline="" preload="metadata" aria-label="Walkthrough of the MEAL data assistant demo: three questions with their tool calls and checked answers, then the drafted quarterly report." style="width:100%;border:1px solid #e3e6ec;border-radius:10px;"></video>
+  <figcaption style="font-size:.85rem;color:#5b6475;margin-top:.4rem;">55-second walkthrough of the recorded demo (no sound): three questions, then the drafted 2026-Q3 report. Real runs, replayed.</figcaption>
+</figure>
+<div class="cv-stat-grid" style="margin-bottom:2.75rem;">
+  <article class="cv-stat-card"><span class="cv-stat-num">95%</span><span class="cv-stat-label">Correct answers (35/37), gold computed by SQL</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">7/7</span><span class="cv-stat-label">Trap questions declined; none answered with numbers</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">3%</span><span class="cv-stat-label">Same questions, fixed pipeline with no model</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.03</span><span class="cv-stat-label">Per question, about 8 s</span></article>
+</div>
+<div class="callout-highlight">
+<p><strong>Status:</strong> a portfolio build on <strong>synthetic data</strong>, not a deployed system. The programme, its 113 CHVs, 5,383 households and 23,851 visits are generated, with known data problems planted on purpose. No real people.</p>
+</div>
+<section id="problem" class="level2">
+<h2 class="anchored" data-anchor-id="problem">Problem</h2>
+<p>In most NGO programmes I have worked with, a quarterly figure goes through the same steps. Someone exports CSVs from KoboToolbox, CommCare or DHIS2, and a MEAL officer cleans them in Excel. Someone else computes the indicators again for the donor report. When a manager asks a follow-up question by email, the answer takes days. Duplicates, test submissions and misspelled sub-counties get handled differently each quarter, so the figures in the narrative drift from the figures in the table.</p>
+<p>This project keeps the steps together and makes each one checkable. The cleaning rules are code. Each indicator has one definition. Answers and report text can only use numbers that come from the warehouse.</p>
+</section>
+<section id="who-uses-it" class="level2">
+<h2 class="anchored" data-anchor-id="who-uses-it">Who uses it</h2>
+<ul>
+<li><strong>A programme manager</strong> asks a question in plain words and gets an answer with the indicator, place and quarter behind each number, plus the caveats that matter: small denominators, and referrals still inside their 30-day follow-up window.</li>
+<li><strong>A MEAL officer</strong> gets a data quality log showing what each rule removed, and a first draft of the results section to review and edit.</li>
+</ul>
+</section>
+<section id="architecture" class="level2">
+<h2 class="anchored" data-anchor-id="architecture">Architecture</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    R[Raw exports&lt;br/&gt;roster, households,&lt;br/&gt;visits, referrals] --&gt; DBT[dbt + DuckDB&lt;br/&gt;staging → marts&lt;br/&gt;32 models and tests]
+    DBT --&gt; DQ[dq_issues&lt;br/&gt;every rule and&lt;br/&gt;rows affected]
+    DBT --&gt; IV[indicator_values&lt;br/&gt;6 indicators ×&lt;br/&gt;quarter × place]
+    IV &amp; DQ --&gt; T[Tools: indicators,&lt;br/&gt;data quality,&lt;br/&gt;read-only SQL,&lt;br/&gt;calculator]
+    T --&gt; M[Claude]
+    M --&gt; G{Every number&lt;br/&gt;matches a&lt;br/&gt;cited row?}
+    G -- yes --&gt; A[Answer or&lt;br/&gt;report draft]
+    G -- no --&gt; X[Statement removed]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>The warehouse.</strong> Staging models map misspelled sub-counties through a seed table. They give each bad visit exactly one reason it was excluded: duplicate, test or unknown CHV, a date after submission, or an unknown household. Marts build the facts, the dimensions, a data quality log and the indicator table. Rates are ratios of sums, so the programme figure equals the combined sub-county figures, and a dbt test checks this on every build. Referral completion counts only referrals with a full 30-day window before the export date, so the latest quarter is not understated.</p>
+<p><strong>The assistant.</strong> The model reaches numbers only through tools: the indicator table, the data quality log, a read-only SQL tool for counts the indicators don’t cover, and a calculator. Every row it sees gets an id (D1, Q1, C1…), and every fact in the answer must cite those ids.</p>
+<p><strong>The report drafter.</strong> The code pulls this quarter’s and last quarter’s figures and calculates every change and gap to target. One model call then writes the narrative. The model never has to compute a number. The indicator table at the end is rendered straight from the warehouse.</p>
+</section>
+<section id="guardrails" class="level2">
+<h2 class="anchored" data-anchor-id="guardrails">Guardrails</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Number check</strong></td>
+<td>Each number in a statement must match a row the statement cites, at the precision shown. Each quarter must belong to a cited row, or to the filter of the SQL query that produced it. Statements that fail are removed, and the reader is told how many.</td>
+</tr>
+<tr class="even">
+<td><strong>Arithmetic in code</strong></td>
+<td>Changes and gaps come from a calculator. A number typed into a calculation must itself be in a cited row, so “35 - 31” passes only if 35 and 31 are in the data.</td>
+</tr>
+<tr class="odd">
+<td><strong>“Not available”</strong></td>
+<td>If no indicator, quarter or place matches, the answer says so instead of using a near neighbour.</td>
+</tr>
+<tr class="even">
+<td><strong>Safe SQL</strong></td>
+<td>Read-only connection with file access off. One SELECT only, with blocked keywords, a 10-second timeout and at most 60 rows.</td>
+</tr>
+<tr class="odd">
+<td><strong>Limits</strong></td>
+<td>At most 8 model calls per question, and session and run budgets checked before every call. Tests and CI run offline with a scripted stand-in.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="evaluation">Evaluation</h2>
+<p><strong>Test set.</strong> 44 questions: values, trends, comparisons, targets, rankings, data quality and ad hoc counts. 7 of them are traps: indicators the programme does not track (immunisation, maternal deaths, cost per visit), quarters with no data, and places outside the programme. Gold answers are computed by SQL, and ranking questions have no ties. 8 separate development questions were used for changes, so the reported set was not tuned on.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correct answers</td>
+<td><strong>95%</strong> (35/37): every value, trend, comparison, ranking and data quality question</td>
+</tr>
+<tr class="even">
+<td>Trap questions</td>
+<td><strong>7/7</strong> declined; none answered with numbers</td>
+</tr>
+<tr class="odd">
+<td>Right data source chosen</td>
+<td>100% (37/37)</td>
+</tr>
+<tr class="even">
+<td>Facts removed by the number check</td>
+<td>4 of 93</td>
+</tr>
+<tr class="odd">
+<td>Fixed pipeline, no model</td>
+<td>3% correct, 1/7 traps</td>
+</tr>
+<tr class="even">
+<td>Speed and cost</td>
+<td>3.3 model calls, 8.3 s and $0.029 per question; $1.26 for the full run</td>
+</tr>
+</tbody>
+</table>
+<p>Model: Claude Opus 5.5 with low effort. dbt runs 32 models, seeds and data tests on every build, and 34 unit tests run offline in CI. A warehouse test checks that every planted data problem is found at its exact count, and recomputes two indicators independently in plain Python.</p>
+<p><strong>Failure cases, and what I did about them.</strong></p>
+<ul>
+<li><strong>All three misses are the check being strict, not wrong numbers.</strong> One answer counted “5 of the 9 sub-counties” by reading the rows instead of using a tool, so the count was removed. One correct fact was removed because “child under-5 visits” contains a 5. One correct answer was withheld because it added the data’s date range (“from 2025-Q1”), and 2025 was not in the row it cited. These were found on the test set, so I report them rather than tune the check to pass them.</li>
+<li><strong>A correct fact removed on the development set.</strong> A SQL answer said “Q4” when the quarter appeared only in the query’s filter. The check now accepts quarters from the query that produced the row.</li>
+<li><strong>A gap I found while recording the demo.</strong> An answer calculated “35 - 31” from numbers it typed in. The numbers happened to be right, but the check did not require them to come from the data. It does now, and the full evaluation gave the same results after the change.</li>
+<li><strong>In the report draft</strong>, the check removed a sentence quoting the “under 20” small-denominator rule, because the rule is in the instructions and not in any data row.</li>
+</ul>
+</section>
+<section id="what-id-change" class="level2">
+<h2 class="anchored" data-anchor-id="what-id-change">What I’d change</h2>
+<ul>
+<li><strong>Check wording, not just numbers.</strong> A sentence with the right number but the wrong direction (“rose” where it fell) would pass.</li>
+<li><strong>Give the report sub-county trends.</strong> At the moment the drafter only sees programme-level changes, so it cannot flag a sub-county with a large drop, and the draft says so.</li>
+<li><strong>Connect a real source.</strong> A KoboToolbox or DHIS2 extract would bring form versions, free text and CHVs moving between sub-counties. The cleaning rules would need to be rewritten for it; the structure would not.</li>
+<li><strong>Test with a MEAL team</strong> on their own questions and last quarter’s real report.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function() {
+  var storageKey = 'nic-site-theme';
+  var moonIcon = '' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>' +
+    '</svg>';
+  var sunIcon = '' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="4.2"></circle>' +
+    '<path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>' +
+    '</svg>';
+
+  function readStoredTheme() {
+    try {
+      return localStorage.getItem(storageKey);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function persistTheme(theme) {
+    try {
+      localStorage.setItem(storageKey, theme);
+    } catch (error) {
+      // Ignore storage failures; the in-memory theme still works.
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    var root = document.documentElement;
+    var toggle = document.querySelector('.theme-toggle');
+    var navbar = document.querySelector('.navbar');
+
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+
+    if (navbar) {
+      navbar.setAttribute('data-bs-theme', theme === 'dark' ? 'dark' : 'light');
+    }
+
+    if (toggle) {
+      var nextTheme = theme === 'dark' ? 'light' : 'dark';
+      var label = toggle.querySelector('.theme-toggle__label');
+      var icon = toggle.querySelector('.theme-toggle__icon');
+      toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.dataset.theme = theme;
+      if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      if (icon) icon.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+      toggle.dataset.nextTheme = nextTheme;
+    }
+
+    if (persist !== false) {
+      persistTheme(theme);
+    }
+  }
+
+  function detectTheme() {
+    var storedTheme = readStoredTheme();
+    if (storedTheme === 'light' || storedTheme === 'dark') {
+      return storedTheme;
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function injectToggle() {
+    var host = document.querySelector('.quarto-navbar-tools');
+    if (!host || host.querySelector('.theme-toggle')) return;
+
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-toggle';
+    button.innerHTML = '<span class="theme-toggle__icon"></span><span class="theme-toggle__label"></span>';
+    button.addEventListener('click', function() {
+      var currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    host.prepend(button);
+    applyTheme(detectTheme(), false);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    injectToggle();
+
+    var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    var onThemeChange = function(event) {
+      if (readStoredTheme()) return;
+      applyTheme(event.matches ? 'dark' : 'light', false);
+    };
+
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', onThemeChange);
+    } else if (typeof mediaQuery.addListener === 'function') {
+      mediaQuery.addListener(onThemeChange);
+    }
+  });
+})();
+</script>
+<script>
+(function() {
+  function initGalleryLightbox() {
+    var galleryImages = Array.prototype.slice.call(document.querySelectorAll('.gallery-grid .gal-img'));
+    if (!galleryImages.length || document.querySelector('.site-lightbox')) return;
+
+    var overlay = document.createElement('div');
+    overlay.className = 'site-lightbox';
+    overlay.setAttribute('hidden', 'hidden');
+    overlay.innerHTML =
+      '<button type="button" class="site-lightbox__close" aria-label="Close image viewer">Close</button>' +
+      '<div class="site-lightbox__dialog" role="dialog" aria-modal="true" aria-label="Expanded image view">' +
+        '<img class="site-lightbox__image" alt="">' +
+        '<p class="site-lightbox__caption"></p>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var closeBtn = overlay.querySelector('.site-lightbox__close');
+    var lightboxImage = overlay.querySelector('.site-lightbox__image');
+    var lightboxCaption = overlay.querySelector('.site-lightbox__caption');
+    var lastTrigger = null;
+
+    function closeLightbox() {
+      overlay.setAttribute('hidden', 'hidden');
+      document.body.classList.remove('lightbox-open');
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    function openLightbox(img) {
+      lastTrigger = img;
+      lightboxImage.src = img.currentSrc || img.src;
+      lightboxImage.alt = img.alt || '';
+
+      var overlayLabel = '';
+      var labelNode = img.closest('.gal-ph');
+      if (labelNode) {
+        var textNode = labelNode.querySelector('.gal-label');
+        if (textNode) overlayLabel = textNode.textContent || '';
+      }
+      lightboxCaption.textContent = overlayLabel || img.alt || '';
+
+      overlay.removeAttribute('hidden');
+      document.body.classList.add('lightbox-open');
+      closeBtn.focus();
+    }
+
+    galleryImages.forEach(function(img) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', (img.alt || 'Open image') + ' (expanded view)');
+      img.addEventListener('click', function() { openLightbox(img); });
+      img.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    overlay.addEventListener('click', function(event) {
+      if (event.target === overlay) closeLightbox();
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && !overlay.hasAttribute('hidden')) {
+        closeLightbox();
+      }
+    });
+  }
+
+  function initContactForm() {
+    var form = document.getElementById('contactForm');
+    if (!form) return;
+
+    var submitBtn = document.getElementById('sendBtn');
+    var statusEl = document.getElementById('contactFormStatus');
+    var endpoint = form.getAttribute('action');
+
+    function setStatus(message, state) {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.dataset.state = state || '';
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      if (!endpoint) {
+        setStatus('Form endpoint is missing. Please try the email link instead.', 'error');
+        return;
+      }
+
+      var formData = new FormData(form);
+      if (formData.get('_gotcha')) {
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      setStatus('Sending your message...', 'pending');
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json'
+        },
+        body: formData
+      })
+        .then(function(response) {
+          if (!response.ok) {
+            throw new Error('Request failed');
+          }
+          return response.json();
+        })
+        .then(function() {
+          form.reset();
+          setStatus('Message sent. You should receive it in your inbox shortly.', 'success');
+          if (submitBtn) {
+            submitBtn.textContent = 'Message Sent ✓';
+          }
+        })
+        .catch(function() {
+          setStatus('The form could not be sent right now. Please use the email link if this keeps happening.', 'error');
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message →';
+          }
+        });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    initGalleryLightbox();
+    initContactForm();
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/gondamol\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><span class="footer-title">Nichodemus Amollo</span><span class="footer-meta">Statistician and epidemiologist · Programme data, MEL and health financing</span></p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="tel:+254725737867" class="footer-phone">+254 725 737 867</a><span class="footer-meta">Nairobi, Kenya · Open to remote and hybrid work</span></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/gondamol">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/nichodemusamollo/">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0009-0008-1501-601X">
+<p>ORCID</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../../cv/index.html">
+<p>CV</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
