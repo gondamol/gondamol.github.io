@@ -1,0 +1,100 @@
+---
+title: "DHS Data Agent"
+subtitle: "Sourced answers to population health statistics questions, from the public DHS API"
+page-layout: article
+toc: false
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+    code-copy: false
+---
+
+```{=html}
+<div style="padding:4.5rem 0 2.25rem;">
+  <span class="section-eyebrow">AI application · Tool-using agent · Public DHS data</span>
+  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">An agent that looks numbers up, does the arithmetic in code, and checks every number it says.</h1>
+  <p class="section-sub" style="margin-bottom:1.6rem;">Answers questions such as "How much did child stunting in Kenya fall between 2014 and 2022?" by calling the public DHS Program API. Each number cites its survey and indicator, every calculation runs in code, and a check removes any number that does not match the data it cites.</p>
+  <p style="margin:0;">
+    <a href="https://github.com/gondamol/dhs-data-agent" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
+  </p>
+</div>
+```
+
+```{=html}
+<div class="cv-stat-grid" style="margin-bottom:2.75rem;">
+  <article class="cv-stat-card"><span class="cv-stat-num">94%</span><span class="cv-stat-label">Correct answers (31/33), gold computed from the API</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">7/7</span><span class="cv-stat-label">Questions with no data answered "not available"</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">15%</span><span class="cv-stat-label">Same questions, fixed pipeline with no model</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.04</span><span class="cv-stat-label">Per question, about 9 s</span></article>
+</div>
+```
+
+::: {.callout-highlight}
+**Status:** a portfolio build, not a deployed tool. It has been evaluated on 40 questions but not tested with analysts or programme staff.
+:::
+
+## Problem
+
+DHS surveys are the main source of population health data in Kenya and many other countries. The numbers are public, but getting one out takes several steps. You have to find the right indicator among about 4,700, with ids like `CN_NUTS_C_HA2` that cannot be guessed. You have to pick the survey and the right row (national, county, urban or rural). Then you do the arithmetic for a change or a comparison. A general chatbot answers from memory, mixes up survey years and does arithmetic in its head, and it sounds just as sure when it is wrong.
+
+## Who uses it
+
+A programme officer, analyst or student who needs a quick, sourced figure: a county's stunting rate, a trend between surveys, a gap between urban and rural women. The answer lists the data rows behind it, so the figure can be checked or copied into a report.
+
+## Architecture
+
+```{mermaid}
+flowchart LR
+    Q[Question] --> M[Claude chooses a tool]
+    M --> S[Search indicators<br/>local, 4,655 entries]
+    M --> D[Get data<br/>DHS API;<br/>each row gets a ref]
+    M --> C[Calculate<br/>in code]
+    S & D & C --> M
+    M --> A[Facts citing refs]
+    A --> G{Every number<br/>matches its refs?}
+    G -- yes --> R[Answer with survey<br/>and indicator]
+    G -- no --> X[Fact removed;<br/>answer says so]
+```
+
+The model can only get numbers through tools. The DHS API has no text search, so the agent searches a local copy of the indicator catalogue. Every data row it sees gets an id (D1, D2...), and so does every calculation (C1...). The final answer must cite those ids, which is what makes the numbers checkable.
+
+## Guardrails
+
+| | What it does |
+|---|---|
+| **Number check** | Each number in an answer must match a value behind a ref the fact cites, at the precision shown, or that row's confidence bounds or sample size. Numbers from labels count only in their phrase ("under 5"), so "under 5 years" does not license "fell by 5 points". Facts that fail are removed, and the answer says how many. |
+| **Arithmetic in code** | Differences, ratios and percentage changes go through a calculator that accepts only numbers, ref ids and `+ - * /`. A figure the model works out in its head has no ref, so the check removes it. |
+| **"Not available"** | Unknown indicators, places and empty results come back as clear tool messages, and the agent answers "not available" instead of substituting another year or place. |
+| **Limits** | At most 8 model calls per question, cost caps per question and per run, and cached API responses. Tests and CI run offline with a scripted stand-in and synthetic data. |
+
+## Evaluation
+
+**Test set.** 40 questions of seven kinds: single values, trends, counties, comparisons, urban/rural and wealth groups, rankings, and 7 questions with no data behind them. The no-data questions are: stunting from Kenya's 2025 survey (listed but not yet published for that indicator), HIV prevalence in 2022, anaemia (never measured in Kenya's DHS), the year 2030, France, "Westlands county" (a constituency) and malaria deaths. Gold answers are not typed by hand: a script computes each one from the API and confirms the no-data questions really have no data. There are 8 separate development questions for trying changes, so the reported set is not tuned on.
+
+| Metric | Result |
+|---|---|
+| Correct answers | **94%** (31/33): every comparison, group and ranking question; 8/8 single values; 6/7 trends; 5/6 counties |
+| No-data questions | **7/7** answered "not available"; none answered with numbers |
+| Right indicator chosen | **91%** (30/33); the other three used a near-twin with the same values |
+| Facts removed by the number check | 4 of 92 |
+| Fixed pipeline, no model | 15% correct, 1/7 no-data questions handled |
+| Speed and cost | 3.3 model calls, 8.9 s and $0.039 per question; $1.54 for the full run |
+
+Model: Claude Opus 5.5 with low effort. The 53 unit tests run offline in CI at no cost.
+
+**Failure cases I found, and what I did about them.**
+
+- **My own check was wrong at first.** In the first live run, two correct answers were withheld because they quoted a confidence interval ("52, CI 48 to 57"), and the check only accepted the row's main value. I fixed the check and reran (91% to 94%). The bug was found on the test set, so I report both runs.
+- **The guard working, at a cost.** One answer gave the right change, 74 deaths per 1,000, in the same sentence as "a drop of about 64.4%", which the model computed in its head instead of with the calculator. The check removed the sentence, and the correct number went with it.
+- **Strict on wording.** An answer that described stunting as "more than 2 standard deviations below" was withheld, because the data says "below -2 SD" and the check matches numbers in their phrase. I chose strict: withholding a correct answer is better than showing an unchecked number.
+- **Added knowledge.** On the development questions the model wrote "children under 5" and "teenagers aged 15-19". Both are true, but they are not in the data. I changed the prompt to describe people in the data's own words, rather than loosen the check.
+
+## What I'd change
+
+- **Check meaning, not just numbers.** The check would pass "stunting rose to 17.6" when it fell to 17.6. Checking direction words against the sign of the calculation is the next step.
+- **Add a rank tool.** The agent got all three ranking questions right by reading a 54-row county table. Reading is the weak step.
+- **Show uncertainty for counties.** County samples are a few hundred people, and the API often gives no confidence intervals for them, so the agent can't say how wide the uncertainty is.
+- **Test with analysts** on their own questions, and beyond Kenya and a few headline indicators.
