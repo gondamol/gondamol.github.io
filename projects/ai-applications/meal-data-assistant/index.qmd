@@ -1,0 +1,115 @@
+---
+title: "MEAL Data Assistant"
+subtitle: "An indicator warehouse, an assistant that answers programme managers' questions from it, and a donor report drafter"
+page-layout: article
+toc: false
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+    code-copy: false
+---
+
+```{=html}
+<div style="padding:4.5rem 0 2.25rem;">
+  <span class="section-eyebrow">AI application · Data engineering · MEAL · Synthetic programme data</span>
+  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">From raw field exports to checked indicators, answers and a donor report draft.</h1>
+  <p class="section-sub" style="margin-bottom:1.6rem;">dbt and DuckDB turn a community health programme's raw exports into a tested indicator warehouse that logs every data problem it fixes. On top of it, a manager can ask "Which sub-county had the lowest referral completion rate last quarter?" and get an answer with its source rows. The same warehouse drafts the results section of the quarterly report. Every number in the text is checked against the warehouse before anyone sees it.</p>
+  <p style="margin:0;">
+    <a href="demo/" class="btn-solid">Try the recorded demo →</a>
+    <a href="https://github.com/gondamol/meal-data-assistant" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
+  </p>
+</div>
+```
+
+```{=html}
+<figure style="margin:0 0 2.75rem;">
+  <video src="demo/walkthrough.mp4" controls muted playsinline preload="metadata" aria-label="Walkthrough of the MEAL data assistant demo: three questions with their tool calls and checked answers, then the drafted quarterly report." style="width:100%;border:1px solid #e3e6ec;border-radius:10px;"></video>
+  <figcaption style="font-size:.85rem;color:#5b6475;margin-top:.4rem;">55-second walkthrough of the recorded demo (no sound): three questions, then the drafted 2026-Q3 report. Real runs, replayed.</figcaption>
+</figure>
+```
+
+```{=html}
+<div class="cv-stat-grid" style="margin-bottom:2.75rem;">
+  <article class="cv-stat-card"><span class="cv-stat-num">95%</span><span class="cv-stat-label">Correct answers (35/37), gold computed by SQL</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">7/7</span><span class="cv-stat-label">Trap questions declined; none answered with numbers</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">3%</span><span class="cv-stat-label">Same questions, fixed pipeline with no model</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.03</span><span class="cv-stat-label">Per question, about 8 s</span></article>
+</div>
+```
+
+::: {.callout-highlight}
+**Status:** a portfolio build on **synthetic data**, not a deployed system. The programme, its 113 CHVs, 5,383 households and 23,851 visits are generated, with known data problems planted on purpose. No real people.
+:::
+
+## Problem
+
+In most NGO programmes I have worked with, a quarterly figure goes through the same steps. Someone exports CSVs from KoboToolbox, CommCare or DHIS2, and a MEAL officer cleans them in Excel. Someone else computes the indicators again for the donor report. When a manager asks a follow-up question by email, the answer takes days. Duplicates, test submissions and misspelled sub-counties get handled differently each quarter, so the figures in the narrative drift from the figures in the table.
+
+This project keeps the steps together and makes each one checkable. The cleaning rules are code. Each indicator has one definition. Answers and report text can only use numbers that come from the warehouse.
+
+## Who uses it
+
+- **A programme manager** asks a question in plain words and gets an answer with the indicator, place and quarter behind each number, plus the caveats that matter: small denominators, and referrals still inside their 30-day follow-up window.
+- **A MEAL officer** gets a data quality log showing what each rule removed, and a first draft of the results section to review and edit.
+
+## Architecture
+
+```{mermaid}
+flowchart LR
+    R[Raw exports<br/>roster, households,<br/>visits, referrals] --> DBT[dbt + DuckDB<br/>staging → marts<br/>32 models and tests]
+    DBT --> DQ[dq_issues<br/>every rule and<br/>rows affected]
+    DBT --> IV[indicator_values<br/>6 indicators ×<br/>quarter × place]
+    IV & DQ --> T[Tools: indicators,<br/>data quality,<br/>read-only SQL,<br/>calculator]
+    T --> M[Claude]
+    M --> G{Every number<br/>matches a<br/>cited row?}
+    G -- yes --> A[Answer or<br/>report draft]
+    G -- no --> X[Statement removed]
+```
+
+**The warehouse.** Staging models map misspelled sub-counties through a seed table. They give each bad visit exactly one reason it was excluded: duplicate, test or unknown CHV, a date after submission, or an unknown household. Marts build the facts, the dimensions, a data quality log and the indicator table. Rates are ratios of sums, so the programme figure equals the combined sub-county figures, and a dbt test checks this on every build. Referral completion counts only referrals with a full 30-day window before the export date, so the latest quarter is not understated.
+
+**The assistant.** The model reaches numbers only through tools: the indicator table, the data quality log, a read-only SQL tool for counts the indicators don't cover, and a calculator. Every row it sees gets an id (D1, Q1, C1...), and every fact in the answer must cite those ids.
+
+**The report drafter.** The code pulls this quarter's and last quarter's figures and calculates every change and gap to target. One model call then writes the narrative. The model never has to compute a number. The indicator table at the end is rendered straight from the warehouse.
+
+## Guardrails
+
+| | What it does |
+|---|---|
+| **Number check** | Each number in a statement must match a row the statement cites, at the precision shown. Each quarter must belong to a cited row, or to the filter of the SQL query that produced it. Statements that fail are removed, and the reader is told how many. |
+| **Arithmetic in code** | Changes and gaps come from a calculator. A number typed into a calculation must itself be in a cited row, so "35 - 31" passes only if 35 and 31 are in the data. |
+| **"Not available"** | If no indicator, quarter or place matches, the answer says so instead of using a near neighbour. |
+| **Safe SQL** | Read-only connection with file access off. One SELECT only, with blocked keywords, a 10-second timeout and at most 60 rows. |
+| **Limits** | At most 8 model calls per question, and session and run budgets checked before every call. Tests and CI run offline with a scripted stand-in. |
+
+## Evaluation
+
+**Test set.** 44 questions: values, trends, comparisons, targets, rankings, data quality and ad hoc counts. 7 of them are traps: indicators the programme does not track (immunisation, maternal deaths, cost per visit), quarters with no data, and places outside the programme. Gold answers are computed by SQL, and ranking questions have no ties. 8 separate development questions were used for changes, so the reported set was not tuned on.
+
+| Metric | Result |
+|---|---|
+| Correct answers | **95%** (35/37): every value, trend, comparison, ranking and data quality question |
+| Trap questions | **7/7** declined; none answered with numbers |
+| Right data source chosen | 100% (37/37) |
+| Facts removed by the number check | 4 of 93 |
+| Fixed pipeline, no model | 3% correct, 1/7 traps |
+| Speed and cost | 3.3 model calls, 8.3 s and $0.029 per question; $1.26 for the full run |
+
+Model: Claude Opus 5.5 with low effort. dbt runs 32 models, seeds and data tests on every build, and 34 unit tests run offline in CI. A warehouse test checks that every planted data problem is found at its exact count, and recomputes two indicators independently in plain Python.
+
+**Failure cases, and what I did about them.**
+
+- **All three misses are the check being strict, not wrong numbers.** One answer counted "5 of the 9 sub-counties" by reading the rows instead of using a tool, so the count was removed. One correct fact was removed because "child under-5 visits" contains a 5. One correct answer was withheld because it added the data's date range ("from 2025-Q1"), and 2025 was not in the row it cited. These were found on the test set, so I report them rather than tune the check to pass them.
+- **A correct fact removed on the development set.** A SQL answer said "Q4" when the quarter appeared only in the query's filter. The check now accepts quarters from the query that produced the row.
+- **A gap I found while recording the demo.** An answer calculated "35 - 31" from numbers it typed in. The numbers happened to be right, but the check did not require them to come from the data. It does now, and the full evaluation gave the same results after the change.
+- **In the report draft**, the check removed a sentence quoting the "under 20" small-denominator rule, because the rule is in the instructions and not in any data row.
+
+## What I'd change
+
+- **Check wording, not just numbers.** A sentence with the right number but the wrong direction ("rose" where it fell) would pass.
+- **Give the report sub-county trends.** At the moment the drafter only sees programme-level changes, so it cannot flag a sub-county with a large drop, and the draft says so.
+- **Connect a real source.** A KoboToolbox or DHIS2 extract would bring form versions, free text and CHVs moving between sub-counties. The cleaning rules would need to be rewritten for it; the structure would not.
+- **Test with a MEAL team** on their own questions and last quarter's real report.
