@@ -1,0 +1,81 @@
+---
+title: "AI Adoption Kit for a Small NGO"
+subtitle: "An AI use policy, risk register, staff guide in English and Kiswahili, DPIA screening and evaluation template for an organisation that holds minors' health data"
+page-layout: article
+toc: false
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+    code-copy: false
+---
+
+```{=html}
+<div style="padding:4.5rem 0 2.25rem;">
+  <span class="section-eyebrow">AI governance · Data Protection Act, 2019 · Children's and health data · Draft for adoption</span>
+  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">One rule a mentor can apply on a phone, and a short path for everything else.</h1>
+  <p class="section-sub" style="margin-bottom:1.6rem;">Staff at small NGOs already use AI tools, often on personal phones and accounts. At GPAK Girls, a Homa Bay organisation working with pregnant girls and teenage mothers aged 13 to 23, almost every record is a child's health data. This kit lets the team use AI for proposals and reports without a girl's case note ever leaving Kenya in a chat window.</p>
+  <p style="margin:0;">
+    <a href="https://github.com/gondamol/ngo-ai-adoption-kit" class="btn-solid" target="_blank" rel="noopener">Repository ↗</a>
+    <a href="https://github.com/gondamol/ngo-ai-adoption-kit/blob/main/dist/GPAK_AI_adoption_kit.pdf" class="btn-ghost" target="_blank" rel="noopener">Download the kit (PDF) ↗</a>
+    <a href="https://github.com/gondamol/ngo-ai-adoption-kit/blob/main/dist/staff_decision_guide.pdf" class="btn-ghost" target="_blank" rel="noopener">Staff guide, EN and Kiswahili ↗</a>
+  </p>
+</div>
+```
+
+```{=html}
+<div class="cv-stat-grid" style="margin-bottom:2.75rem;">
+  <article class="cv-stat-card"><span class="cv-stat-num">7</span><span class="cv-stat-label">Documents: policy, risk register, staff guide, evaluation template, DPIA screening, register, legal references</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">17</span><span class="cv-stat-label">Risks scored before and after controls, each with a GPAK example and the section of the Act</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">5</span><span class="cv-stat-label">Yes/no questions on one printed page for mentors, in English and Kiswahili</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0</span><span class="cv-stat-label">Tools approved for participant data until a DPIA, a transfer assessment and a contract are in place</span></article>
+</div>
+```
+
+::: {.callout-highlight}
+**Status:** draft v0.2 for GPAK's management and advisory committee, **not yet adopted**, and not legal advice. I founded GPAK Girls and support its MEAL and policy work part time. The kit contains no participant data.
+:::
+
+## The reasoning
+
+Under Kenya's Data Protection Act, 2019, health data is sensitive personal data (s.2), a child's data needs a guardian's consent and must serve the child's best interests (s.33), and sensitive data may leave Kenya only with the person's consent and appropriate safeguards (s.49(1)). The ODPC's *Guidance Note on Artificial Intelligence* (November 2026) adds that sending a request to an AI model hosted abroad "is a transfer of personal data … including where the transfer is transient", and that any AI use on children's or sensitive data is high-risk "irrespective of its size or resources".
+
+So a mentor pasting a case note into a chat assistant "to tidy the wording" is the highest-scoring risk in the register. The policy does not try to list every safe and unsafe tool. It sets one core rule: **no information about a participant goes into an AI tool unless that tool and that use are approved for participant data**, and today none is. Everything else is sorted green, amber or red.
+
+```{mermaid}
+flowchart LR
+    Q[A staff member wants<br/>to use an AI tool] --> P{Any information<br/>about a girl<br/>or her baby?}
+    P -- no --> G[Green: go ahead,<br/>check every fact<br/>and figure]
+    P -- de-identified --> A[Amber: DPIA screening,<br/>approved tool,<br/>Data Protection Lead]
+    P -- identifiable --> R[Red: not allowed]
+    A --> E[Evaluate on 20–50 examples<br/>against criteria set<br/>in advance]
+    E --> REG[Register entry,<br/>review within<br/>12 months]
+```
+
+## What is in it
+
+| Document | For whom | What it does |
+|---|---|---|
+| AI use policy | Everyone; adopted by management | The core rule; green, amber and red uses; accounts and AI features in existing software; what approving a tool for participant data would take; incidents within the 72-hour notification window (s.43) |
+| Risk register | Data Protection Lead, advisory committee | 17 risks, scored before and after controls, each with an owner and the section of the Act |
+| Staff decision guide (EN and Kiswahili) | Mentors, on their phones | Five yes/no questions and ten worked examples on one page |
+| Evaluation template | Whoever proposes an AI use | Success criteria written before testing, with a worked example from my [MEAL data assistant](../meal-data-assistant/index.html) |
+| DPIA screening | Data Protection Lead | Ten questions that decide whether a full impact assessment is needed, and a de-identification checklist |
+| Approved uses register | Data Protection Lead | Tool checklist with provider contract terms, one entry per tool, incident log |
+| Legal references | Management, adviser | Every section of the Act cited in the kit, quoted, plus the guidance note and open legal questions |
+
+## How it was checked
+
+- **Quoted, not paraphrased.** Every legal point is quoted from the Act or the ODPC's guidance. An automated check in CI fails if any document cites a section that is not quoted in the legal references.
+- **The register is data.** The risk register is a CSV; the checker rejects scores outside 1–5, a residual risk higher than the inherent risk, an owner who is not a named role, or a risk without controls. The published table is generated from it.
+- **Checked again when the regulator moved.** Version 0.1 was written before I could read the ODPC's AI guidance. When the final note was issued in November 2026, I checked the kit against it and added what it requires: a register that includes AI features inside existing software, controls on unapproved ("shadow") AI, provider contracts that forbid training on our data, and 48-hour breach notice from providers.
+- **Written for the people who will use it.** Short sentences, examples from GPAK's daily work, and a Kiswahili guide marked as a draft translation that a fluent reviewer must check. That is the same rule the policy sets for AI translations.
+
+## Limitations
+
+- One person's draft. GPAK's staff, management, advisory committee and a lawyer have not yet reviewed it.
+- The likelihood and impact scores are my judgement, not measured.
+- Open legal questions are listed rather than guessed. For example, who consents for a 16-year-old mother estranged from her parents, and whether the s.33(4) counselling exemption covers mentoring.
+- Kenyan law only.

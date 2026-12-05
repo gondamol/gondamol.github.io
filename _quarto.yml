@@ -20,6 +20,7 @@ project:
     - "projects/ai-applications/meal-data-assistant/index.qmd"
     - "projects/ai-applications/qual-coding-assistant/index.qmd"
     - "projects/ai-applications/feedback-triage/index.qmd"
+    - "projects/ai-applications/ngo-ai-adoption-kit/index.qmd"
     - "projects/case-studies/ncd-financing-impact/index.qmd"
     - "projects/dashboards/health-financing-real-time/index.qmd"
     - "projects/real-estate-feasibility-studio/index.qmd"
