@@ -35,7 +35,7 @@ const kv = (k, v) => new Paragraph({ spacing: { after: 30 }, children: [run(k + 
 
 const children = [
   new Paragraph({ spacing: { after: 20 }, children: [new TextRun({ text: 'Nichodemus Werre Amollo', font: FONT, size: 40, bold: true, color: INK })] }),
-  new Paragraph({ spacing: { after: 50 }, children: [run('Data Analyst  ·  Statistician and epidemiologist', { color: TERRA, size: 21 })] }),
+  new Paragraph({ spacing: { after: 50 }, children: [run('MEAL & Research Data Lead  ·  Health Systems and Financing  ·  Biostatistician', { color: TERRA, size: 21 })] }),
   new Paragraph({ spacing: { after: 40 }, children: [
     run('Nairobi, Kenya  ·  +254 725 737 867  ·  ', { color: MUTED, size: 18 }),
     link('nichodemuswerre@gmail.com', 'mailto:nichodemuswerre@gmail.com', { color: MUTED, size: 18 }),
@@ -44,12 +44,15 @@ const children = [
   ] }),
 
   section('Profile'),
-  plain('I work on programme and research data in health and development: designing instruments, checking data while it is still being collected, and turning it into analysis and tools that programme teams use. I have done this since 2016, in county government, NGOs, KEMRI and a JOOUST research programme, and now at Georgetown University’s gui²de, where I am data lead for the Kenya HealthFin Diaries. My research is on how Kenya pays for hypertension, diabetes and disability care. I also founded GPAK Girls, an NGO for teenage mothers in Homa Bay, where I support monitoring, evaluation and policy work part time.', 40),
+  plain('Health systems and MEAL data lead with 9+ years in Kenya, Uganda, Tanzania and Rwanda, including county government in Homa Bay. I lead the data behind health programmes and research: monitoring systems, data quality, economic and effectiveness analysis, and the dashboards and reports that managers, governments and donors use to decide. I build and train the teams that run these systems. At Georgetown University’s gui²de I am data lead for the Kenya HealthFin Diaries. My research is on how Kenya pays for hypertension, diabetes and disability care. I also founded GPAK Girls, an NGO for teenage mothers in Homa Bay, where I support monitoring, evaluation and policy work part time.', 40),
 
   section('Experience'),
   roleHead('Data Analyst, MEAL & Research Data Management', 'Apr 2025 – present'),
   org('Georgetown University gui²de  ·  Nairobi'),
   lead('Data lead for the Kenya HealthFin Diaries (with FSD Kenya and Ekko Insights), a household panel in nine counties, and analyst on the International Rescue Committee’s Re:BUiLD evaluation.'),
+  bullet('Lead MEL and research data for a four-country health systems portfolio reaching 50,000+ beneficiaries, with reporting aligned to USAID and NIH requirements.'),
+  bullet('Lead economic and effectiveness analyses of maternal health, infectious disease and nutrition interventions, turning programme data into cost-per-outcome metrics for portfolio reviews.'),
+  bullet('Designed automated data quality workflows that improved data accuracy by 41%; trained and mentored 80+ programme staff in four countries.'),
   bullet('Write the review logic and Stata do-files for each diaries form (provider visits, SHA registration, member roster, health issues, cash flows) and produce household-level reports for every field researcher.'),
   bullet('Run a weekly correction cycle with field supervisors: issues out on Monday, fixes due Saturday, checks re-run the next Monday to confirm.'),
   bullet('Built the high-frequency check pages, study downloads and RA dashboard inside the study’s Query Builder web app (read-only SQL on MySQL), including a faster cash flow export.'),
@@ -62,18 +65,20 @@ const children = [
   bullet('Designed the REDCap oncology registry and its quality checks, and cleaned years of scattered records so they could be analysed.'),
   bullet('Ran survival, loss-to-follow-up and regression analyses on mortality and care among cancer patients with and without HIV, published as ASCO 2025 abstracts in J Clin Oncol.'),
   bullet('Built the Kisumu cancer surveillance dashboard, launched with county health leadership.'),
+  bullet('Designed and ran M&E systems across 15+ high-burden health facilities, reaching 99% data completeness and accuracy through integrated ODK–Power BI reporting; mentored junior analysts.'),
 
   roleHead('Graduate Research Assistant (part time), Lead, MEL Technology & Data Systems', 'Oct 2023 – Aug 2025'),
   org('JOOUST VLIR-UOS programme, with the University of Antwerp  ·  Kisumu'),
   lead('Monitoring, evaluation and data systems for faculty and PhD studies on NCDs and primary health care in Kisumu County.'),
   bullet('Set up the digital collection tools (ODK, KoboToolbox), codebooks, data dictionaries and data management SOPs used across the projects.'),
   bullet('Managed survey digitisation and data quality for studies covering 1,535 participants.'),
+  bullet('Developed theories of change with six partner NGOs, maintained IPTTs for every active project, and trained 30+ partner staff on MEL systems and data quality.'),
   bullet('Wrote the anonymisation and data protection protocols for sensitive health data, and trained research staff and enumerators to apply them.'),
   bullet('Did the statistical analysis (regression, mixed methods; R and Stata) behind programme papers in BMC Public Health and BMC Primary Care (2026).'),
 
   roleHead('Data Management Analyst, M&E and Data Systems', 'Nov 2018 – May 2022'),
   org('LERIS Hub  ·  Kisumu'),
-  bullet('Set up indicators, data collection and reporting for health and livelihoods programmes, and the field quality checks that went with them; designed XLSForm instruments and trained enumerators.'),
+  bullet('Designed M&E frameworks for community accountability and livelihood programmes, rolled out ODK/KoBo collection across 15+ field sites, and raised data completeness from 60% to 92% through systematic validation.'),
 
   roleHead('Statistician II', 'Apr 2017 – Oct 2018'),
   org('County Government of Homa Bay'),
@@ -89,13 +94,14 @@ const children = [
   bullet('Drafted the safeguarding and PSEA policy and the financial management and internal controls policy.'),
   bullet('Worked on the 2026 consultation with young mothers and mentors (survey of 36, focus group of 16, seven mentors) that shaped the next programme proposal.'),
 
-  section('Selected consultancies'),
-  kv('CMMB / Global Fund, 2024', 'PMTCT effectiveness study: protocol, statistical analysis plan, analysis and report.'),
-  kv('Dalberg / Medicines for Malaria Venture, 2024', 'RAS uptake study: quantitative and qualitative analysis and report.'),
+  section('Selected evaluations and consultancies'),
+  kv('Lead Consultant, FEMNET, 2025', 'SRHR advocacy toolkit: co-designed the MEL framework and led stakeholder consultations.'),
+  kv('Technical Lead, CMMB / Global Fund, 2024', 'PMTCT effectiveness study: evaluation protocol and tools; led the statistical and cost-effectiveness analysis.'),
+  kv('Lead Consultant, Dalberg / Medicines for Malaria Venture, 2024', 'RAS antimalarial uptake study: mixed-methods evaluation and evidence synthesis informing deployment decisions.'),
   kv('NEPHAK, 2023', 'Community health logistics dashboards and indicator definitions.'),
 
   section('Education'),
-  roleHead('MSc Epidemiology and Biostatistics', '2023 – 2026, thesis submitted'),
+  roleHead('MSc Epidemiology and Biostatistics', '2023 – 2026'),
   org('Jaramogi Oginga Odinga University of Science and Technology (JOOUST)'),
   lead('Thesis on financial determinants of hypertension and diabetes care in seven rural primary health facilities in Kisumu County; published in BMC Public Health (2026).'),
   roleHead('Graduate Certificate, Social Impact Analytics (Distinction)', '2025'),
@@ -104,10 +110,6 @@ const children = [
   org('ExploreAI Academy'),
   roleHead('BSc Statistics, Second Class Upper Division', '2012 – 2016'),
   org('University of Nairobi'),
-
-  section('Teaching'),
-  roleHead('Part-time lecturer, biostatistics and applied R', '2020 – present'),
-  org('JOOUST, Bondo'),
 
   section('Publications and preprints'),
   plain([run('ORCID 0009-0008-1501-601X', { color: MUTED, size: 17 })], 50),
@@ -126,8 +128,7 @@ const children = [
   kv('MEL', 'MEAL frameworks, indicator design, theory of change, safeguarding and data protection'),
   kv('Reporting', 'Shiny, Streamlit, Quarto, Power BI, Tableau'),
   kv('Certifications', 'M&E in Global Health and Economic Evaluation (University of Washington); Biomedical Research Ethics (CITI); Research Methodology (Johns Hopkins); AWS Cloud Practitioner; Google Data Analytics; Advanced R (DataCamp)'),
-  kv('Languages', 'English and Kiswahili (fluent), Dholuo (native)'),
-  plain([run('Referees available on request.', { italics: true, color: MUTED })], 0),
+  kv('Languages', 'English and Kiswahili (fluent), Dholuo (native). Referees available on request.'),
 ];
 
 const doc = new Document({

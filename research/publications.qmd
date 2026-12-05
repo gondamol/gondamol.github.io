@@ -148,12 +148,10 @@ format:
 </section>
 
 <section class="s-section" aria-labelledby="service-h">
-  <h2 class="s-label" id="service-h">Service and teaching</h2>
+  <h2 class="s-label" id="service-h">Service</h2>
   <dl class="s-facts">
     <dt>Peer review</dt>
     <dd><em>BMC Health Services Research</em></dd>
-    <dt>Teaching</dt>
-    <dd>Part-time lecturer in biostatistics, Jaramogi Oginga Odinga University of Science and Technology (JOOUST)</dd>
   </dl>
 </section>
 
