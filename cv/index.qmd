@@ -331,6 +331,10 @@ format:
         </div>
         <div class="cvx-earlier-item">
           <span class="cvx-yr">2026</span>
+          <p><strong><a href="../projects/ai-applications/feedback-triage/index.html">Community feedback triage</a></strong>, <em>SMS, WhatsApp and hotline feedback in Kiswahili and Sheng.</em> Scrubs identifying details, sends safeguarding concerns to a person through a local screen and a model flag, categorises the rest and drafts replies for staff, with a DuckDB accountability report. Escalated 27 of 27 concerns, 16 of them indirect, against 12 for keyword rules; category accuracy 0.89. Synthetic messages.</p>
+        </div>
+        <div class="cvx-earlier-item">
+          <span class="cvx-yr">2026</span>
           <p><strong><a href="../projects/ai-applications/afya-guide-rag/index.html">Afya Guide</a></strong>, <em>cited answers from WHO guidance for community health workers.</em> Retrieval-augmented assistant over four WHO documents with page citations, refusal when the guidance is silent and no dosing. On a 40-question evaluation, 29 of 30 answers cited a correct page and all 10 off-topic or dosing questions were refused; a manual review found safety omissions the automated judge missed, which led to an omission check. Not tested with health workers.</p>
         </div>
         <div class="cvx-earlier-item">

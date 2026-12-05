@@ -1,0 +1,78 @@
+---
+title: "Community Feedback Triage"
+subtitle: "Sorting SMS, WhatsApp and hotline feedback in Kiswahili, Sheng and English, with safeguarding concerns sent to a person"
+page-layout: article
+toc: false
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+    code-copy: false
+---
+
+```{=html}
+<div style="padding:4.5rem 0 2.25rem;">
+  <span class="section-eyebrow">AI application · Accountability to affected people · Safeguarding · Synthetic messages</span>
+  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Every message read, sorted and routed, and every safeguarding concern sent to a person.</h1>
+  <p class="section-sub" style="margin-bottom:1.6rem;">Programmes must run feedback lines, but hundreds of short messages in Sheng are hard to keep up with, and a few of them are safeguarding concerns that must reach the right person the same day, often from a message that only hints at the problem. This tool removes identifying details, escalates possible concerns through two independent routes, sorts the rest into standard categories, and drafts replies for staff to approve.</p>
+  <p style="margin:0;">
+    <a href="https://github.com/gondamol/feedback-triage" class="btn-solid" target="_blank" rel="noopener">Repository &amp; results ↗</a>
+    <a href="https://github.com/gondamol/feedback-triage/blob/main/evals/sample_output/report.md" class="btn-ghost" target="_blank" rel="noopener">Sample monthly report ↗</a>
+  </p>
+</div>
+```
+
+```{=html}
+<div class="cv-stat-grid" style="margin-bottom:2.75rem;">
+  <article class="cv-stat-card"><span class="cv-stat-num">27/27</span><span class="cv-stat-label">Safeguarding concerns escalated, 16 of them only hinted at</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">12/27</span><span class="cv-stat-label">Escalated by a keyword screen alone</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0.89</span><span class="cv-stat-label">Category accuracy (Claude Opus 5.5; Haiku 0.85, rules 0.54)</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">1 in 9</span><span class="cv-stat-label">Ordinary messages also sent to the safeguarding person</span></article>
+</div>
+```
+
+::: {.callout-highlight}
+**Status:** a portfolio build tested on **240 synthetic messages** written by a model to a fixed design. Senders, staff and places are invented. The safeguarding messages are non-graphic.
+:::
+
+## How it works
+
+```{mermaid}
+flowchart LR
+    M[Message] --> S[Scrub names,<br/>phones, IDs,<br/>M-Pesa codes]
+    S --> W{Local<br/>safeguarding<br/>screen}
+    W -- match --> P[Safeguarding<br/>focal person<br/>no model, no reply]
+    W -- no match --> C[Claude: category,<br/>urgency, flag,<br/>reply draft]
+    C -- flagged --> P
+    C --> R[Route by category;<br/>reply held if it<br/>promises money or dates]
+    R --> L[DuckDB log →<br/>monthly report]
+```
+
+Categories follow common practice in feedback mechanisms: appreciation, information, assistance requests, service quality, targeting complaints, staff conduct, fraud and corruption, safeguarding, suggestions, and other. Fraud allegations go confidentially to the country director, so they do not reach the person accused. The monthly report counts safeguarding cases but never lists them alongside other feedback.
+
+## Evaluation
+
+**Test set.** The design fixed each message's category, language and channel, and whether to plant an identifying detail. 30 messages are safeguarding concerns, more than half of them *indirect*: a registration officer asking a young mother to "come alone to his place in the evening", or a 13-year-old the elders say "will go to a bwana mkubwa this month". About one in five of the other messages uses words that look alarming but are not ("nilipigwa na mvua", "this delay is killing us"). 200 messages are reported; 40 were kept for development.
+
+| Triage | Concerns escalated | Indirect | Ordinary messages escalated | Cost, 200 messages |
+|---|---|---|---|---|
+| Rules (screen + keywords) | 12/27 | 4/16 | 13/173 | $0 |
+| Screen + Claude Haiku 5.5 | **27/27** | 16/16 | 23/173 | $0.02 |
+| Screen + Claude Opus 5.5 | **27/27** | 16/16 | 18/173 | $0.50 |
+
+All 46 planted identifying details were removed before any model call.
+
+**Failure cases, and what they mean.**
+
+- **A word list misses what matters most.** The screen, written before the data existed, missed 15 of 27 concerns. That included three plain reports of a girl of 12 to 14 being married off, because they said "married off" or "kumuoza" and not the words on my list. A keyword screen on its own is not a safe safeguarding check.
+- **My own bug, found on the development split.** The screen matched *kisu* ("knife") inside **Kisu**mu, so every message from Kisumu went to the safeguarding person. Patterns now match whole words only.
+- **The models err on the safe side, at a cost.** Both escalated every concern, and about 1 in 9 ordinary messages too, mostly hungry children or a sick newborn with no fare to hospital. 13 of those false alarms come from the screen, which on this set caught nothing the models missed. Its value is privacy: 12 concerns reached a person without their text going to an external model. Whether that is worth the extra reviews is the organisation's call, so the README sets out the trade-off instead of deciding it.
+- **Small numbers.** 27 of 27 means no miss in this set, not that the model never misses. A focal person should also review a random sample of messages that were not escalated.
+
+## What I'd change
+
+- **Test on real, consented feedback data** with the safeguarding team, and have a native speaker review the Kiswahili and Sheng.
+- **Allow more than one category per message.** Some messages raise two issues.
+- **Track response times.** Add when each case was closed to the log, so the report can show time to resolution against the programme's standards.
