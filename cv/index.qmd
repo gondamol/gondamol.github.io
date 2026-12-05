@@ -327,6 +327,10 @@ format:
         </div>
         <div class="cvx-earlier-item">
           <span class="cvx-yr">2026</span>
+          <p><strong><a href="../projects/ai-applications/qual-coding-assistant/index.html">Qualitative coding assistant</a></strong>, <em>FGD and KII transcripts in English, Kiswahili and Sheng.</em> Codes transcripts against a codebook with every code backed by a verbatim quote, after scrubbing identifying details in code. F1 0.93 against a gold standard (keywords: 0.45; 0.14 on indirect speech); the scrubber removed 58 of 60 identifiers on held-out text. Synthetic transcripts.</p>
+        </div>
+        <div class="cvx-earlier-item">
+          <span class="cvx-yr">2026</span>
           <p><strong><a href="../projects/ai-applications/afya-guide-rag/index.html">Afya Guide</a></strong>, <em>cited answers from WHO guidance for community health workers.</em> Retrieval-augmented assistant over four WHO documents with page citations, refusal when the guidance is silent and no dosing. On a 40-question evaluation, 29 of 30 answers cited a correct page and all 10 off-topic or dosing questions were refused; a manual review found safety omissions the automated judge missed, which led to an omission check. Not tested with health workers.</p>
         </div>
         <div class="cvx-earlier-item">

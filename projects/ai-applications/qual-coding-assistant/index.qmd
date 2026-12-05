@@ -1,0 +1,79 @@
+---
+title: "Qualitative Coding Assistant"
+subtitle: "Coding focus group and interview transcripts in English, Kiswahili and Sheng, with every code backed by the participant's own words"
+page-layout: article
+toc: false
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+    code-copy: false
+---
+
+```{=html}
+<div style="padding:4.5rem 0 2.25rem;">
+  <span class="section-eyebrow">AI application · Qualitative research · MEAL · Synthetic transcripts</span>
+  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Weeks of transcript coding in minutes, with every code backed by a quote you can check.</h1>
+  <p class="section-sub" style="margin-bottom:1.6rem;">The assistant applies a study's codebook to focus group and interview transcripts that switch between English, Kiswahili and Sheng. Names, places and phone numbers are removed in code before any model sees the text. Every code must come with the participant's own words, and a check drops any code whose quote is not in the transcript.</p>
+  <p style="margin:0;">
+    <a href="https://github.com/gondamol/qual-coding-assistant" class="btn-solid" target="_blank" rel="noopener">Repository &amp; results ↗</a>
+    <a href="https://github.com/gondamol/qual-coding-assistant/blob/main/evals/sample_output/themes.md" class="btn-ghost" target="_blank" rel="noopener">Example theme summary ↗</a>
+  </p>
+</div>
+```
+
+```{=html}
+<div class="cv-stat-grid" style="margin-bottom:2.75rem;">
+  <article class="cv-stat-card"><span class="cv-stat-num">0.93</span><span class="cv-stat-label">F1 against the gold standard (Claude Opus 5.5), 130 turns</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">0.14</span><span class="cv-stat-label">Keyword coder on indirect speech (models: 0.92–0.93)</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">58/60</span><span class="cv-stat-label">Identifying details removed on held-out text</span></article>
+  <article class="cv-stat-card"><span class="cv-stat-num">$0.0015</span><span class="cv-stat-label">Per 10-turn transcript with Claude Haiku 5.5 (F1 0.92)</span></article>
+</div>
+```
+
+::: {.callout-highlight}
+**Status:** a portfolio build tested on **synthetic transcripts** written by a model to a fixed design. All people and places are invented. A blind human-coding check is prepared but not yet done.
+:::
+
+## Problem
+
+Focus groups and key informant interviews are where programme teams hear *why*: why girls miss clinic visits, why referrals stall. But coding 20 transcripts by hand takes a trained person one to three weeks, so the analysis often arrives after the decision. Kenyan transcripts mix English, Kiswahili and Sheng in one sentence. They are full of names and villages, and they cannot be pasted into a chatbot.
+
+## How it works
+
+```{mermaid}
+flowchart LR
+    T[Transcript<br/>MOD / P1 / P2] --> S[Scrub in code<br/>names, places, phones]
+    S --> C[Claude applies<br/>the codebook,<br/>quote per code]
+    C --> Q{Quote found<br/>word for word?}
+    Q -- yes --> K[Codings + theme table<br/>with verified quotes]
+    Q -- no --> D[Code dropped,<br/>listed for review]
+```
+
+The codebook has ten codes on young mothers' access to services: stigma, health worker conduct, transport, childcare, school, money, family support, emotional wellbeing, knowing about services, and peer support. Each code has a definition and "use when" and "not when" rules. The model can only return code ids from the codebook, and each must come with a quote. The theme summary is counts by group plus verified quotes. Interpretation stays with the analyst.
+
+## Evaluation
+
+**A test that keywords cannot pass.** For 156 synthetic turns from 6 focus groups and 6 interviews, the design fixed in code which codes each turn expresses, its language, and whether to plant a name or place. A different model (Claude Sonnet 5.5) wrote each turn to that plan, and the plan is the gold standard. Half the coded turns are **indirect**: written without the codebook's keywords, the way people hint at a problem. 130 turns are reported; 26 were kept for development.
+
+| Coder | F1 | Kappa | Direct | Indirect | Cost, 130 turns |
+|---|---|---|---|---|---|
+| Keywords (no model) | 0.45 | 0.37 | 0.77 | 0.14 | $0 |
+| Claude Opus 5.5 | **0.93** | 0.92 | 0.93 | 0.93 | $0.28 |
+| Claude Haiku 5.5 | 0.92 | 0.91 | 0.94 | 0.92 | $0.014 |
+
+Both models score 0.90–0.95 on English, Kiswahili and mixed turns. Haiku is close to Opus at one twentieth of the cost, so the app uses it by default.
+
+**Failure cases, and what I did about them.**
+
+- **The scrubber was weaker than my own test suggested.** The first version removed 16 of 21 planted details. I added rules and it removed all 21, but that change was made after seeing the misses. On 60 *new* sentences it removed only **31 of 60**: unseen names without a cue ("Anyona alisema...") slipped through. A rule for capitalised words that are not ordinary words fixed this, using words people also write in lowercase as the test. Because I had looked at those 60 sentences, I wrote a second set after freezing the rules: **58 of 60** removed, with no ordinary words masked. Two names still got through, so for real data a person checks the scrubbed text before coding.
+- **The gold standard is imperfect.** The weakest code is emotional wellbeing (F1 0.76). All 9 disagreements are the model adding it, with quotes like "nahisi si peke yangu" ("I feel I'm not alone"), which arguably fit the codebook: the writer expressed feelings it was not asked to. That is the limit of a synthetic test, so the repository includes a blind sheet of 40 turns for a person to code.
+- **An earlier test was too easy.** In the first development run, keywords alone scored 0.75 because the writer used obvious words. Adding indirect turns made the test measure understanding, not word matching.
+
+## What I'd change
+
+- **Real transcripts and a second human coder**, to measure agreement where the gold standard is people, not a plan.
+- **Native-speaker review** of the Kiswahili and Sheng.
+- **Codes across turns.** Some themes build over a conversation; coding is per turn today.

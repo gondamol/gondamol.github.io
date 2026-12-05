@@ -18,6 +18,7 @@ project:
     - "projects/ai-applications/afya-guide-rag/index.qmd"
     - "projects/ai-applications/dhs-data-agent/index.qmd"
     - "projects/ai-applications/meal-data-assistant/index.qmd"
+    - "projects/ai-applications/qual-coding-assistant/index.qmd"
     - "projects/case-studies/ncd-financing-impact/index.qmd"
     - "projects/dashboards/health-financing-real-time/index.qmd"
     - "projects/real-estate-feasibility-studio/index.qmd"
