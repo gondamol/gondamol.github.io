@@ -259,7 +259,7 @@ format:
           <h3 class="cvx-title">Data Analyst, MEAL &amp; Research Data Management</h3>
           <p class="cvx-org">Georgetown University gui²de · Nairobi</p>
         </div>
-        <p class="cvx-lead">Data lead for the <a href="../projects/health-financial-diaries/index.html">Kenya HealthFin Diaries</a> (with FSD Kenya and Ekko Insights), a household panel in nine counties, and analyst on the International Rescue Committee's Re:BUiLD evaluation.</p>
+        <p class="cvx-lead">Data lead for the <a href="../projects/health-financial-diaries/index.html">Kenya HealthFin Diaries</a> (funded by the Gates Foundation, with FSD Kenya and Ekko Insights), a household panel in nine counties, and analyst on the International Rescue Committee's Re:BUiLD evaluation.</p>
         <ul>
           <li>Lead MEL and research data for a four-country health systems portfolio reaching 50,000+ beneficiaries, with reporting aligned to USAID and NIH requirements.</li>
           <li>Lead economic and effectiveness analyses of maternal health, infectious disease and nutrition interventions, turning programme data into cost-per-outcome metrics for portfolio reviews.</li>
@@ -407,7 +407,7 @@ format:
       <div class="cvx-railsec">
         <h2 class="cvx-rail-h">Education</h2>
         <div class="cvx-block">
-          <span class="cvx-yr">2023 – 2026</span>
+          <span class="cvx-yr">2024 – 2026</span>
           <h4>MSc, Epidemiology and Biostatistics</h4>
           <p>Jaramogi Oginga Odinga University of Science and Technology. Thesis: financial determinants of effective hypertension and diabetes care across seven rural primary health facilities in Kisumu County.</p>
         </div>
@@ -424,7 +424,7 @@ format:
         <div class="cvx-block">
           <span class="cvx-yr">2012 – 2016</span>
           <h4>BSc, Statistics (Honours)</h4>
-          <p>University of Nairobi. Second Class Upper Division.</p>
+          <p>University of Nairobi.</p>
         </div>
       </div>
 

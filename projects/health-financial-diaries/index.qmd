@@ -1,7 +1,7 @@
 ---
 title: ""
 pagetitle: "Kenya HealthFin Diaries | Nichodemus Amollo"
-description: "Data checks, correction cycles, exports and field team scoring for the Kenya HealthFin Diaries, a household panel run by FSD Kenya, Ekko Insights and Georgetown gui²de."
+description: "Data checks, correction cycles, exports and field team scoring for the Kenya HealthFin Diaries, a Gates Foundation-funded household panel run by FSD Kenya, Ekko Insights and Georgetown gui²de."
 page-layout: full
 toc: false
 execute:
@@ -22,7 +22,7 @@ format:
   <p class="s-lede">How households in Kenya pay for health care, recorded every couple of weeks rather than remembered once a year. I'm the data lead on the study.</p>
 </header>
 
-<p>The HealthFin Diaries are a collaboration between <a href="https://www.fsdkenya.org/">FSD Kenya</a>, Ekko Insights and Georgetown University's gui²de. Field researchers (RAs) visit the same households across nine counties and record every illness, clinic visit, SHA payment and shilling that comes in or goes out. Over a year that adds up to hundreds of thousands of cash flows.</p>
+<p>The HealthFin Diaries, funded by the Gates Foundation, are a collaboration between <a href="https://www.fsdkenya.org/">FSD Kenya</a>, Ekko Insights and Georgetown University's gui²de. Field researchers (RAs) visit the same households across nine counties and record every illness, clinic visit, SHA payment and shilling that comes in or goes out. Over a year that adds up to hundreds of thousands of cash flows.</p>
 
 <p>Diaries data goes wrong in small ways that pile up. A new household member never gets a roster entry. A clinic visit has a cost but no provider. A cash flow is ten times the household's usual amount because someone added a zero. If nobody catches these within a week or two, the RA can't remember the visit and the household can't either. Most of my work is catching them early and making sure they get fixed.</p>
 
