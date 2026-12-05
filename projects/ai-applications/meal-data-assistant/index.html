@@ -253,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="engineering">Engineering</h2>
 <ul>
 <li><strong>dbt, documented.</strong> Every model and key column is described, and the <a href="dbt-docs/">dbt docs site</a> shows the lineage from each raw export to each indicator.</li>
-<li><strong>Portable SQL.</strong> Dialect differences (date arithmetic, conditional counts, the quarter calendar) are kept in a few macros, so the same project builds on DuckDB locally and in CI, and on Google BigQuery. When I rewrote the models to be portable, the DuckDB output stayed identical: all 546 indicator rows matched.</li>
+<li><strong>Portable SQL.</strong> Dialect differences (date arithmetic, conditional counts, the quarter calendar) are kept in a few macros, so the same project builds on DuckDB locally and in CI, and on Google BigQuery. When I rewrote the models to be portable, the DuckDB output stayed identical: all 546 indicator rows matched. Built on BigQuery, all 41 models and tests passed, and a script compared both warehouses row by row: 546 of 546 indicator rows and 7 of 7 data-quality rows were identical.</li>
 <li><strong>Scheduled pipeline.</strong> A weekly GitHub Actions run rebuilds the warehouse, runs every test, writes a run report (data quality and indicators against target), and keeps the built warehouse and docs as a downloadable artifact.</li>
 </ul>
 </section>
