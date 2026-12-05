@@ -18,6 +18,7 @@ format:
   <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">An agent that looks numbers up, does the arithmetic in code, and checks every number it says.</h1>
   <p class="section-sub" style="margin-bottom:1.6rem;">Answers questions such as "How much did child stunting in Kenya fall between 2014 and 2022?" by calling the public DHS Program API. Each number cites its survey and indicator, every calculation runs in code, and a check removes any number that does not match the data it cites.</p>
   <p style="margin:0;">
+    <a href="demo/" class="btn-solid">Try the recorded demo →</a>
     <a href="https://github.com/gondamol/dhs-data-agent" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
   </p>
 </div>

@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - "projects/ai-applications/*/demo/index.html"
   render:
     - "index.qmd"
     - "about/index.qmd"
