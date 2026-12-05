@@ -4,6 +4,7 @@ project:
   resources:
     - "projects/ai-applications/*/demo/index.html"
     - "projects/ai-applications/*/demo/walkthrough.mp4"
+    - "projects/ai-applications/*/dbt-docs/index.html"
   render:
     - "index.qmd"
     - "about/index.qmd"

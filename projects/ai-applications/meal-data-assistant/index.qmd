@@ -19,7 +19,8 @@ format:
   <p class="section-sub" style="margin-bottom:1.6rem;">dbt and DuckDB turn a community health programme's raw exports into a tested indicator warehouse that logs every data problem it fixes. On top of it, a manager can ask "Which sub-county had the lowest referral completion rate last quarter?" and get an answer with its source rows. The same warehouse drafts the results section of the quarterly report. Every number in the text is checked against the warehouse before anyone sees it.</p>
   <p style="margin:0;">
     <a href="demo/" class="btn-solid">Try the recorded demo →</a>
-    <a href="https://github.com/gondamol/meal-data-assistant" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
+    <a href="dbt-docs/" class="btn-ghost" target="_blank" rel="noopener">dbt docs &amp; lineage ↗</a>
+    <a href="https://github.com/gondamol/meal-data-assistant" class="btn-ghost" target="_blank" rel="noopener">Repository ↗</a>
   </p>
 </div>
 ```
@@ -59,7 +60,7 @@ This project keeps the steps together and makes each one checkable. The cleaning
 
 ```{mermaid}
 flowchart LR
-    R[Raw exports<br/>roster, households,<br/>visits, referrals] --> DBT[dbt + DuckDB<br/>staging → marts<br/>32 models and tests]
+    R[Raw exports<br/>roster, households,<br/>visits, referrals] --> DBT[dbt + DuckDB<br/>staging → marts<br/>41 models, seeds, tests]
     DBT --> DQ[dq_issues<br/>every rule and<br/>rows affected]
     DBT --> IV[indicator_values<br/>6 indicators ×<br/>quarter × place]
     IV & DQ --> T[Tools: indicators,<br/>data quality,<br/>read-only SQL,<br/>calculator]
@@ -74,6 +75,12 @@ flowchart LR
 **The assistant.** The model reaches numbers only through tools: the indicator table, the data quality log, a read-only SQL tool for counts the indicators don't cover, and a calculator. Every row it sees gets an id (D1, Q1, C1...), and every fact in the answer must cite those ids.
 
 **The report drafter.** The code pulls this quarter's and last quarter's figures and calculates every change and gap to target. One model call then writes the narrative. The model never has to compute a number. The indicator table at the end is rendered straight from the warehouse.
+
+## Engineering
+
+- **dbt, documented.** Every model and key column is described, and the [dbt docs site](dbt-docs/) shows the lineage from each raw export to each indicator.
+- **Portable SQL.** Dialect differences (date arithmetic, conditional counts, the quarter calendar) are kept in a few macros, so the same project builds on DuckDB locally and in CI, and on Google BigQuery. When I rewrote the models to be portable, the DuckDB output stayed identical: all 546 indicator rows matched.
+- **Scheduled pipeline.** A weekly GitHub Actions run rebuilds the warehouse, runs every test, writes a run report (data quality and indicators against target), and keeps the built warehouse and docs as a downloadable artifact.
 
 ## Guardrails
 
@@ -98,7 +105,7 @@ flowchart LR
 | Fixed pipeline, no model | 3% correct, 1/7 traps |
 | Speed and cost | 3.3 model calls, 8.3 s and $0.029 per question; $1.26 for the full run |
 
-Model: Claude Opus 5.5 with low effort. dbt runs 32 models, seeds and data tests on every build, and 34 unit tests run offline in CI. A warehouse test checks that every planted data problem is found at its exact count, and recomputes two indicators independently in plain Python.
+Model: Claude Opus 5.5 with low effort. dbt runs 41 models, seeds and data tests on every build, and 38 unit tests run offline in CI. A warehouse test checks that every planted data problem is found at its exact count, and recomputes two indicators independently in plain Python.
 
 **Failure cases, and what I did about them.**
 
