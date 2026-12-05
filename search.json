@@ -809,7 +809,7 @@
     "href": "projects/ai-applications/dhs-data-agent/index.html",
     "title": "DHS Data Agent",
     "section": "",
-    "text": "AI application · Tool-using agent · Public DHS data\n  \n  Answers questions such as \"How much did child stunting in Kenya fall between 2014 and 2022?\" by calling the public DHS Program API. Each number cites its survey and indicator, every calculation runs in code, and a check removes any number that does not match the data it cites.\n  \n    Repository & documentation ↗"
+    "text": "AI application · Tool-using agent · Public DHS data\n  \n  Answers questions such as \"How much did child stunting in Kenya fall between 2014 and 2022?\" by calling the public DHS Program API. Each number cites its survey and indicator, every calculation runs in code, and a check removes any number that does not match the data it cites.\n  \n    Try the recorded demo →\n    Repository & documentation ↗"
   },
   {
     "objectID": "projects/ai-applications/dhs-data-agent/index.html#problem",
@@ -1047,7 +1047,7 @@
     "href": "projects/ai-applications/afya-guide-rag/index.html",
     "title": "Afya Guide RAG",
     "section": "",
-    "text": "AI application · Retrieval-augmented generation · Public WHO guidance\n  \n  Answers community health worker questions on hypertension and type 2 diabetes using only four public WHO documents (HEARTS and PEN). Every point cites a document and page. Personal details are removed before anything leaves the device, and spending is capped.\n  \n    Repository & documentation ↗"
+    "text": "AI application · Retrieval-augmented generation · Public WHO guidance\n  \n  Answers community health worker questions on hypertension and type 2 diabetes using only four public WHO documents (HEARTS and PEN). Every point cites a document and page. Personal details are removed before anything leaves the device, and spending is capped.\n  \n    Try the recorded demo →\n    Repository & documentation ↗"
   },
   {
     "objectID": "projects/ai-applications/afya-guide-rag/index.html#problem",
