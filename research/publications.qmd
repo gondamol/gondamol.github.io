@@ -1,6 +1,6 @@
 ---
 title: ""
-pagetitle: "Research | Nichodemus Amollo"
+pagetitle: "Research"
 description: "Publications and preprints on health financing, insurance and chronic care in Kenya."
 page-layout: full
 toc: false
@@ -24,6 +24,7 @@ format:
     <li><a href="https://orcid.org/0009-0008-1501-601X">ORCID 0009-0008-1501-601X</a></li>
     <li><a href="thesis.html">MSc thesis</a></li>
   </ul>
+  <p class="s-muted">Also published as Were NA (the two 2025 ASCO abstracts).</p>
 </header>
 
 <section class="s-section" aria-labelledby="themes-h">

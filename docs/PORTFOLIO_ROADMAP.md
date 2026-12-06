@@ -1,0 +1,91 @@
+# Portfolio roadmap: 30-day improvement plan
+
+Companion to `docs/PORTFOLIO_AUDIT.md`. The order follows one rule: **fix what could cost you an offer before adding anything new.** Every item names the evidence it needs. Nothing is invented to fill a gap.
+
+Owner key: **You** = only you can do it (facts, permissions, referees). **Build** = an implementation task that can be done in the repo once the facts are settled.
+
+---
+
+## Week 1 (days 1–7): integrity and consistency
+
+Goal: the CV, site and LinkedIn tell the same, verifiable story.
+
+| # | Task | Owner | Done when |
+|---|---|---|---|
+| 1.1 | Work through audit section 4 (items 1–11, 13–16). For each claim, find the evidence or delete the claim. | You | Every CV bullet can be explained in an interview with a source |
+| 1.2 | Rewrite the CV headline and profile with the real title: "Data Analyst, MEAL & Research Data Management (data lead, Kenya HealthFin Diaries)". Drop the countries you cannot name projects for. | You + Build | CV, homepage meta description and LinkedIn match |
+| 1.3 | Regenerate the PDF from `cv/make_cv.js` after 1.1–1.2 (see "Rebuilding the CV PDF" below). Check that it is two pages and that `pdftotext` output reads in order (ATS). | Build | PDF matches the HTML CV line for line |
+| 1.4 | Add "also published as Were NA" to the publications page. Claim all 7 outputs in ORCID. Create a Google Scholar profile and link it. | You + Build | ORCID shows 7 works; Scholar is linked in the header |
+| 1.5 | Standardise co-author name formatting ("Ouma OJ" vs "Ogol J"). | Build | One form site-wide |
+| 1.6 | Unlist the legacy pages (`/skills/`, `/software/`, `/resources/`, `/visualizations/`, `/tidy-tuesday/*`) from `project.render`. Delete them from gh-pages on the next deploy. | Build (needs your OK) | Sitemap lists only current pages |
+| 1.7 | Add Open Graph, Twitter card, canonical and Person JSON-LD (name, jobTitle, affiliation, sameAs: ORCID, GitHub, LinkedIn, Scholar). | Build | A LinkedIn share shows a preview card; Rich Results test passes |
+| 1.8 | Fix `pagetitle` on Writing, Life and TidyTuesday. Rename image files that contain spaces. Replace the JPEG favicon. | Build | No `index –` titles; no spaces in asset paths |
+
+## Week 2 (days 8–14): evidence of impact on the real work
+
+Goal: each flagship page answers "so what?" with a number or an honest "not yet measured".
+
+| # | Task | Owner | Done when |
+|---|---|---|---|
+| 2.1 | **HealthFin:** pull aggregated, non-identifying metrics you already hold: flags per interview by month since the checks began, share of flags resolved within a week, and cash-flow export time before and after the rewrite. Clear them with the study lead. | You | Approved numbers in hand |
+| 2.2 | Add a small time-series chart (2.1) and a data-flow diagram (tablet app → MySQL → read-only SQL/Stata → RA reports → weekly cycle → dashboard) to the HealthFin page. State team size (RAs, supervisors, counties). | Build | The page has one diagram, one outcome chart and team scope |
+| 2.3 | **Kisumu:** move the post to `projects/kisumu-cancer-surveillance/` with a redirect from the old URL. Confirm which figures are published (ASCO abstracts) and get PI permission for the rest. State abstractor team size and your exact role in the dashboard build. Remove the defensive "first in the region" sentence. | You + Build | Case study in the standard template; every number sourced |
+| 2.4 | **Re:BUiLD:** state the deployment status honestly (piloted, in training or not yet used) and any usage you can share. | You + Build | One sentence on status |
+| 2.5 | Apply one template to all four flagship pages: *Context · My role and team · What I built · How it works · Results · Limits · What stays private*. | Build | Four pages share one structure |
+
+## Week 3 (days 15–21): show statistical depth
+
+Goal: close the biostatistics gap with one public, reproducible, real-data project.
+
+| # | Task | Owner | Done when |
+|---|---|---|---|
+| 3.1 | Publish a public repository for the KDHS hypertension/diabetes preprint: survey design object, weights, strata and clusters, models, sensitivity analyses and table generation. Use public KDHS data only, with a note on how to request access (DHS terms forbid redistributing the microdata). Use `renv`, a README and one-command reproduction. | You + Build | A stranger can reproduce Table 1 and the main model |
+| 3.2 | Add a "Methods" panel to each preprint summary on the Research page: design, n, weighting, model, robustness checks and a code link. | Build | Each preprint shows how, not just what |
+| 3.3 | Write one methods essay, either "Complex survey design in KDHS: what changes when you get it wrong" (with code) or "What a causal forest can and cannot tell a caseworker" (cleared with the gui²de team). | You | Published under Writing and featured on the homepage |
+| 3.4 | Optional, for the Senior Biostatistician track: add a sample statistical analysis plan (from a public or synthetic study) as a PDF. | You | Linked from Research |
+
+## Week 4 (days 22–30): focus, design and launch
+
+Goal: a simpler site in the spirit of the reference you liked, with a two-minute path for every audience.
+
+| # | Task | Owner | Done when |
+|---|---|---|---|
+| 4.1 | **Typography:** move to one sans (Inter) and one mono (JetBrains Mono or DM Mono). Drop Playfair Display and Noto Sans Condensed. Keep the existing `s-*` listing layout. | Build | Two font families; fewer font requests |
+| 4.2 | **Navigation:** About · Research · Projects · Writing · CV. Projects page order: Programmes and studies → Research → Lab (3 featured AI/data engineering builds: MEAL assistant, qualitative coding, feedback triage) → other practice work collapsed. | Build | Real work clearly outweighs practice work |
+| 4.3 | **Homepage:** a headline with outcome and scope, one paragraph, the four flagship rows, three publications and three writing links. Cut "Recent" to three items or remove it. Widen the contact line beyond East Africa if you want international roles. | Build | The homepage fits about two screens on a laptop |
+| 4.4 | Add a "How I lead data teams" paragraph to About, using only the facts gathered in 2.2 and 2.3. | You + Build | Leadership claims backed by numbers |
+| 4.5 | Decide the second CV: keep the two-page executive PDF and add a comprehensive research CV (all roles, consultancies with scope, every output, training given, peer review). Generate both from one data file so they cannot drift. | Build | Two PDFs from one source |
+| 4.6 | **Pre-launch QA:** `quarto render` from a clean `_site`, an internal link check, an external link check, mobile at 375 px, keyboard-only navigation, Lighthouse accessibility ≥ 95, and a review of the PDFs. Grep the repo for names, phone numbers in images, and keys. | Build | Checklist below fully ticked |
+| 4.7 | Ask two people from the target audience (one PI, one INGO MEAL lead) to do the two-minute test: "What would you hire this person for?" | You | Their answer matches your positioning |
+
+---
+
+## Pre-launch checklist
+
+- [ ] Every CV number traces to evidence (audit §4)
+- [ ] CV HTML = CV PDF = LinkedIn (titles, dates, employers)
+- [ ] Preprints never labelled as peer-reviewed; author order matches Crossref
+- [ ] No participant names, household details, partner extracts or unredacted RA names
+- [ ] `quarto render` clean; no broken internal links
+- [ ] OG/canonical/JSON-LD present; sitemap contains only live pages
+- [ ] Mobile 375 px with no horizontal overflow; keyboard focus visible
+- [ ] External demos load, or are labelled "may take ~30 s to wake"
+
+## Rebuilding the CV PDF
+
+`cv/make_cv.js` writes a `.docx`. LibreOffice converts it to PDF.
+
+```bash
+# one-off: install the docx library outside the repo
+mkdir -p /tmp/cvbuild && (cd /tmp/cvbuild && npm init -y && npm install docx@9)
+NODE_PATH=/tmp/cvbuild/node_modules node cv/make_cv.js /tmp/cvbuild/cv.docx
+(cd /tmp/cvbuild && soffice --headless --convert-to pdf cv.docx)
+pdfinfo /tmp/cvbuild/cv.pdf | grep Pages   # must be 2
+cp /tmp/cvbuild/cv.pdf cv/Nichodemus_Amollo_CV.pdf
+```
+
+(`cv/make_cv.py` is an older ReportLab version with a stale output path. Retire it to avoid two sources of truth.)
+
+## Deployment
+
+Pushing to `main` triggers the Quarto publish workflow, which deploys to `gh-pages`. Work on a branch, review the rendered preview locally (`quarto preview`), then merge.

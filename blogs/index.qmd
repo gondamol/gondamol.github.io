@@ -1,5 +1,7 @@
 ---
 title: ""
+pagetitle: "Writing"
+description: "Essays and technical notes on health financing, research data systems, MEAL and applied statistics by Nichodemus Amollo."
 subtitle: ""
 page-layout: full
 listing:

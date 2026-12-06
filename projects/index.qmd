@@ -1,6 +1,6 @@
 ---
 title: ""
-pagetitle: "Projects | Nichodemus Amollo"
+pagetitle: "Projects"
 description: "Field data systems, MEAL and research work by Nichodemus Amollo: Kenya HealthFin Diaries, GPAK Girls, IRC Re:BUiLD targeting and the Kisumu cancer dashboard."
 page-layout: full
 toc: false

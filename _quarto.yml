@@ -28,19 +28,9 @@ project:
     - "cv/index.qmd"
     - "personal/index.qmd"
     - "blogs/index.qmd"
-    - "resources/index.qmd"
-    - "skills/index.qmd"
-    - "software/index.qmd"
-    - "visualizations/index.qmd"
     - "research/publications.qmd"
     - "research/thesis.qmd"
     - "research/thesis-presentation.qmd"
-    - "tidy-tuesday/index.qmd"
-    - "tidy-tuesday/2024-maternal-mortality.qmd"
-    - "tidy-tuesday/2023-mental-health.qmd"
-    - "tidy-tuesday/food-security.qmd"
-    - "tidy-tuesday/financial-inclusion.qmd"
-    - "tidy-tuesday/income-inequality-health.qmd"
     # Curated writing only (KEEP set); SEO career posts excluded from render/listing
     - "posts/47-facility-decision-space-chronic-care/index.qmd"
     - "posts/kisumu-cancer-dashboard/index.qmd"
@@ -60,7 +50,12 @@ website:
   title: "Nichodemus Amollo"
   site-url: "https://gondamol.github.io"
   description: "Statistician and epidemiologist in Nairobi, Kenya. Programme and research data for health and development, MEL, and research on health financing and chronic care."
-  favicon: "img/profile.jpeg"
+  favicon: "img/favicon.png"
+  image: "img/og-portrait.jpg"
+  open-graph:
+    locale: en_GB
+    site-name: "Nichodemus Amollo"
+  twitter-card: true
 
   navbar:
     background: dark
@@ -111,6 +106,7 @@ execute:
 
 format:
   html:
+    canonical-url: true
     theme:
       light: [flatly, custom.scss, styles.scss, _simple.scss]
     toc: false

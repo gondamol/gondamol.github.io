@@ -1,5 +1,7 @@
 ---
 title: ""
+pagetitle: "Life"
+description: "Goats, farming and life outside work in Homa Bay, Kenya."
 page-layout: full
 toc: false
 ---
@@ -252,7 +254,7 @@ toc: false
 
       <div class="gal-item gal-tall">
         <div class="gal-ph">
-          <img src="../img/new profile pic.jpeg"
+          <img src="../img/nichodemus-amollo.jpg"
                alt="Portrait photo after training"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Energy & Focus</span></div>

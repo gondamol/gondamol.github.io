@@ -1,7 +1,7 @@
 ---
 title: ""
-pagetitle: "Nichodemus Amollo | Statistician and epidemiologist"
-description: "MEAL and research data lead, statistician and epidemiologist in Nairobi. Data lead for the Kenya HealthFin Diaries at Georgetown gui²de; research on health financing and chronic care; founder of GPAK Girls."
+pagetitle: "Epidemiologist, biostatistician and research data specialist"
+description: "Epidemiologist, biostatistician and research data specialist in Nairobi. Data lead for the Kenya HealthFin Diaries at Georgetown gui²de; research on health financing and chronic care; founder of GPAK Girls."
 page-layout: full
 title-block-banner: false
 toc: false
@@ -15,6 +15,29 @@ format:
 ---
 
 ```{=html}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nichodemus Werre Amollo",
+  "alternateName": ["Nichodemus Amollo", "Nichodemus Amollo Were"],
+  "url": "https://gondamol.github.io/",
+  "image": "https://gondamol.github.io/img/og-portrait.jpg",
+  "jobTitle": "Data Analyst, MEAL and Research Data Management",
+  "worksFor": {"@type": "Organization", "name": "Georgetown University gui2de"},
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "Jaramogi Oginga Odinga University of Science and Technology"},
+    {"@type": "CollegeOrUniversity", "name": "University of Nairobi"}
+  ],
+  "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
+  "knowsAbout": ["Epidemiology", "Biostatistics", "Research data management", "Monitoring and evaluation", "Health financing", "Causal inference"],
+  "sameAs": [
+    "https://orcid.org/0009-0008-1501-601X",
+    "https://github.com/gondamol",
+    "https://www.linkedin.com/in/nichodemusamollo/"
+  ]
+}
+</script>
 <main class="s-page">
 
 <section class="s-intro" aria-label="Introduction">
@@ -22,7 +45,7 @@ format:
     <p class="s-intro__name" role="heading" aria-level="1">Nichodemus Amollo</p>
     <p class="s-intro__role">Statistician and epidemiologist · Nairobi, Kenya</p>
     <p class="s-lede">I work on the data side of health and development programmes: the questionnaires, the checks that run while data is still coming in, and the analysis and tools people use to decide what to do next.</p>
-    <p>At <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">Georgetown University's gui²de</a> I lead MEAL and research data across a four-country health systems portfolio, and I'm the data lead for the Kenya HealthFin Diaries with FSD Kenya and Ekko Insights, where field researchers visit the same households every couple of weeks and record how they pay for health care. I also built the caseworker app for IRC's Re:BUiLD cash-plus targeting work.</p>
+    <p>At <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">Georgetown University's gui²de</a> I'm the data lead for the Kenya HealthFin Diaries with FSD Kenya and Ekko Insights, where field researchers visit the same households every couple of weeks and record how they pay for health care. I also led development of the caseworker app for IRC's Re:BUiLD cash-plus targeting work in Kampala and Nairobi.</p>
     <p>Outside gui²de I research how Kenya pays for hypertension and diabetes care, and I founded <a href="https://www.gpakgirls.org/team">GPAK Girls</a>, an NGO in Homa Bay that works with teenage mothers. There I do the monitoring and evaluation, the data systems and a good share of the proposal writing.</p>
     <ul class="s-links" aria-label="Contact and profiles">
       <li><a href="mailto:nichodemuswerre@gmail.com">Email</a></li>
@@ -32,7 +55,7 @@ format:
       <li><a href="https://www.linkedin.com/in/nichodemusamollo/">LinkedIn</a></li>
     </ul>
   </div>
-  <img class="s-intro__photo" src="img/new profile pic.jpeg" alt="Portrait of Nichodemus Amollo">
+  <img class="s-intro__photo" src="img/nichodemus-amollo.jpg" alt="Portrait of Nichodemus Amollo">
 </section>
 
 <section class="s-section" aria-labelledby="work-h">

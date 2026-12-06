@@ -1,6 +1,6 @@
 ---
 title: ""
-pagetitle: "Re:BUiLD targeting app | Nichodemus Amollo"
+pagetitle: "Re:BUiLD targeting app"
 description: "A Shiny app for IRC caseworkers that turns gui²de's causal forest targeting models for Re:BUiLD into a per-person, cost-aware recommendation."
 page-layout: full
 toc: false

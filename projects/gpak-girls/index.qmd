@@ -1,6 +1,6 @@
 ---
 title: ""
-pagetitle: "MEAL at GPAK Girls | Nichodemus Amollo"
+pagetitle: "MEAL at GPAK Girls"
 description: "Monitoring, evaluation and policy work for GPAK Girls, a Homa Bay NGO that supports teenage mothers: a MEAL framework built around services received, a consultation with young mothers, and the policies behind them."
 page-layout: full
 toc: false

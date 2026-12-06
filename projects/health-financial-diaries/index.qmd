@@ -1,6 +1,6 @@
 ---
 title: ""
-pagetitle: "Kenya HealthFin Diaries | Nichodemus Amollo"
+pagetitle: "Kenya HealthFin Diaries"
 description: "Data checks, correction cycles, exports and field team scoring for the Kenya HealthFin Diaries, a Gates Foundation-funded household panel run by FSD Kenya, Ekko Insights and Georgetown gui²de."
 page-layout: full
 toc: false
