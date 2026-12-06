@@ -1,4 +1,5 @@
 // Builds cv/Nichodemus_Amollo_CV.docx. Run: node cv/make_cv.js cv/Nichodemus_Amollo_CV.docx (needs 'npm install docx'),
+// Research CV: CV_FULL=1 node cv/make_cv.js cv/Nichodemus_Amollo_Research_CV.docx (adds research, methods, service and full author lists)
 // then: soffice --headless --convert-to pdf --outdir cv cv/Nichodemus_Amollo_CV.docx
 const fs = require('fs');
 const {
@@ -6,6 +7,7 @@ const {
   LevelFormat, BorderStyle, TabStopType, Tab,
 } = require('docx');
 
+const FULL = process.env.CV_FULL === '1';
 const INK = '1A1A18', TERRA = 'B84E16', MUTED = '6B6560', RULE = 'C9C1B5';
 const FONT = 'Arial';
 
@@ -35,7 +37,7 @@ const kv = (k, v) => new Paragraph({ spacing: { after: 30 }, children: [run(k + 
 
 const children = [
   new Paragraph({ spacing: { after: 20 }, children: [new TextRun({ text: 'Nichodemus Werre Amollo', font: FONT, size: 40, bold: true, color: INK })] }),
-  new Paragraph({ spacing: { after: 50 }, children: [run('Epidemiologist and Biostatistician  ·  MEAL and Research Data Systems  ·  Health Financing', { color: TERRA, size: 21 })] }),
+  new Paragraph({ spacing: { after: 50 }, children: [run((FULL ? 'Research CV  ·  ' : '') + 'Epidemiologist and Biostatistician  ·  MEAL and Research Data Systems  ·  Health Financing', { color: TERRA, size: 21 })] }),
   new Paragraph({ spacing: { after: 40 }, children: [
     run('Nairobi, Kenya  ·  +254 725 737 867  ·  ', { color: MUTED, size: 18 }),
     link('nichodemuswerre@gmail.com', 'mailto:nichodemuswerre@gmail.com', { color: MUTED, size: 18 }),
@@ -94,6 +96,17 @@ const children = [
   bullet('Drafted the safeguarding and PSEA policy and the financial management and internal controls policy.'),
   bullet('Worked on the 2026 consultation with young mothers and mentors (survey of 36, focus group of 16, seven mentors) that shaped the next programme proposal.'),
 
+  ...(FULL ? [
+    section('Research in progress'),
+    plain([run('Systematic review and meta-analysis: lifestyle modification for type 2 diabetes remission and hypertension normalisation in low- and middle-income countries. ', { bold: true }), run('Lead author and guarantor, with Herman L, Opondo NA and Ogola J. PROSPERO CRD420261409919, registered May 2026. Protocol, search strategy, screening, extraction, risk-of-bias templates and the R meta-analysis pipeline are public; the full multi-database, dual-reviewer review is pending.')]),
+    plain([run('Pre-SHA baseline studies on KDHS 2022. ', { bold: true }), run('Survey-weighted analyses of insurance, service use and payment at the point of care among adults with disability and adults with diagnosed hypertension or diabetes. Code: github.com/gondamol/Kenya_DHS_Studies.')]),
+    section('Independent technical projects (synthetic or public data)'),
+    bullet([run('MEAL data assistant (2026): ', { bold: true }), run('dbt and DuckDB indicator warehouse with a data quality log; an agent answers managers\' questions and drafts report sections with every number checked against the warehouse. Correct on 35 of 37 questions with SQL-computed gold; all 7 trap questions declined. Builds identically on BigQuery.')]),
+    bullet([run('Qualitative coding assistant (2026): ', { bold: true }), run('codes FGD and KII transcripts in English, Kiswahili and Sheng against a codebook, every code backed by a verbatim quote; F1 0.93 against a gold standard (keywords 0.45).')]),
+    bullet([run('Community feedback triage (2026): ', { bold: true }), run('scrubs identifying details and escalates safeguarding concerns; 27 of 27 concerns escalated, against 12 for keyword rules.')]),
+    bullet([run('Afya Guide and DHS data agent (2026): ', { bold: true }), run('a cited-answer assistant over WHO guidance with refusal and no dosing, and a tool-using agent over the DHS API that checks every number against its source row; each with a 40-question evaluation.')]),
+    bullet([run('AI adoption kit for GPAK Girls (2026): ', { bold: true }), run('AI use policy, risk register, staff guide and DPIA screening for an NGO holding minors\' health data, quoted from Kenya\'s Data Protection Act, 2019. Draft for adoption.')]),
+  ] : []),
   section('Selected evaluations and consultancies'),
   kv('CMMB, 2024 (via LERIS Hub)', 'Endline evaluation of the eMTCT Combination Program, Siaya and Migori: led the statistical analysis (Stata, R, Dedoose), reports and dashboards.'),
   kv('Medicines for Malaria Venture, 2024 (via LERIS Hub)', 'Study lead on drivers of rectal artesunate uptake in sub-Saharan Africa: evidence synthesis and recommendations.'),
@@ -116,10 +129,21 @@ const children = [
   plain([run('Amollo NW', { bold: true }), run(', Ogol J (2026). Insurance coverage, healthcare use, and outpatient payment among adults with disability in Kenya before the SHA transition. '), run('medRxiv', { italics: true }), run(' preprint.')]),
   plain([run('Amollo NW', { bold: true }), run(', Hyera HF, Ouma OJ (2026). Health insurance coverage, affordability barriers, and treatment gaps among Kenyan adults with diagnosed hypertension or diabetes before the SHA transition. '), run('medRxiv', { italics: true }), run(' preprint.')]),
   plain([run('Amollo N', { bold: true }), run(', Ogol J, Owenga JA (2026). Type 2 diabetes remission in sub-Saharan Africa: why pragmatic lifestyle trials are a health system priority. '), run('Qeios', { italics: true }), run(' preprint.')]),
-  plain([run('Ouma OJ, Omondi D, Museve E, Akinyi I, '), run('Amollo NW', { bold: true }), run(', et al. (2026). Addressing priority gaps in access and quality of NCD services in primary care settings in rural Kenya. '), run('BMC Primary Care', { italics: true }), run(' 27:192.')]),
-  plain([run('Mangale DI, Adhiambo H, Adagi PA, Nyandieka E, Abente B, Achieng S, Atieno D, '), run('Were NA', { bold: true }), run(', et al. (2025). Characteristics and mortality risk among esophageal cancer patients with varied HIV status seeking care in western Kenya. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
+  plain([run('Ouma OJ, Omondi D, Museve E, Akinyi I, '), run('Amollo NW', { bold: true }), run(FULL ? ', Ogutu S, Obinge E, Owenga J, Ayodo G, Bogers J, van Olmen J (2026). ' : ', et al. (2026). Addressing priority gaps in access and quality of NCD services in primary care settings in rural Kenya. '), run('BMC Primary Care', { italics: true }), run(' 27:192.')]),
+  plain([run('Mangale DI, Adhiambo H, Adagi PA, Nyandieka E, Abente B, Achieng S, Atieno D, '), run('Were NA', { bold: true }), run((FULL ? ', Wafula C, Mcligeyo AA, Odeny TA' : ', et al.') + ' (2025). Characteristics and mortality risk among esophageal cancer patients with varied HIV status seeking care in western Kenya. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
   plain([run('Odeny TA, Adhiambo HF, Mangale DI, '), run('Were NA', { bold: true }), run(', Nyandieka E, Adagi PA, Achieng S, Atieno D (2025). Survival disparities in cervical cancer patients with and without HIV at JOOTRH. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
 
+  ...(FULL ? [
+    section('Research methods'),
+    kv('Survey statistics', 'complex survey design (clusters, strata, weights, subsample weights, domain estimation), survey-weighted Poisson and logistic regression, prevalence ratios, concentration indices'),
+    kv('Clinical and epidemiological', 'survival and loss-to-follow-up analysis, registry design and clinical data abstraction (REDCap)'),
+    kv('Causal and evaluation', 'causal forest estimates in decision tools, endline programme evaluation, theory of change and results frameworks'),
+    kv('Evidence synthesis and qualitative', 'systematic review and meta-analysis (PROSPERO-registered), mixed methods, FGD and KII design and coding'),
+    kv('Data quality', 'high-frequency checks, back-checks, weekly correction cycles, disclosure review for public data release'),
+    section('Professional service'),
+    kv('Peer review', 'BMC Health Services Research'),
+    kv('Training and mentoring', 'field researchers and enumerators (HealthFin Diaries, Re:BUiLD), chart abstraction research assistants (KEMRI), graduate researchers (JOOUST VLIR-UOS)'),
+  ] : []),
   section('Skills'),
   kv('Statistics', 'R, Stata, Python; regression, survival analysis, causal forests, quasi-experimental designs, mixed methods'),
   kv('Data', 'SQL (MySQL, PostgreSQL), REDCap, high-frequency checks, back-checks, data cleaning pipelines, Git'),
@@ -132,7 +156,7 @@ const children = [
 
 const doc = new Document({
   creator: 'Nichodemus Werre Amollo',
-  title: 'Nichodemus Amollo CV',
+  title: FULL ? 'Nichodemus Amollo Research CV' : 'Nichodemus Amollo CV',
   styles: { default: { document: { run: { font: FONT, size: 19, color: INK }, paragraph: { spacing: { line: 245 } } } } },
   numbering: { config: [{ reference: 'b', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 300, hanging: 220 } } } }] }] },
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, bottom: 760, left: 1000, right: 1000 } } }, children }],

@@ -65,14 +65,14 @@ website:
     pinned: true
     title: "Nichodemus Amollo"
     left:
+      - text: "About"
+        href: about/index.qmd
       - text: "Research"
         href: research/publications.qmd
       - text: "Projects"
         href: projects/index.qmd
       - text: "Writing"
         href: blogs/index.qmd
-      - text: "About"
-        href: about/index.qmd
       - text: "CV"
         href: cv/index.qmd
     right:
@@ -138,6 +138,6 @@ format:
         </script>
         <meta name="color-scheme" content="light dark">
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400&family=Noto+Sans+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 
 editor: source

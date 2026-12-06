@@ -116,3 +116,12 @@ A methods reviewer at a journal or an international institute is likely to raise
 - **ST03 pooled weights: a real issue for the pooled descriptive figures.** Only men's weights are scaled up for the half-sample, but women in the analysis also come only from long-questionnaire households. Men therefore make up 44.9% of the weighted pooled sample, against 27.4% when women are scaled the same way (unweighted: 28.4%). Under consistent scaling the pooled headline figures move from 47.7% to 45.7% insured and from 63.8% to 65.1% with a treatment gap. The insurance–treatment gap association is unchanged (aPR 0.93 vs 0.92). Sex-stratified results are unaffected.
 - Recommended: confirm the pooling approach against the DHS guidance. If confirmed, revise the pooled figures in the preprint (a new medRxiv version) and on the Research page.
 - Methods essay (3.3): now unblocked for the domain-estimation topic.
+
+### Week 4: done on branch `week4-design` (6 December 2026)
+- **4.1 Typography:** Inter and DM Mono only. Playfair Display, DM Sans and Noto Sans Condensed were removed from every stylesheet and from the font request. Headings use weight and tighter tracking instead.
+- **4.2 Navigation:** About · Research · Projects · Writing · CV. On the Projects page, three Lab builds (each with a public repo and an evaluation) are featured, and the other 8 practice projects sit behind a collapsible list.
+- **4.3 Homepage:** new role line and lede. "Recent" is cut to three items. The contact line now covers international and remote roles (About page too).
+- **4.4 "How I lead data teams":** skipped. It depended on the Week 2 team facts, which you chose not to add.
+- **4.5 Research CV:** `CV_FULL=1 node cv/make_cv.js …` builds a 3-page research CV from the same source as the 2-page CV. It adds research in progress, independent technical projects, research methods, professional service and full author lists. Both are linked from the CV page.
+- **4.6 QA:** clean full render. 0 broken internal links. External links: 37 of 40 resolve. The two ASCO DOIs return 403 to automated requests (both verified via Crossref) and LinkedIn returns 999 (bot block). Desktop (1280 px) and mobile (375 px) screenshots of home, projects, research, CV, about and the essay show no horizontal overflow. The credentials scan found nothing. Fixed: post subtitles were nearly invisible on the dark title banner, and posts no longer show a source-code button.
+- **4.7 Two-minute test with real readers:** for you to do.

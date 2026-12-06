@@ -13,9 +13,9 @@ $danger: #b84e16;
 $light: #f5f1ea;
 $dark: #191917;
 
-$font-family-sans-serif: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+$font-family-sans-serif: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 $font-family-monospace: 'DM Mono', 'SFMono-Regular', Menlo, monospace;
-$headings-font-family: 'Playfair Display', Georgia, serif;
+$headings-font-family: 'Inter', system-ui, sans-serif;
 $headings-font-weight: 400;
 $headings-color: #191917;
 $font-size-base: 1rem;
@@ -116,7 +116,7 @@ html[data-theme='dark'] {
 body {
   background: var(--paper);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 300;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
@@ -129,7 +129,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 400;
   color: var(--ink);
   letter-spacing: -0.015em;
@@ -151,7 +151,7 @@ h3 {
 
 h4 {
   font-size: 1rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 500;
 }
 
@@ -190,7 +190,7 @@ pre {
 blockquote {
   border-left: 3px solid var(--terra);
   padding: 0.8rem 0 0.8rem 1.4rem;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-style: italic;
   font-size: 1.08rem;
   color: var(--muted);
@@ -220,7 +220,7 @@ blockquote {
 }
 
 .navbar-brand {
-  font-family: 'Noto Sans Condensed', 'DM Sans', sans-serif;
+  font-family: 'Inter', 'Inter', sans-serif;
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -229,7 +229,7 @@ blockquote {
 }
 
 .navbar .nav-link {
-  font-family: 'Noto Sans Condensed', 'DM Sans', sans-serif;
+  font-family: 'Inter', 'Inter', sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -311,7 +311,7 @@ blockquote {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.72);
   color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -573,7 +573,7 @@ main .page-content > section.band-warm:not(:first-of-type) {
 }
 
 .section-h {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(1.7rem, 2.8vw, 2.4rem);
   color: var(--ink);
   margin: 0 0 1rem;
@@ -666,7 +666,7 @@ main .page-content {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.77rem;
   font-weight: 500;
   letter-spacing: 0.09em;
@@ -781,7 +781,7 @@ main .page-content {
 }
 
 .hero-name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(3rem, 6vw, 4.8rem);
   font-weight: 400;
   line-height: 1.05;
@@ -795,7 +795,7 @@ main .page-content {
 }
 
 .hero-kicker {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(1.15rem, 2.2vw, 1.6rem);
   line-height: 1.4;
   color: var(--ink);
@@ -838,7 +838,7 @@ main .page-content {
 
 .hero-proof-value {
   display: block;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.2rem;
   line-height: 1.1;
   color: var(--ink);
@@ -959,7 +959,7 @@ main .page-content {
 }
 
 .stat-n {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.55rem;
   color: var(--ink);
   line-height: 1;
@@ -1173,7 +1173,7 @@ main .page-content {
 }
 
 .exp-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.2rem;
   color: #f5f1ea;
   margin: 0 0 0.9rem;
@@ -1313,7 +1313,7 @@ main .page-content {
 }
 
 .lc-card-name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.82rem;
   color: var(--ink);
   margin: 0 0 0.4rem;
@@ -1540,7 +1540,7 @@ main .page-content {
 }
 
 .proj-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.12rem;
   color: var(--ink);
   margin: 0 0 0.75rem;
@@ -1646,7 +1646,7 @@ main .page-content {
 }
 
 .placeholder-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1rem;
   color: var(--muted);
   margin: 0 0 0.4rem;
@@ -1703,7 +1703,7 @@ main .page-content {
 }
 
 .proj-filter {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.09em;
@@ -1842,7 +1842,7 @@ main .page-content {
 }
 
 .cv-col-head {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -1899,7 +1899,7 @@ main .page-content {
 }
 
 .cv-role {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.96rem;
   color: var(--ink);
   margin: 0 0 0.18rem;
@@ -2100,7 +2100,7 @@ main .page-content {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2187,7 +2187,7 @@ main .page-content {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 0;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.87rem;
   color: var(--ink);
   outline: none;
@@ -2336,7 +2336,7 @@ main .page-content {
 }
 
 .svc-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.05rem;
   color: var(--ink);
   margin: 0 0 0.6rem;
@@ -2906,7 +2906,7 @@ main .page-content {
   font-weight: 600;
   color: var(--ink);
   margin: 0 0 0.2rem;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 .cv-org {
@@ -3088,7 +3088,7 @@ main .page-content {
 }
 
 .cv-stat-num {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.45rem;
   font-weight: 600;
   color: var(--ink);
@@ -3517,7 +3517,7 @@ main .page-content {
 }
 
 .thesis-kpi-num {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.36rem;
   color: var(--ink);
   line-height: 1.06;
@@ -3735,7 +3735,7 @@ main .page-content {
 
 .editorial-hero__title {
   margin: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(2.2rem, 3.9vw, 3.25rem);
   line-height: 0.95;
   max-width: none;
@@ -3909,7 +3909,7 @@ main .page-content {
 
 .editorial-hero__stat-value {
   color: var(--ink);
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.5rem);
   line-height: 0.95;
 }
@@ -4182,7 +4182,7 @@ main .page-content {
 .tools-trust__group h3 {
   padding-top: 1rem;
   border-top: 4px solid var(--terra);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -4258,7 +4258,7 @@ main .page-content {
 
 .background-ledger__heading {
   margin: 0 0 1rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.84rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -4698,7 +4698,7 @@ main .page-content {
 
 .collab-channel__email {
   color: #fff7ed;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(1.3rem, 3vw, 1.8rem);
   line-height: 1.1;
 }
@@ -5033,7 +5033,7 @@ html[data-theme='dark'] .collab-channel__layout {
 
 /* ── Meta text ───────────────────────────── */
 .meta-text {
-  font-family: 'Noto Sans Condensed', 'DM Sans', sans-serif;
+  font-family: 'Inter', 'Inter', sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -5095,7 +5095,7 @@ html[data-theme='dark'] .collab-channel__layout {
 }
 
 .homepage-mega-nav__block span {
-  font-family: 'Noto Sans Condensed', 'DM Sans', sans-serif;
+  font-family: 'Inter', 'Inter', sans-serif;
   font-size: clamp(2rem, 4.5vw, 3.6rem);
   font-weight: 700;
   text-transform: uppercase;

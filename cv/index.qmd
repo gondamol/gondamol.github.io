@@ -107,7 +107,7 @@ format:
 }
 
 .cvx-spine-h {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(1.3rem, 2.4vw, 1.65rem);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -237,8 +237,9 @@ format:
         </div>
       </div>
       <div class="cvx-actions">
-        <a href="Nichodemus_Amollo_CV.pdf" class="btn-solid" target="_blank">View PDF</a>
+        <a href="Nichodemus_Amollo_CV.pdf" class="btn-solid" target="_blank">View CV (2 pages)</a>
         <a href="Nichodemus_Amollo_CV.pdf" class="btn-ghost" download>Download PDF</a>
+        <a href="Nichodemus_Amollo_Research_CV.pdf" class="btn-ghost" target="_blank">Research CV (3 pages)</a>
       </div>
     </div>
 

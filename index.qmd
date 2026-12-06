@@ -43,8 +43,8 @@ format:
 <section class="s-intro" aria-label="Introduction">
   <div>
     <p class="s-intro__name" role="heading" aria-level="1">Nichodemus Amollo</p>
-    <p class="s-intro__role">Statistician and epidemiologist · Nairobi, Kenya</p>
-    <p class="s-lede">I work on the data side of health and development programmes: the questionnaires, the checks that run while data is still coming in, and the analysis and tools people use to decide what to do next.</p>
+    <p class="s-intro__role">Epidemiologist and biostatistician · Research data and MEAL systems · Nairobi, Kenya</p>
+    <p class="s-lede">I design and run the data systems behind health research and programmes: field data collection and quality checks, research databases, survey and causal analysis, and the tools managers use to decide what to do next.</p>
     <p>At <a href="https://gui2de.georgetown.edu/profiles/nichodemus-amollo/">Georgetown University's gui²de</a> I'm the data lead for the Kenya HealthFin Diaries with FSD Kenya and Ekko Insights, where field researchers visit the same households every couple of weeks and record how they pay for health care. I also led development of the caseworker app for IRC's Re:BUiLD cash-plus targeting work in Kampala and Nairobi.</p>
     <p>Outside gui²de I research how Kenya pays for hypertension and diabetes care, and I founded <a href="https://www.gpakgirls.org/team">GPAK Girls</a>, an NGO in Homa Bay that works with teenage mothers. There I do the monitoring and evaluation, the data systems and a good share of the proposal writing.</p>
     <ul class="s-links" aria-label="Contact and profiles">
@@ -131,10 +131,8 @@ format:
 <section class="s-section" aria-labelledby="news-h">
   <h2 class="s-label" id="news-h">Recent</h2>
   <ul class="s-news">
+    <li><time datetime="2026-12">Dec 2026</time><span>Analysis code for both KDHS preprints is <a href="https://github.com/gondamol/Kenya_DHS_Studies">public</a>, with an essay on <a href="posts/53-subset-before-or-after-survey-design/index.html">testing a survey-design shortcut</a> against it.</span></li>
     <li><time datetime="2026-09">Sep 2026</time><span>Preprint on <a href="https://doi.org/10.64898/2026.09.20.26363504">insurance, healthcare use and outpatient payment among adults with disability in Kenya</a> (<em>medRxiv</em>).</span></li>
-    <li><time datetime="2026-09">Sep 2026</time><span>Preprint arguing for <a href="https://doi.org/10.32388/GDWWI3">pragmatic lifestyle trials for type 2 diabetes remission</a> in sub-Saharan Africa (<em>Qeios</em>).</span></li>
-    <li><time datetime="2026-05">May 2026</time><span>Preprint on <a href="https://doi.org/10.64898/2026.05.14.26353157">insurance coverage and treatment gaps among Kenyan adults with hypertension or diabetes</a> (<em>medRxiv</em>).</span></li>
-    <li><time datetime="2026-04">Apr 2026</time><span>Co-authored paper on <a href="https://doi.org/10.1186/s12875-026-03295-5">NCD services in rural Kenyan primary care</a> in <em>BMC Primary Care</em>.</span></li>
     <li><time datetime="2026-03">Mar 2026</time><span>First-author paper on <a href="https://doi.org/10.1186/s12889-026-26963-8">financing hypertension and diabetes care in rural Kisumu</a> in <em>BMC Public Health</em>.</span></li>
   </ul>
 </section>
@@ -151,7 +149,7 @@ format:
 
 <section class="s-section" aria-labelledby="contact-h">
   <h2 class="s-label" id="contact-h">Contact</h2>
-  <p>I'm interested in MEL, impact measurement and research data roles with health and development programmes in East Africa, and in research collaborations on health financing and chronic care. Email me at <a href="mailto:nichodemuswerre@gmail.com">nichodemuswerre@gmail.com</a>.</p>
+  <p>I'm interested in research data, biostatistics and MEAL roles with research institutions, global health organisations and development programmes, based in Nairobi or working remotely with international teams. I also welcome research collaborations on health financing and chronic care. Email me at <a href="mailto:nichodemuswerre@gmail.com">nichodemuswerre@gmail.com</a>.</p>
 </section>
 
 </main>

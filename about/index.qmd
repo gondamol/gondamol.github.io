@@ -66,7 +66,7 @@ format:
 
 <section class="s-section" aria-labelledby="contact-h">
   <h2 class="s-label" id="contact-h">Working together</h2>
-  <p>I'm looking at MEL, impact measurement and research data roles with health and development programmes, and I'm open to research partnerships on health financing and chronic care.</p>
+  <p>I'm looking at research data, biostatistics and MEAL roles with research institutions, global health organisations and development programmes, in Nairobi or remotely with international teams. I'm also open to research partnerships on health financing and chronic care.</p>
   <p>Email <a href="mailto:nichodemuswerre@gmail.com">nichodemuswerre@gmail.com</a>, or see the <a href="../cv/index.html">full CV</a>.</p>
 </section>
 

@@ -12,7 +12,7 @@
   margin: 0 auto;
   padding: 4.5rem 0 5rem;
   color: var(--text);
-  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 400;
   font-size: 1.02rem;
   line-height: 1.7;
@@ -45,7 +45,7 @@
 }
 
 .s-intro__name {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(2.2rem, 5vw, 3rem);
   line-height: 1.08;
@@ -95,7 +95,7 @@
 }
 
 .s-label {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -105,7 +105,7 @@
 }
 
 .s-page .s-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(2.2rem, 5vw, 3rem);
   line-height: 1.1;
@@ -114,7 +114,7 @@
 }
 
 .s-page h2.s-h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 400;
   font-size: 1.5rem;
   line-height: 1.3;
@@ -174,7 +174,7 @@
 }
 
 .s-pub__title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.14rem;
   line-height: 1.4;
   color: var(--ink);
@@ -274,7 +274,7 @@
 }
 
 .s-work__title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.14rem;
   line-height: 1.35;
   color: var(--ink);
@@ -324,7 +324,7 @@
 }
 
 .s-themes h3 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1rem;
   font-weight: 600;
   color: var(--ink);
@@ -417,7 +417,7 @@
 .s-page h2.s-label {
   border: 0;
   padding: 0;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   line-height: 1.4;
 }
 
@@ -433,7 +433,7 @@
   color: #ffffff !important;
 }
 
-/* Playfair defaults to old-style figures, which make "Type 2" and "2022" jump in titles */
+/* Keep figures lining in titles */
 .s-page .s-intro__name,
 .s-page .s-title,
 .s-page .s-pub__title,
@@ -459,7 +459,52 @@
   }
 
   .navbar-brand {
-    letter-spacing: 0.1em;
-    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    font-size: 0.78rem;
   }
+}
+
+
+/* ── Typography: Inter + DM Mono (Week 4, Dec 2026) ───────────
+   One sans for everything, one mono for small labels. Headings
+   get weight and tighter tracking instead of a display serif. */
+.s-page .s-intro__name,
+.s-page .s-title {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.s-page .s-pub__title,
+.s-page .s-work__title,
+.s-page .s-themes h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.s-page h2:not(.s-label),
+.s-page h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+body {
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+.s-more-work { margin-top: 1.4rem; }
+.s-more-work summary {
+  cursor: pointer;
+  font-size: 0.92rem;
+  color: var(--ink);
+  width: fit-content;
+}
+.s-more-work summary:hover { color: var(--terra); }
+.s-more-work .s-list { margin-top: 0.8rem; }
+
+/* Post title banner: keep subtitle and meta readable on the dark band */
+.quarto-title-banner .subtitle,
+.quarto-title-banner .lead {
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-weight: 400;
 }

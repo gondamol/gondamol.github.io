@@ -9,3 +9,8 @@ title-block-banner: true
 
 # Enable image zoom for markdown figures in posts
 lightbox: true
+
+# Posts show code inline; no source-view button
+format:
+  html:
+    code-tools: false
