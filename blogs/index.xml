@@ -17,7 +17,232 @@
 <width>144</width>
 </image>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Tue, 17 Mar 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Filter first or subset later? Testing a survey-design shortcut on my own DHS analyses</title>
+  <dc:creator>Nichodemus Amollo</dc:creator>
+  <link>https://gondamol.github.io/posts/53-subset-before-or-after-survey-design/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Every survey statistics course teaches the same rule: <strong>build the design on the full sample, then restrict it to your subgroup.</strong> Don’t drop rows first. In R’s <code>survey</code> package, that means <code>subset(design, ...)</code> rather than <code>filter()</code> followed by <code>svydesign()</code>.</p>
+<p>Both of my KDHS 2022 preprints break that rule. The analysis scripts filter the data to the analytic sample (adults with a disability, or adults with diagnosed hypertension or diabetes, with complete covariates) and build the design afterwards. I only noticed while reviewing my own code, so I re-ran every main model both ways. This post covers why the rule exists, what happened when I tested it, and when the shortcut is likely to hurt you.</p>
+<p>The code is public: <a href="https://github.com/gondamol/Kenya_DHS_Studies">Kenya_DHS_Studies</a>, script <code>_CHECKS/design_sensitivity.R</code>.</p>
+<section id="why-the-rule-exists" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-rule-exists">Why the rule exists</h2>
+<p>A DHS sample is drawn in two stages. Clusters (PSUs) are selected within strata, then households within clusters. Design-based standard errors come from how much cluster totals vary within each stratum.</p>
+<p>Suppose you want the share of adults with a disability who are uninsured. In some clusters nobody meets the disability threshold. Under the textbook approach those clusters stay in the design and contribute a total of zero. That zero is real information: it is part of how much the subgroup’s size and outcome vary from cluster to cluster. Filter first, and those clusters vanish. The software then believes the sample had fewer clusters, and it misses the variation in how many subgroup members each cluster happened to contain.</p>
+<p>Two side effects follow:</p>
+<ul>
+<li><strong>Degrees of freedom shrink.</strong> The design degrees of freedom (PSUs minus strata) are counted only on the clusters that survive the filter.</li>
+<li><strong>Lonely PSUs appear.</strong> A stratum left with one cluster has no within-stratum variance. You then have to pick a rule (<code>options(survey.lonely.psu = "adjust")</code> in R), and that rule is a guess.</li>
+</ul>
+<p>The two approaches give <strong>identical point estimates</strong>. Only the standard errors and confidence intervals can differ.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Shortcut: design built on the filtered rows</span></span>
+<span id="cb1-2">d_model <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(adults, wg_disability <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, complete_covariates)</span>
+<span id="cb1-3">des_a   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">svydesign</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ids =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>psu, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">strata =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>strata, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">weights =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>w,</span>
+<span id="cb1-4">                     <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> d_model, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">nest =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-5"></span>
+<span id="cb1-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Textbook: design built on everyone, then restricted</span></span>
+<span id="cb1-7">des_full <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">svydesign</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ids =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>psu, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">strata =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>strata, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">weights =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>w,</span>
+<span id="cb1-8">                      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> all_respondents, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">nest =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-9">des_b    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">subset</span>(des_full, wg_disability <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&amp;</span> complete_covariates)</span>
+<span id="cb1-10"></span>
+<span id="cb1-11"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">svyglm</span>(outcome <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> ..., <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">design =</span> des_b, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">family =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quasipoisson</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">link =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"log"</span>))</span></code></pre></div></div>
+</section>
+<section id="how-much-was-actually-thrown-away" class="level2">
+<h2 class="anchored" data-anchor-id="how-much-was-actually-thrown-away">How much was actually thrown away</h2>
+<p>KDHS 2022 has 1,691 clusters in 92 strata. Here is what was left after filtering for each model:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Clusters kept</th>
+<th style="text-align: right;">Strata left with one cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Disability: uninsured</td>
+<td style="text-align: right;">2,813</td>
+<td style="text-align: right;">1,146</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>Disability: paid at last outpatient visit</td>
+<td style="text-align: right;">1,137</td>
+<td style="text-align: right;">686</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td>NCD treatment gap, women</td>
+<td style="text-align: right;">1,384</td>
+<td style="text-align: right;">901</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>NCD treatment gap, men</td>
+<td style="text-align: right;">548</td>
+<td style="text-align: right;">459</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>The payment model kept only 686 of 1,691 clusters (41%). On paper this is exactly the situation the rule warns about.</p>
+</section>
+<section id="what-changed" class="level2">
+<h2 class="anchored" data-anchor-id="what-changed">What changed</h2>
+<p>I re-fitted each model with the full-sample design and <code>subset()</code>, then compared each coefficient’s standard error with the published one. A ratio of 1.00 means no change.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Standard-error ratio, textbook ÷ shortcut</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Disability: uninsured</td>
+<td>0.99 to 1.01</td>
+</tr>
+<tr class="even">
+<td>Disability: paid at last visit</td>
+<td>0.98 to 1.06</td>
+</tr>
+<tr class="odd">
+<td>NCD gap, women</td>
+<td>0.99 to 1.04</td>
+</tr>
+<tr class="even">
+<td>NCD gap, men</td>
+<td>0.99 to 1.11</td>
+</tr>
+</tbody>
+</table>
+<p>The point estimates were identical, as expected. No confidence interval moved enough to change a conclusion. The largest shift was one covariate in the men’s model, whose interval widened by about 11%. That model had the smallest sample and the most single-cluster strata.</p>
+</section>
+<section id="why-the-shortcut-got-away-with-it-here" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-shortcut-got-away-with-it-here">Why the shortcut got away with it here</h2>
+<p>Three features of these analyses worked in its favour:</p>
+<ol type="1">
+<li><strong>The subgroup is spread across clusters, not concentrated in them.</strong> Disability and diagnosed NCDs occur in most clusters at low rates. With so few members per cluster, it barely matters how many fall in each one.</li>
+<li><strong>Plenty of clusters per stratum survived.</strong> Even the payment model averaged about 7–8 clusters per stratum, so the variance estimate was not resting on two or three clusters.</li>
+<li><strong>The ratio estimators largely cancel the size variation.</strong> Prevalences and log-link regression coefficients are ratios. Variation in how many subgroup members a cluster contains mostly cancels between numerator and denominator.</li>
+</ol>
+</section>
+<section id="when-it-will-hurt" class="level2">
+<h2 class="anchored" data-anchor-id="when-it-will-hurt">When it will hurt</h2>
+<p>Expect a real difference when:</p>
+<ul>
+<li>the subgroup is <strong>geographically concentrated</strong>, such as pastoralist households, one region, or urban informal settlements;</li>
+<li>you <strong>estimate totals</strong> rather than proportions or ratios;</li>
+<li>filtering leaves <strong>many strata with one or two clusters</strong>, because the lonely-PSU rule then drives your standard errors;</li>
+<li>you report <strong>small-area or county-level</strong> results, where each domain has only a handful of clusters.</li>
+</ul>
+</section>
+<section id="what-im-changing" class="level2">
+<h2 class="anchored" data-anchor-id="what-im-changing">What I’m changing</h2>
+<p>The sensitivity script now sits in the repository next to both studies, and the published intervals stand. From now on my DHS templates build the design once on the full respondent file and use <code>subset()</code> for every domain. Doing it right costs nothing, and the next subgroup I study may well be concentrated.</p>
+<p>The broader lesson is about checking your own work. A reviewer could reasonably have flagged this. Re-running the analysis the textbook way took an afternoon and turned “I think it’s fine” into numbers I can show.</p>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Statistics</category>
+  <category>Survey Methods</category>
+  <category>DHS</category>
+  <category>Reproducible Research</category>
+  <guid>https://gondamol.github.io/posts/53-subset-before-or-after-survey-design/</guid>
+  <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://gondamol.github.io/img/blog-health.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>From Field to Model: Why Domain Knowledge Still Matters in ML</title>
   <dc:creator>Nichodemus Amollo</dc:creator>
