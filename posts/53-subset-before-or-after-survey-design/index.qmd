@@ -1,0 +1,91 @@
+---
+title: "Filter first or subset later? Testing a survey-design shortcut on my own DHS analyses"
+subtitle: "What changed when I re-ran two KDHS 2022 papers the textbook way"
+author: "Nichodemus Amollo"
+date: "2026-12-06"
+categories: [Statistics, Survey Methods, DHS, Reproducible Research]
+image: "/img/blog-health.svg"
+draft: true
+---
+
+Every survey statistics course teaches the same rule: **build the design on the full sample, then restrict it to your subgroup.** Don't drop rows first. In R's `survey` package, that means `subset(design, ...)` rather than `filter()` followed by `svydesign()`.
+
+Both of my KDHS 2022 preprints break that rule. The analysis scripts filter the data to the analytic sample (adults with a disability, or adults with diagnosed hypertension or diabetes, with complete covariates) and build the design afterwards. I only noticed while reviewing my own code, so I re-ran every main model both ways. This post covers why the rule exists, what happened when I tested it, and when the shortcut is likely to hurt you.
+
+The code is public: [Kenya_DHS_Studies](https://github.com/gondamol/Kenya_DHS_Studies), script `_CHECKS/design_sensitivity.R`.
+
+## Why the rule exists
+
+A DHS sample is drawn in two stages. Clusters (PSUs) are selected within strata, then households within clusters. Design-based standard errors come from how much cluster totals vary within each stratum.
+
+Suppose you want the share of adults with a disability who are uninsured. In some clusters nobody meets the disability threshold. Under the textbook approach those clusters stay in the design and contribute a total of zero. That zero is real information: it is part of how much the subgroup's size and outcome vary from cluster to cluster. Filter first, and those clusters vanish. The software then believes the sample had fewer clusters, and it misses the variation in how many subgroup members each cluster happened to contain.
+
+Two side effects follow:
+
+- **Degrees of freedom shrink.** The design degrees of freedom (PSUs minus strata) are counted only on the clusters that survive the filter.
+- **Lonely PSUs appear.** A stratum left with one cluster has no within-stratum variance. You then have to pick a rule (`options(survey.lonely.psu = "adjust")` in R), and that rule is a guess.
+
+The two approaches give **identical point estimates**. Only the standard errors and confidence intervals can differ.
+
+```r
+# Shortcut: design built on the filtered rows
+d_model <- filter(adults, wg_disability == 1, complete_covariates)
+des_a   <- svydesign(ids = ~psu, strata = ~strata, weights = ~w,
+                     data = d_model, nest = TRUE)
+
+# Textbook: design built on everyone, then restricted
+des_full <- svydesign(ids = ~psu, strata = ~strata, weights = ~w,
+                      data = all_respondents, nest = TRUE)
+des_b    <- subset(des_full, wg_disability == 1 & complete_covariates)
+
+svyglm(outcome ~ ..., design = des_b, family = quasipoisson(link = "log"))
+```
+
+## How much was actually thrown away
+
+KDHS 2022 has 1,691 clusters in 92 strata. Here is what was left after filtering for each model:
+
+| Model | n | Clusters kept | Strata left with one cluster |
+|---|---:|---:|---:|
+| Disability: uninsured | 2,813 | 1,146 | 2 |
+| Disability: paid at last outpatient visit | 1,137 | 686 | 6 |
+| NCD treatment gap, women | 1,384 | 901 | 1 |
+| NCD treatment gap, men | 548 | 459 | 6 |
+
+The payment model kept only 686 of 1,691 clusters (41%). On paper this is exactly the situation the rule warns about.
+
+## What changed
+
+I re-fitted each model with the full-sample design and `subset()`, then compared each coefficient's standard error with the published one. A ratio of 1.00 means no change.
+
+| Model | Standard-error ratio, textbook ÷ shortcut |
+|---|---|
+| Disability: uninsured | 0.99 to 1.01 |
+| Disability: paid at last visit | 0.98 to 1.06 |
+| NCD gap, women | 0.99 to 1.04 |
+| NCD gap, men | 0.99 to 1.11 |
+
+The point estimates were identical, as expected. No confidence interval moved enough to change a conclusion. The largest shift was one covariate in the men's model, whose interval widened by about 11%. That model had the smallest sample and the most single-cluster strata.
+
+## Why the shortcut got away with it here
+
+Three features of these analyses worked in its favour:
+
+1. **The subgroup is spread across clusters, not concentrated in them.** Disability and diagnosed NCDs occur in most clusters at low rates. With so few members per cluster, it barely matters how many fall in each one.
+2. **Plenty of clusters per stratum survived.** Even the payment model averaged about 7–8 clusters per stratum, so the variance estimate was not resting on two or three clusters.
+3. **The ratio estimators largely cancel the size variation.** Prevalences and log-link regression coefficients are ratios. Variation in how many subgroup members a cluster contains mostly cancels between numerator and denominator.
+
+## When it will hurt
+
+Expect a real difference when:
+
+- the subgroup is **geographically concentrated**, such as pastoralist households, one region, or urban informal settlements;
+- you **estimate totals** rather than proportions or ratios;
+- filtering leaves **many strata with one or two clusters**, because the lonely-PSU rule then drives your standard errors;
+- you report **small-area or county-level** results, where each domain has only a handful of clusters.
+
+## What I'm changing
+
+The sensitivity script now sits in the repository next to both studies, and the published intervals stand. From now on my DHS templates build the design once on the full respondent file and use `subset()` for every domain. Doing it right costs nothing, and the next subgroup I study may well be concentrated.
+
+The broader lesson is about checking your own work. A reviewer could reasonably have flagged this. Re-running the analysis the textbook way took an afternoon and turned "I think it's fine" into numbers I can show.
