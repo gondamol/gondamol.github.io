@@ -144,7 +144,7 @@ format:
   <ul class="s-list">
     <li><a href="posts/47-facility-decision-space-chronic-care/index.html">When clinics can diagnose but cannot buy medicines</a><span class="s-list__meta">What the BMC Public Health paper means for chronic care budgets</span></li>
     <li><a href="posts/30-health-financial-diaries-explainer/index.html">The systems behind a year of health financial diaries</a><span class="s-list__meta">How the checks and field tools fit together</span></li>
-    <li><a href="posts/48-from-field-to-model/index.html">From field to model</a><span class="s-list__meta">Why knowing the programme still decides whether a targeting model is any use</span></li>
+    <li><a href="posts/53-subset-before-or-after-survey-design/index.html">Filter first or subset later?</a><span class="s-list__meta">Testing a survey-design shortcut on my own KDHS 2022 analyses</span></li>
   </ul>
   <p class="s-more"><a href="blogs/index.html">All writing →</a></p>
 </section>

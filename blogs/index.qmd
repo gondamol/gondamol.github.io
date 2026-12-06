@@ -6,6 +6,7 @@ subtitle: ""
 page-layout: full
 listing:
   contents:
+    - "../posts/53-subset-before-or-after-survey-design/index.qmd"
     - "../posts/47-facility-decision-space-chronic-care/index.qmd"
     - "../posts/kisumu-cancer-dashboard/index.qmd"
     - "../posts/30-health-financial-diaries-explainer/index.qmd"

@@ -33,6 +33,7 @@ project:
     - "research/thesis-presentation.qmd"
     # Curated writing only (KEEP set); SEO career posts excluded from render/listing
     - "posts/47-facility-decision-space-chronic-care/index.qmd"
+    - "posts/53-subset-before-or-after-survey-design/index.qmd"
     - "posts/kisumu-cancer-dashboard/index.qmd"
     - "posts/30-health-financial-diaries-explainer/index.qmd"
     - "posts/48-from-field-to-model/index.qmd"
