@@ -8,7 +8,14 @@
 <title>Nichodemus Amollo</title>
 <link>https://gondamol.github.io/blogs/</link>
 <atom:link href="https://gondamol.github.io/blogs/index.xml" rel="self" type="application/rss+xml"/>
-<description>Statistician and epidemiologist in Nairobi, Kenya. Programme and research data for health and development, MEL, and research on health financing and chronic care.</description>
+<description>Essays and technical notes on health financing, research data systems, MEAL and applied statistics by Nichodemus Amollo.</description>
+<image>
+<url>https://gondamol.github.io/img/og-portrait.jpg</url>
+<title>Nichodemus Amollo</title>
+<link>https://gondamol.github.io/blogs/</link>
+<height>144</height>
+<width>144</width>
+</image>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Tue, 17 Mar 2026 00:00:00 GMT</lastBuildDate>
 <item>
