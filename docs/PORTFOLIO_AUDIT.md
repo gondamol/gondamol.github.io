@@ -213,3 +213,10 @@ Also done: the homepage no longer claims a four-country portfolio. The Re:BUiLD 
 7. **Skills without evidence** (PostgreSQL, CommCare, DHIS2/KHIS, forecasting) are still listed.
 8. **Week 3 head start:** LinkedIn lists a public repository, `github.com/gondamol/Kenya_DHS_Studies` (it exists). Link it from the Research page once checked.
 9. The publish workflow still installs R packages for the TidyTuesday pages, which no longer render. This is harmless, but the step could be trimmed to speed up CI.
+
+### Your decisions on the open items (6 December 2026)
+1. KEMRI 60%: keep as is.
+2. GPAK reach: use 3,500+ (LinkedIn Projects wording). Added to the CV as an organisation result.
+3. Consultancies: keep as on LinkedIn ("via LERIS Hub").
+4. FEMNET: removed from the CV.
+5. LinkedIn wording: you will tone it down on LinkedIn.

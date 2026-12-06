@@ -312,7 +312,7 @@ format:
           <h3 class="cvx-title">Founder and Board Member, MEAL &amp; Data Systems (part time)</h3>
           <p class="cvx-org">GPAK Girls · Homa Bay</p>
         </div>
-        <p class="cvx-lead">NGO supporting pregnant girls and teenage mothers aged 13 to 23 in Homa Bay, Siaya, Kisumu and Migori. Registered 2020; a Director leads day-to-day operations. Organisation results since 2018: 500+ adolescent mothers and pregnant girls supported, 85% of girls supported for school re-entry back in class, 50+ mentor mothers trained.</p>
+        <p class="cvx-lead">NGO supporting pregnant girls and teenage mothers aged 13 to 23 in Homa Bay, Siaya, Kisumu and Migori. Registered 2020; a Director leads day-to-day operations. Organisation results since 2018: 500+ adolescent mothers and pregnant girls supported, 3,500+ adolescent girls reached with services including HIV prevention and care support, 85% of girls supported for school re-entry back in class, 50+ mentor mothers trained.</p>
         <ul>
           <li>Led MEAL and reporting for GPAK's USAID-funded Nuru ya Mtoto sub-grant (2023 to December 2024).</li>
           <li>Wrote the <a href="../projects/gpak-girls/index.html">MEAL framework</a> (2026), which counts a referral as complete only when the service is received and follows girls up at three months.</li>
@@ -348,10 +348,6 @@ format:
 
       <h2 class="cvx-spine-h" style="margin-top:2.5rem;">Selected evaluations and consultancies</h2>
       <div class="cvx-earlier">
-        <div class="cvx-earlier-item">
-          <span class="cvx-yr">2025</span>
-          <p><strong>Lead Consultant</strong>, <em>SRHR Advocacy Toolkit, FEMNET.</em> Co-designed the MEL framework and led stakeholder consultations integrating gender equity evidence.</p>
-        </div>
         <div class="cvx-earlier-item">
           <span class="cvx-yr">2024</span>
           <p><strong>Statistical analysis lead</strong>, <em>Endline evaluation of the eMTCT Combination Program, Siaya and Migori, CMMB (via LERIS Hub).</em> Led the statistical analysis in Stata, R and Dedoose; wrote the analytical reports and dashboards for donor reporting.</p>

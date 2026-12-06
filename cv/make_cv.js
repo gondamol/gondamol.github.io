@@ -88,14 +88,13 @@ const children = [
 
   roleHead('Founder and Board Member, MEAL & Data Systems (part time)', '2018 – present'),
   org('GPAK Girls  ·  Homa Bay'),
-  lead('NGO for pregnant girls and teenage mothers aged 13 to 23; registered 2020. Organisation results since 2018: 500+ girls supported, 85% of those supported for school re-entry back in class, 50+ mentor mothers trained.'),
+  lead('NGO for pregnant girls and teenage mothers aged 13 to 23; registered 2020. Organisation results since 2018: 500+ girls supported, 3,500+ adolescent girls reached, 85% of those supported for school re-entry back in class, 50+ mentor mothers trained.'),
   bullet('Led MEAL and reporting for GPAK’s USAID-funded Nuru ya Mtoto sub-grant (2023 to December 2024).'),
   bullet('Wrote the MEAL framework (2026), which counts a referral as complete only when the service is received and follows girls up at three months.'),
   bullet('Drafted the safeguarding and PSEA policy and the financial management and internal controls policy.'),
   bullet('Worked on the 2026 consultation with young mothers and mentors (survey of 36, focus group of 16, seven mentors) that shaped the next programme proposal.'),
 
   section('Selected evaluations and consultancies'),
-  kv('Lead Consultant, FEMNET, 2025', 'SRHR advocacy toolkit: co-designed the MEL framework and led stakeholder consultations.'),
   kv('CMMB, 2024 (via LERIS Hub)', 'Endline evaluation of the eMTCT Combination Program, Siaya and Migori: led the statistical analysis (Stata, R, Dedoose), reports and dashboards.'),
   kv('Medicines for Malaria Venture, 2024 (via LERIS Hub)', 'Study lead on drivers of rectal artesunate uptake in sub-Saharan Africa: evidence synthesis and recommendations.'),
   kv('NEPHAK, 2023 (via LERIS Hub)', 'Community-led monitoring: coded and analysed survey responses and wrote the findings reports.'),
