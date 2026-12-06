@@ -111,7 +111,7 @@ const children = [
   org('University of Nairobi'),
 
   section('Publications and preprints'),
-  plain([run('ORCID 0009-0008-1501-601X', { color: MUTED, size: 17 })], 50),
+  plain([run('ORCID 0009-0008-1501-601X  ·  Analysis code: github.com/gondamol/Kenya_DHS_Studies', { color: MUTED, size: 17 })], 50),
   plain([run('Amollo NW', { bold: true }), run(', Ogol J, Museve E, Owenga JA, Aduda DO, Onguru D (2026). Financial determinants of effective hypertension and diabetes care in rural primary health facilities in Kisumu, Kenya. '), run('BMC Public Health', { italics: true }), run(' 26:1275.')]),
   plain([run('Amollo NW', { bold: true }), run(', Ogol J (2026). Insurance coverage, healthcare use, and outpatient payment among adults with disability in Kenya before the SHA transition. '), run('medRxiv', { italics: true }), run(' preprint.')]),
   plain([run('Amollo NW', { bold: true }), run(', Hyera HF, Ouma OJ (2026). Health insurance coverage, affordability barriers, and treatment gaps among Kenyan adults with diagnosed hypertension or diabetes before the SHA transition. '), run('medRxiv', { italics: true }), run(' preprint.')]),

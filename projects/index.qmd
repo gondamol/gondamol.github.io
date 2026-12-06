@@ -73,6 +73,7 @@ format:
     <li><a href="../research/thesis.html">Financial determinants of NCD care in rural primary facilities</a><span class="s-list__meta">MSc thesis, published in BMC Public Health (2026). Seven facilities in Seme Sub-County: none had a budget line for NCDs and none could spend directly.</span></li>
     <li><a href="case-studies/ncd-financing-impact/index.html">NCD financing as an operations problem</a><span class="s-list__meta">The same study written for programme and operations readers, with a simple scenario model.</span></li>
     <li><a href="../posts/47-facility-decision-space-chronic-care/index.html">When clinics can diagnose but cannot buy medicines</a><span class="s-list__meta">Short essay on what the paper means for county budgets.</span></li>
+    <li><a href="https://github.com/gondamol/Kenya_DHS_Studies">Kenya DHS Studies: open analysis code</a><span class="s-list__meta">Scripted R workflows behind the two KDHS 2022 preprints: survey-weighted models, sensitivity analyses and the Quarto manuscript source. Reproducible with approved DHS data access; no microdata in the repository. Also holds the registered systematic review's search and meta-analysis pipeline.</span></li>
     <li><a href="../research/publications.html">All publications</a><span class="s-list__meta">Papers and preprints on insurance, disability, hypertension and diabetes in Kenya.</span></li>
   </ul>
 </section>

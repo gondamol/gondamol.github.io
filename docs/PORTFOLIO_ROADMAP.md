@@ -89,3 +89,21 @@ cp /tmp/cvbuild/cv.pdf cv/Nichodemus_Amollo_CV.pdf
 ## Deployment
 
 Pushing to `main` triggers the Quarto publish workflow, which deploys to `gh-pages`. Work on a branch, review the rendered preview locally (`quarto preview`), then merge.
+
+---
+
+## Progress log
+
+### Week 2: scoped down (decision, 6 December 2026)
+No internal project metrics (flag rates, export timings, team headcounts, Kisumu figures) will be added. The case studies stay at their current level of detail. The only optional Week 2 item left is the shared page template (2.5).
+
+### Week 3: started 6 December 2026
+- **3.1 Repository.** `github.com/gondamol/Kenya_DHS_Studies` already meets the goal. ST02 (disability) and ST03 (NCD insurance) each have a scripted R workflow (`run_st0X_workflow.R`) and Quarto manuscript source, with an MIT licence and CITATION.cff. No DHS microdata is committed. ST10 holds the PROSPERO-registered systematic review pipeline.
+- **3.2 Methods panels.** Each medRxiv preprint on the Research page now has a Methods panel (data, survey design, models, robustness checks) and a Code link. Every statement in the panels was checked against the scripts. The registered systematic review is listed under "In progress", with no results claimed.
+- The repository is linked from the Research page header, the Projects page and the CV (HTML and PDF).
+- **3.3 Methods essay:** on hold until the issue below is resolved.
+
+### Methodological issue found in the repository (needs your decision)
+In both ST02 and ST03, the analysis data are **filtered first** (adults, complete cases, diagnosed subgroup or outpatient users) and the survey design is **then built on the filtered data** (`make_design(model_data)`). Standard practice for domain estimation is to build the design on the full sample and use `subset(design, ...)`. Point estimates are identical either way. Standard errors and confidence intervals can differ, mainly where whole PSUs drop out. That matters most for ST03's diagnosed subgroup (n = 1,932) and ST02's outpatient-users-with-disability model, where `survey.lonely.psu = "adjust"` is already being triggered.
+
+A methods reviewer at a journal or an international institute is likely to raise this. Recommended action: add a sensitivity script that refits the main models with `subset()` on the full design and reports the CIs side by side. If they agree closely, note it in the manuscripts. If not, update the preprints. Running this needs the KDHS microdata on your machine.

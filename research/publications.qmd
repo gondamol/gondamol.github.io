@@ -23,6 +23,7 @@ format:
   <ul class="s-links">
     <li><a href="https://orcid.org/0009-0008-1501-601X">ORCID 0009-0008-1501-601X</a></li>
     <li><a href="thesis.html">MSc thesis</a></li>
+    <li><a href="https://github.com/gondamol/Kenya_DHS_Studies">Analysis code (GitHub)</a></li>
   </ul>
   <p class="s-muted">Also published as Were NA (the two 2025 ASCO abstracts).</p>
 </header>
@@ -93,8 +94,15 @@ format:
         <summary>Summary</summary>
         <p>Of 40,197 adults in KDHS 2022, 6.7% met the Washington Group disability threshold. Adults with disability were more often uninsured, but that gap disappeared once wealth and education were accounted for. They used outpatient care and were hospitalised far more often under every adjustment, and 90.5% of outpatient users with disability paid something at their last visit, insured or not. The paper sets a pre-SHA benchmark and argues that SHA-era monitoring should measure payment at the point of care, not just enrolment.</p>
       </details>
+      <details>
+        <summary>Methods</summary>
+        <p><strong>Data:</strong> KDHS 2022 household member (PR) recode; adults 18 and over, disability by the Washington Group short set (moderate and severe functional difficulty).</p>
+        <p><strong>Design:</strong> survey-weighted estimates with clusters, strata and household weights (R <code>survey</code>; single-PSU strata adjusted).</p>
+        <p><strong>Models:</strong> adjusted prevalence ratios from survey-weighted Poisson regression with a log link, for being uninsured and, among outpatient users with disability, for paying at the last visit. Adjusted for sex, age group, wealth, residence, education and disability severity.</p>
+      </details>
       <div class="s-pub__actions">
         <a href="https://doi.org/10.64898/2026.09.20.26363504">medRxiv</a>
+        <a href="https://github.com/gondamol/Kenya_DHS_Studies/tree/main/ST02_Disability_Insurance_Equity">Code</a>
       </div>
     </li>
 
@@ -119,11 +127,38 @@ format:
         <summary>Summary</summary>
         <p>Among 1,932 adults already diagnosed with hypertension or diabetes, 47.7% had any insurance, mostly through NHIF, and 63.8% were not taking medication for at least one diagnosed condition. Insurance was concentrated among wealthier households, while treatment gaps exceeded 60% in every wealth quintile. Insurance was not strongly linked to smaller treatment gaps, which suggests enrolment alone will not close them without deeper benefits, outpatient medicine access and clinics ready for continuous NCD care.</p>
       </details>
+      <details>
+        <summary>Methods</summary>
+        <p><strong>Data:</strong> KDHS 2022 women's (IR) and men's (MR) recodes; adults who reported a diagnosis of hypertension or diabetes.</p>
+        <p><strong>Design:</strong> survey-weighted, stratified by sex. For the pooled analysis the men's weights are rescaled because men were interviewed in a subsample of households.</p>
+        <p><strong>Models:</strong> adjusted prevalence ratios for the treatment gap from survey-weighted Poisson regression with a log link. Adjusted for insurance, age, diagnosis group, wealth, education, residence, employment and province. Design-based F tests for insurance × sex and sex × wealth interactions.</p>
+        <p><strong>Robustness:</strong> odds ratios from quasi-binomial models, a stricter treatment-gap definition, and wealth concentration indices (standard and Erreygers-corrected).</p>
+      </details>
       <div class="s-pub__actions">
         <a href="https://doi.org/10.64898/2026.05.14.26353157">medRxiv</a>
+        <a href="https://github.com/gondamol/Kenya_DHS_Studies/tree/main/ST03_NCD_Insurance_Service_Use">Code</a>
       </div>
     </li>
 
+  </ol>
+</section>
+
+<section class="s-section" aria-labelledby="progress-h">
+  <h2 class="s-label" id="progress-h">In progress</h2>
+  <ol class="s-pubs">
+    <li class="s-pub">
+      <p class="s-pub__title"><a href="https://www.crd.york.ac.uk/PROSPERO/view/CRD420261409919">Lifestyle modification for type 2 diabetes remission and hypertension normalisation in low- and middle-income countries: a systematic review and meta-analysis</a></p>
+      <p class="s-pub__authors"><strong>Amollo NW</strong>, Herman L, Opondo NA, Ogola J</p>
+      <p class="s-pub__venue">PROSPERO CRD420261409919, registered May 2026 <span class="s-tag">Protocol</span></p>
+      <details>
+        <summary>Status</summary>
+        <p>The protocol is registered, and the search, screening, extraction, risk-of-bias and meta-analysis pipeline is public. A single-reviewer MEDLINE run has been completed as a feasibility check. The full multi-database, dual-reviewer review has not yet been done, so there are no results to report.</p>
+      </details>
+      <div class="s-pub__actions">
+        <a href="https://www.crd.york.ac.uk/PROSPERO/view/CRD420261409919">PROSPERO record</a>
+        <a href="https://github.com/gondamol/Kenya_DHS_Studies/tree/main/ST10_Remision_study">Protocol and pipeline</a>
+      </div>
+    </li>
   </ol>
 </section>
 
