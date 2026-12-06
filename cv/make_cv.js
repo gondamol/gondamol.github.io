@@ -118,8 +118,8 @@ const children = [
   plain([run('Amollo NW', { bold: true }), run(', Hyera HF, Ouma OJ (2026). Health insurance coverage, affordability barriers, and treatment gaps among Kenyan adults with diagnosed hypertension or diabetes before the SHA transition. '), run('medRxiv', { italics: true }), run(' preprint.')]),
   plain([run('Amollo N', { bold: true }), run(', Ogol J, Owenga JA (2026). Type 2 diabetes remission in sub-Saharan Africa: why pragmatic lifestyle trials are a health system priority. '), run('Qeios', { italics: true }), run(' preprint.')]),
   plain([run('Ouma OJ, Omondi D, Museve E, Akinyi I, '), run('Amollo NW', { bold: true }), run(', et al. (2026). Addressing priority gaps in access and quality of NCD services in primary care settings in rural Kenya. '), run('BMC Primary Care', { italics: true }), run(' 27:192.')]),
-  plain([run('Mangale DI, Adhiambo H, Adagi PA, et al., '), run('Amollo NW', { bold: true }), run(', Odeny TA (2025). Characteristics and mortality risk among esophageal cancer patients with varied HIV status seeking care in western Kenya. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
-  plain([run('Odeny TA, Adhiambo HF, Mangale DI, et al., '), run('Amollo NW', { bold: true }), run(', Atieno D (2025). Survival disparities in cervical cancer patients with and without HIV at JOOTRH. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
+  plain([run('Mangale DI, Adhiambo H, Adagi PA, Nyandieka E, Abente B, Achieng S, Atieno D, '), run('Were NA', { bold: true }), run(', et al. (2025). Characteristics and mortality risk among esophageal cancer patients with varied HIV status seeking care in western Kenya. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
+  plain([run('Odeny TA, Adhiambo HF, Mangale DI, '), run('Were NA', { bold: true }), run(', Nyandieka E, Adagi PA, Achieng S, Atieno D (2025). Survival disparities in cervical cancer patients with and without HIV at JOOTRH. '), run('J Clin Oncol', { italics: true }), run(' 43(16_suppl), abstract.')]),
 
   section('Skills'),
   kv('Statistics', 'R, Stata, Python; regression, survival analysis, causal forests, quasi-experimental designs, mixed methods'),
@@ -136,7 +136,7 @@ const doc = new Document({
   title: 'Nichodemus Amollo CV',
   styles: { default: { document: { run: { font: FONT, size: 19, color: INK }, paragraph: { spacing: { line: 245 } } } } },
   numbering: { config: [{ reference: 'b', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 300, hanging: 220 } } } }] }] },
-  sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 850, bottom: 850, left: 1000, right: 1000 } } }, children }],
+  sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, bottom: 760, left: 1000, right: 1000 } } }, children }],
 });
 
 Packer.toBuffer(doc).then((b) => { fs.writeFileSync(process.argv[2], b); console.log('wrote', process.argv[2]); });

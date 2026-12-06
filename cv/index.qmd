@@ -244,7 +244,7 @@ format:
       <div><b>2016</b><span>working with programme data since</span></div>
       <div><b>9</b><span>counties in the diaries panel</span></div>
       <div><b>6,260</b><span>participants behind the targeting app</span></div>
-      <div><b>4</b><span>first-author papers and preprints, 2026</span></div>
+      <div><b>1 + 3</b><span>first-author journal article + preprints, 2026</span></div>
     </div>
   </div>
 
@@ -455,8 +455,8 @@ format:
           <li>Amollo N W, Ogol J (2026). Insurance coverage, healthcare use, and outpatient payment among adults with disability in Kenya before the SHA transition. <em>medRxiv</em> preprint.</li>
           <li>Amollo N, Ogol J, Owenga J A (2026). Type 2 diabetes remission in sub-Saharan Africa: why pragmatic lifestyle trials are a health system priority. <em>Qeios</em> preprint.</li>
           <li>Amollo N W, Hyera H F, Ouma O J (2026). Health insurance coverage, affordability barriers, and treatment gaps among Kenyan adults with diagnosed hypertension or diabetes before the SHA transition. <em>medRxiv</em> preprint.</li>
-          <li>Mangale D I, Adhiambo H, Adagi P A, Nyandieka E, Abente B, Achieng S, Amollo N W, Odeny T A (2025). Characteristics and mortality risk among esophageal cancer patients with varied HIV status seeking care in western Kenya. <em>J Clin Oncol</em> 43(16_suppl), abstract.</li>
-          <li>Odeny T A, Adhiambo H F, Mangale D I, Were N A, Nyandieka E, Adagi P A, Amollo N W, Atieno D (2025). Survival disparities in cervical cancer patients with and without HIV at JOOTRH. <em>J Clin Oncol</em> 43(16_suppl), abstract.</li>
+          <li>Mangale D I, Adhiambo H, Adagi P A, Nyandieka E, Abente B, Achieng S, Atieno D, <strong>Were N A</strong>, Wafula C, Mcligeyo A A, Odeny T A (2025). Characteristics and mortality risk among esophageal cancer patients with varied HIV status seeking care in western Kenya. <em>J Clin Oncol</em> 43(16_suppl), abstract.</li>
+          <li>Odeny T A, Adhiambo H F, Mangale D I, <strong>Were N A</strong>, Nyandieka E, Adagi P A, Achieng S, Atieno D (2025). Survival disparities in cervical cancer patients with and without HIV at JOOTRH. <em>J Clin Oncol</em> 43(16_suppl), abstract.</li>
           <li>Ouma O J, Omondi D, Museve E, Akinyi I, Amollo N W, Ogutu S, Obinge E, Owenga J, Ayodo G, Bogers J, van Olmen J (2026). Addressing priority gaps in access and quality of NCD services in primary care settings in rural Kenya. <em>BMC Primary Care</em> 27:192 (2026).</li>
         </ol>
       </div>
