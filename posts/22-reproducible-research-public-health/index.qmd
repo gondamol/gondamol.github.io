@@ -1,6 +1,7 @@
 ---
 title: "Reproducible research in public health is an operations problem"
 subtitle: "What I mean by reproducibility when the data still come from the field"
+description: "What I mean by reproducibility when the data still come from the field"
 author: "Nichodemus Amollo"
 date: "2025-10-26"
 categories: [Public Health, Research Methods, Reproducibility, Field Systems]

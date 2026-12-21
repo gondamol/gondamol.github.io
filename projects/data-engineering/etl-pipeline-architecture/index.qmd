@@ -1,6 +1,7 @@
 ---
-title: "ETL Pipeline Architecture for Multi-Country Research Operations"
-subtitle: "Raw extract to validated reporting model"
+title: "ETL Pipeline Design for Survey and Facility Data"
+subtitle: "A design for moving raw extracts into a validated reporting model"
+description: "A design, not a deployed system: how survey and facility extracts would move from raw files into a validated reporting model in R."
 page-layout: article
 toc: false
 execute:
@@ -13,9 +14,9 @@ format:
 ---
 
 ```{=html}
-<div style="padding:4.5rem 0 2.25rem;">
-  <span class="section-eyebrow">Project B · Data Pipeline / ETL Architecture</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">A reproducible ETL pipeline for study operations.</h1>
+<div style="padding:1.5rem 0 2.25rem;">
+  <span class="section-eyebrow">Data pipeline architecture · Not a deployed system</span>
+  <h2 class="section-h section-h--pitch" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">A reproducible ETL pipeline for study operations.</h2>
   <p class="section-sub" style="margin-bottom:0;">This project documents how I would move survey and facility extracts from raw files into a validated reporting layer that can feed dashboards, briefs, and partner reporting without manual spreadsheet firefighting.</p>
 </div>
 ```

@@ -1,6 +1,7 @@
 ---
 title: "NCD Financing Impact Case Study"
 subtitle: "Reframing health systems research as an operational and economic decision case"
+description: "Reframing health systems research as an operational and economic decision case"
 page-layout: article
 toc: false
 execute:
@@ -13,9 +14,9 @@ format:
 ---
 
 ```{=html}
-<div style="padding:4.5rem 0 2.25rem;">
-  <span class="section-eyebrow">Project D · Business Impact Case Study</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Financing chronic care as an operations problem.</h1>
+<div style="padding:1.5rem 0 2.25rem;">
+  <span class="section-eyebrow">Case study for programme and operations readers</span>
+  <h2 class="section-h section-h--pitch" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">Financing chronic care as an operations problem.</h2>
   <p class="section-sub" style="margin-bottom:0;">This page reframes the Kisumu NCD financing work in language that a strategy, operations, or investment audience can absorb quickly: bottlenecks, risk, intervention options, and expected service gains.</p>
 </div>
 ```

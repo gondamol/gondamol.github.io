@@ -1,6 +1,7 @@
 ---
 title: "Kisumu cancer surveillance: from chart abstraction to a county dashboard"
 subtitle: "Research data management for multi-year oncology records at JOOTRH / KEMRI"
+description: "Research data management for multi-year oncology records at JOOTRH / KEMRI"
 author: "Nichodemus Amollo"
 date: "2024-11-26"
 categories: [Cancer Research, Data Management, KEMRI, Tableau, Public Health]

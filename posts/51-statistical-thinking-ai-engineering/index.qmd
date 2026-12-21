@@ -1,6 +1,7 @@
 ---
 title: "Why Statistical Thinking Still Matters in AI Engineering"
 subtitle: "Good systems need more than models. They need disciplined thinking about uncertainty and evidence."
+description: "Good systems need more than models. They need disciplined thinking about uncertainty and evidence."
 author: "Nichodemus Amollo"
 date: "2026-03-17"
 categories: [AI Engineering, Statistics, Causal Inference, Machine Learning]

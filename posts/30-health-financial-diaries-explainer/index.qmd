@@ -1,6 +1,7 @@
 ---
 title: "Building the systems behind a year of health financial diaries"
 subtitle: "Checks, correction cycles and field team scoring on the Kenya HealthFin Diaries"
+description: "Checks, correction cycles and field team scoring on the Kenya HealthFin Diaries"
 author: "Nichodemus Amollo"
 date: "2025-10-30"
 date-modified: "2026-11-11"
@@ -30,7 +31,7 @@ A check nobody acts on is just a report. With the field supervisors we settled o
 
 Every RA gets a monthly score out of 30. Fifteen points come from the database: keeping to the visit schedule, completing forms, and how few quality flags their interviews raise. The other fifteen come from supervisors, who rate journal quality, response to feedback, and team participation. The top scorer is RA of the month.
 
-The automated half comes from the same SQL as the quality checks. The dashboard sits inside the study's Query Builder web app, and there is also a [Streamlit leaderboard](https://ra-leaderboard.streamlit.app/){target="_blank"}.
+The automated half comes from the same SQL as the quality checks. The dashboard sits inside the study's Query Builder web app, and there is also a [Streamlit leaderboard](https://ra-leaderboard.streamlit.app/) (free hosting: if it has been idle, the first load takes about 30 seconds){target="_blank"}.
 
 ```{=html}
 <figure style="margin:1.5rem 0 2rem;border:1px solid var(--border,#e5e0d8);background:#fff;padding:0.75rem;">

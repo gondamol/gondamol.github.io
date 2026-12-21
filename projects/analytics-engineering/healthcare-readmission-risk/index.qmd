@@ -1,6 +1,7 @@
 ---
 title: "Healthcare Readmission Risk Prediction"
 subtitle: "Predictive triage workflow for chronic care follow-up"
+description: "Predictive triage workflow for chronic care follow-up"
 page-layout: article
 toc: false
 execute:
@@ -13,9 +14,9 @@ format:
 ---
 
 ```{=html}
-<div style="padding:4.5rem 0 2.25rem;">
-  <span class="section-eyebrow">Project A · Predictive ML System</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Readmission risk scoring for chronic care.</h1>
+<div style="padding:1.5rem 0 2.25rem;">
+  <span class="section-eyebrow">Predictive ML · Synthetic discharge data</span>
+  <h2 class="section-h section-h--pitch" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">Readmission risk scoring for chronic care.</h2>
   <p class="section-sub" style="margin-bottom:0;">A portfolio-grade demonstration of how I would frame, train, monitor, and operationalize a readmission risk model in a health system where staffing, continuity of care, and follow-up capacity are all constrained.</p>
 </div>
 ```

@@ -151,7 +151,7 @@ Each item needs evidence, a rewrite or removal **before** the next application. 
 - **No Open Graph, Twitter card, canonical or JSON-LD** on the homepage. A shared LinkedIn link shows no preview card.
 - **Legacy pages still live and in the sitemap:** `/skills/`, `/visualizations/`, `/software/`, `/resources/`, `/tidy-tuesday/` and five analyses. They use an older emoji-heavy design, generic "resources for aspiring analysts" content and contradictory claims. They are not in the navigation but are indexed. Remove them from `project.render` or mark them `draft`.
 - **Page titles** `index – Nichodemus Amollo` on Writing, Life and TidyTuesday. Set `pagetitle`.
-- **Image filenames with spaces** (`img/new profile pic.jpeg`, launch photos). They work, but they are fragile and produce bad image-search URLs. Rename them to kebab-case.
+- **Image filenames with spaces** (`img/new-profile-pic.jpeg`, launch photos). They work, but they are fragile and produce bad image-search URLs. Rename them to kebab-case.
 - The favicon is a full-size JPEG portrait. Use a small PNG or SVG monogram.
 - The local `_site/` is stale and contains pages no longer rendered. That is harmless because CI deploys, but it confuses local link checks. Clean it before auditing.
 - Live checks passed: home, all flagship pages, the CV page and PDF, the publications and thesis pages, the MEAL assistant page, robots.txt and sitemap.xml all return 200. The Re:BUiLD Shiny app (202, waking up) and the Streamlit leaderboard (303 redirect, not followed further) respond, but free-tier apps sleep. Open both in a browser to confirm they load, and warn readers that they may take about 30 seconds to wake.

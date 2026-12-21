@@ -1,6 +1,7 @@
 ---
 title: "Financial Determinants of Effective Hypertension and Diabetes Care"
 subtitle: "Thesis Presentation"
+description: "Slides from the MSc thesis defence on financing hypertension and diabetes care in rural primary health facilities in Kisumu, Kenya."
 author: "Nichodemus Werre Amollo"
 institute: "Jaramogi Oginga Odinga University of Science and Technology"
 date: "2026-02-22"
@@ -19,7 +20,7 @@ format:
     footer: "Nichodemus Amollo · BMC Public Health (2026)"
 ---
 
-## {background-image="../img/professor nyongo launching the dashboard.jpeg" background-opacity="0.2"}
+## {background-image="../img/professor-nyongo-launching-the-dashboard.jpeg" background-opacity="0.2"}
 
 ::: {.deck-hero}
 <h1>Financial Determinants of Effective Hypertension and Diabetes Care</h1>

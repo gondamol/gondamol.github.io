@@ -1,6 +1,7 @@
 ---
 title: "Mobile data collection that survives no-internet field days"
 subtitle: "ODK, Kobo, REDCap and the design choices that protect data quality"
+description: "ODK, Kobo, REDCap and the design choices that protect data quality"
 author: "Nichodemus Amollo"
 date: "2025-10-26"
 categories: [Data Collection, ODK, Survey Design, Field Work, HFC]

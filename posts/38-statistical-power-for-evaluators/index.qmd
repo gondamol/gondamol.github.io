@@ -1,6 +1,7 @@
 ---
 title: "Statistical power for programme evaluators"
 subtitle: "Stop running underpowered studies by accident"
+description: "Stop running underpowered studies by accident"
 author: "Nichodemus Amollo"
 date: "2025-11-07"
 categories: [Statistics, Impact Evaluation, Monitoring & Evaluation]

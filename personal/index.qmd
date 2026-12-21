@@ -142,7 +142,7 @@ toc: false
     <div class="gallery-grid" style="margin:2rem 0 0;">
       <div class="gal-item gal-large">
         <div class="gal-ph" style="overflow:hidden;">
-          <img src="../img/foundation for water pan i started it and love this labour.jpeg"
+          <img src="../img/foundation-for-water-pan-i-started-it-and-love-this-labour.jpeg"
                alt="Building foundations for the water pan project in Western Kenya"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Water pan, western Kenya</span></div>
@@ -160,7 +160,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/we brought local east african goats in the new pen 3.jpeg"
+          <img src="../img/we-brought-local-east-african-goats-in-the-new-pen-3.jpeg"
                alt="Local East African goats inside a new pen"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Herd Growth</span></div>
@@ -169,7 +169,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/newly constructed goat pen.jpeg"
+          <img src="../img/newly-constructed-goat-pen.jpeg"
                alt="Newly constructed goat pen at the farm"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Infrastructure First</span></div>
@@ -178,7 +178,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/goat new kid.jpeg"
+          <img src="../img/goat-new-kid.jpeg"
                alt="A new goat kid with the mother on the farm"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">New Life on the Farm</span></div>
@@ -187,7 +187,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/goats drinking near goat pen, digging water pan in the background.jpeg"
+          <img src="../img/goats-drinking-near-goat-pen-digging-water-pan-in-the-background.jpeg"
                alt="Goats drinking near the pen"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Water & Herd Planning</span></div>
@@ -227,7 +227,7 @@ toc: false
     <div class="gallery-grid" style="margin:2.5rem 0 0;">
       <div class="gal-item gal-large">
         <div class="gal-ph" style="overflow:hidden;">
-          <img src="../img/bench pressing in the gym.jpeg"
+          <img src="../img/bench-pressing-in-the-gym.jpeg"
                alt="Bench press session during morning training"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Strength Before Deep Work</span></div>
@@ -236,7 +236,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/me in the gym.jpeg"
+          <img src="../img/me-in-the-gym.jpeg"
                alt="Gym training session"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Consistency Over Intensity</span></div>
@@ -263,7 +263,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/wth my buddy Karoli in the gym.jpeg"
+          <img src="../img/wth-my-buddy-karoli-in-the-gym.jpeg"
                alt="Training with a friend in the gym"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Discipline With Community</span></div>
@@ -303,7 +303,7 @@ toc: false
     <div class="gallery-grid" style="margin:2.5rem 0 0;">
       <div class="gal-item gal-large">
         <div class="gal-ph" style="overflow:hidden;">
-          <img src="../img/kesho conference kemri with colleagues from kemri.jpeg"
+          <img src="../img/kesho-conference-kemri-with-colleagues-from-kemri.jpeg"
                alt="Group photo with colleagues at KESHO conference"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Working With Research Teams</span></div>
@@ -312,7 +312,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/professor nyongo launching the dashboard.jpeg"
+          <img src="../img/professor-nyongo-launching-the-dashboard.jpeg"
                alt="Public launch of a dashboard"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Evidence to Public Action</span></div>
@@ -321,7 +321,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/kesho in the conference hall sharing the dashboard.jpeg"
+          <img src="../img/kesho-in-the-conference-hall-sharing-the-dashboard.jpeg"
                alt="Presenting analytics at conference"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Sharing Results Clearly</span></div>
@@ -330,7 +330,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/youths working together digging water pan.jpeg"
+          <img src="../img/youths-working-together-digging-water-pan.jpeg"
                alt="Youth community members working together"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Community First Work</span></div>
@@ -339,7 +339,7 @@ toc: false
 
       <div class="gal-item">
         <div class="gal-ph">
-          <img src="../img/with kisumu health team and professor nyongo during lauch of kisumu cancer dashboard .jpeg"
+          <img src="../img/with-kisumu-health-team-and-professor-nyongo-during-lauch-of-kisumu-cancer-dashboard.jpeg"
                alt="With Kisumu health team during dashboard launch"
                class="gal-img" onerror="this.remove()">
           <div class="gal-overlay"><span class="gal-label">Partnership in Practice</span></div>

@@ -1,6 +1,7 @@
 ---
 title: "Real Estate Feasibility Studio"
 subtitle: "Business Analyst case project for mixed use development strategy"
+description: "Business Analyst case project for mixed use development strategy"
 date: "2026-02-23"
 page-layout: full
 toc: false

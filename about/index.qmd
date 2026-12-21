@@ -59,7 +59,7 @@ format:
   <h2 class="s-label" id="life-h">Outside work</h2>
   <p>I keep goats and tend a kitchen garden in Homa Bay. Farming keeps me close to the kind of life many of the households in our surveys live. I also play football, run, hike, and will happily talk for too long over tea.</p>
   <figure class="s-figure">
-    <img src="../img/we brought local east african goats in the new pen.jpeg" alt="Local East African goats in the new pen in Homa Bay" loading="lazy">
+    <img src="../img/we-brought-local-east-african-goats-in-the-new-pen.jpeg" alt="Local East African goats in the new pen in Homa Bay" loading="lazy">
     <figcaption>The goat pen in Homa Bay. More in <a href="../personal/index.html">Life</a>.</figcaption>
   </figure>
 </section>

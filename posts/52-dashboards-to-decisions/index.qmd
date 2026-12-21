@@ -1,6 +1,7 @@
 ---
 title: "Dashboards to Decisions"
 subtitle: "Why reporting systems should reduce friction, not just display more charts"
+description: "Why reporting systems should reduce friction, not just display more charts"
 author: "Nichodemus Amollo"
 date: "2026-03-17"
 categories: [Dashboards, Decision Support, Analytics Engineering, Public Health]

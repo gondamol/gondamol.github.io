@@ -508,3 +508,28 @@ body {
   color: rgba(255, 255, 255, 0.78) !important;
   font-weight: 400;
 }
+
+/* Small phones: stack project cards so the text gets the full width */
+@media (max-width: 479.98px) {
+  .s-work a.s-work__row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .s-work__thumb {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Case-study pitch lines and the thesis title sit under the page's own <h1>
+   (the Quarto title block); keep the old theme's h2 rule off them */
+h2.section-h--pitch,
+h2.thesis-title {
+  border: 0;
+  padding: 0;
+}
+
+/* `description` is for search results and link previews; the subtitle already says it on the page */
+#title-block-header .description {
+  display: none;
+}

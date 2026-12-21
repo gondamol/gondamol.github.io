@@ -1,6 +1,7 @@
 ---
 title: "Qualitative Coding Assistant"
 subtitle: "Coding focus group and interview transcripts in English, Kiswahili and Sheng, with every code backed by the participant's own words"
+description: "Coding focus group and interview transcripts in English, Kiswahili and Sheng, with every code backed by the participant's own words"
 page-layout: article
 toc: false
 execute:
@@ -13,9 +14,9 @@ format:
 ---
 
 ```{=html}
-<div style="padding:4.5rem 0 2.25rem;">
+<div style="padding:1.5rem 0 2.25rem;">
   <span class="section-eyebrow">AI application · Qualitative research · MEAL · Synthetic transcripts</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Weeks of transcript coding in minutes, with every code backed by a quote you can check.</h1>
+  <h2 class="section-h section-h--pitch" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">Weeks of transcript coding in minutes, with every code backed by a quote you can check.</h2>
   <p class="section-sub" style="margin-bottom:1.6rem;">The assistant applies a study's codebook to focus group and interview transcripts that switch between English, Kiswahili and Sheng. Names, places and phone numbers are removed in code before any model sees the text. Every code must come with the participant's own words, and a check drops any code whose quote is not in the transcript.</p>
   <p style="margin:0;">
     <a href="https://github.com/gondamol/qual-coding-assistant" class="btn-solid" target="_blank" rel="noopener">Repository &amp; results ↗</a>

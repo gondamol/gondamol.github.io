@@ -1,6 +1,7 @@
 ---
 title: "Thesis"
 subtitle: "MSc Epidemiology and Biostatistics Research"
+description: "MSc thesis in Epidemiology and Biostatistics: financial determinants of effective hypertension and diabetes care in rural primary health facilities in Kisumu, Kenya."
 author: "Nichodemus Werre Amollo"
 date: "2026-02-22"
 page-layout: article
@@ -10,13 +11,14 @@ format:
   html:
     code-fold: false
     number-sections: false
+    code-tools: false
 ---
 
 ```{=html}
 <div class="thesis-shell">
   <section class="thesis-hero">
     <span class="section-eyebrow">MSc Thesis</span>
-    <h1 class="thesis-title">Financial Determinants of Effective Hypertension and Diabetes Care in Rural Primary Health Facilities in Kisumu, Kenya: A Mixed Methods Study</h1>
+    <h2 class="thesis-title">Financial Determinants of Effective Hypertension and Diabetes Care in Rural Primary Health Facilities in Kisumu, Kenya: A Mixed Methods Study</h2>
     <p class="thesis-status">Published in <em>BMC Public Health</em> (2026) · Final thesis stage</p>
     <p class="thesis-meta">Nichodemus Werre Amollo · Jaramogi Oginga Odinga University of Science and Technology · Kisumu County, Kenya</p>
     <div class="thesis-actions">

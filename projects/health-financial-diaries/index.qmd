@@ -48,7 +48,7 @@ format:
 <section class="s-section" aria-labelledby="ra-h">
   <h2 class="s-label" id="ra-h">Scoring the field team</h2>
   <p>Each RA gets a monthly score out of 30. Half comes from the database: keeping to the visit schedule, completing forms, and how many quality flags their interviews raise. The other half is scored by supervisors: journal quality, how quickly they respond to feedback, and team participation. The top score is RA of the month.</p>
-  <p>The monthly completion and quality SQL behind it runs to about 3,000 lines. There is also a <a href="https://ra-leaderboard.streamlit.app/">Streamlit version of the leaderboard</a>, which reads from cached extracts and stores supervisor scores in Supabase.</p>
+  <p>The monthly completion and quality SQL behind it runs to about 3,000 lines. There is also a <a href="https://ra-leaderboard.streamlit.app/">Streamlit version of the leaderboard</a> (free hosting: if it has been idle, the first load takes about 30 seconds), which reads from cached extracts and stores supervisor scores in Supabase.</p>
   <figure class="s-figure s-figure--shot">
     <img src="../../img/diaries/field-team-performance-dashboard.png" alt="RA performance dashboard with names redacted, showing interviews, cash flows, completion and clean rates by RA" loading="lazy">
     <figcaption>One month on the RA dashboard, names redacted: 552 interviews, 45,238 cash flows, 90% average completion and 97% clean interviews.</figcaption>

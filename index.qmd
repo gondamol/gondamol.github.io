@@ -93,7 +93,7 @@ format:
     </li>
     <li>
       <a class="s-work__row" href="posts/kisumu-cancer-dashboard/index.html">
-        <img class="s-work__thumb" src="img/with kisumu health team and professor nyongo during lauch of kisumu cancer dashboard .jpeg" alt="" loading="lazy">
+        <img class="s-work__thumb" src="img/with-kisumu-health-team-and-professor-nyongo-during-lauch-of-kisumu-cancer-dashboard.jpeg" alt="" loading="lazy">
         <div>
           <p class="s-work__title">Kisumu cancer dashboard</p>
           <p class="s-work__meta">KEMRI · Oncology</p>
@@ -102,7 +102,8 @@ format:
       </a>
     </li>
   </ul>
-  <p class="s-more"><a href="projects/index.html">All projects →</a></p>
+  <p class="s-muted">I also build AI and data tools in the open, on synthetic or public data, each with a public repository and an evaluation: a <a href="projects/ai-applications/meal-data-assistant/index.html">MEAL data assistant</a>, a <a href="projects/ai-applications/qual-coding-assistant/index.html">qualitative coding assistant</a> for transcripts in English, Kiswahili and Sheng, and <a href="projects/ai-applications/feedback-triage/index.html">community feedback triage</a>, among others.</p>
+  <p class="s-more"><a href="projects/index.html">All projects →</a> · <a href="projects/index.html#lab-h">The Lab →</a></p>
 </section>
 
 <section class="s-section" aria-labelledby="research-h">

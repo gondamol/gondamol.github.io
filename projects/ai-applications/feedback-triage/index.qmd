@@ -1,6 +1,7 @@
 ---
 title: "Community Feedback Triage"
 subtitle: "Sorting SMS, WhatsApp and hotline feedback in Kiswahili, Sheng and English, with safeguarding concerns sent to a person"
+description: "Sorting SMS, WhatsApp and hotline feedback in Kiswahili, Sheng and English, with safeguarding concerns sent to a person"
 page-layout: article
 toc: false
 execute:
@@ -13,9 +14,9 @@ format:
 ---
 
 ```{=html}
-<div style="padding:4.5rem 0 2.25rem;">
+<div style="padding:1.5rem 0 2.25rem;">
   <span class="section-eyebrow">AI application · Accountability to affected people · Safeguarding · Synthetic messages</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Every message read, sorted and routed, and every safeguarding concern sent to a person.</h1>
+  <h2 class="section-h section-h--pitch" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">Every message read, sorted and routed, and every safeguarding concern sent to a person.</h2>
   <p class="section-sub" style="margin-bottom:1.6rem;">Programmes must run feedback lines, but hundreds of short messages in Sheng are hard to keep up with, and a few of them are safeguarding concerns that must reach the right person the same day, often from a message that only hints at the problem. This tool removes identifying details, escalates possible concerns through two independent routes, sorts the rest into standard categories, and drafts replies for staff to approve.</p>
   <p style="margin:0;">
     <a href="https://github.com/gondamol/feedback-triage" class="btn-solid" target="_blank" rel="noopener">Repository &amp; results ↗</a>

@@ -1,6 +1,7 @@
 ---
 title: "Survey design mistakes that destroy field data"
 subtitle: "What I watch for before tools go to enumerators"
+description: "What I watch for before tools go to enumerators"
 author: "Nichodemus Amollo"
 date: "2025-11-08"
 categories: [Survey Design, Data Quality, Monitoring & Evaluation, Field Systems]

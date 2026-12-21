@@ -1,6 +1,7 @@
 ---
 title: "Filter first or subset later? Testing a survey-design shortcut on my own DHS analyses"
 subtitle: "What changed when I re-ran two KDHS 2022 papers the textbook way"
+description: "What changed when I re-ran two KDHS 2022 papers the textbook way"
 author: "Nichodemus Amollo"
 date: "2026-12-06"
 categories: [Statistics, Survey Methods, DHS, Reproducible Research]

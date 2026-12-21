@@ -1,6 +1,7 @@
 ---
 title: "Building AI for Low-Resource Settings"
 subtitle: "Designing for weak connectivity, constrained staffing, and real-world trade-offs"
+description: "Designing for weak connectivity, constrained staffing, and real-world trade-offs"
 author: "Nichodemus Amollo"
 date: "2026-03-17"
 categories: [AI Systems, Global Health, Low-Resource Settings, Systems Design]

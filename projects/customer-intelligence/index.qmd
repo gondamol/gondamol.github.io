@@ -1,6 +1,7 @@
 ---
 title: "Customer Intelligence & Decision Analytics"
 subtitle: "From data to decisions: an end-to-end analytics product on a real, open transaction ledger"
+description: "From data to decisions: an end-to-end analytics product on a real, open transaction ledger"
 page-layout: article
 toc: false
 execute:
@@ -13,14 +14,15 @@ format:
 ---
 
 ```{=html}
-<div style="padding:4.5rem 0 2.25rem;">
+<div style="padding:1.5rem 0 2.25rem;">
   <span class="section-eyebrow">Analytics product · Real open data · Live dashboard</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">Turning a messy transaction ledger into decisions someone can act on.</h1>
+  <h2 class="section-h section-h--pitch" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">Turning a messy transaction ledger into decisions someone can act on.</h2>
   <p class="section-sub" style="margin-bottom:1.6rem;">Two years of real invoices from a UK giftware wholesaler (1,067,371 lines, published by the UCI Machine Learning Repository), turned into account intelligence, calibrated predictive scores, and an explainable suggested action. Built end to end: acquisition, quality, analytical model, models, decision engine, and a deployed, live application.</p>
   <p style="margin:0;">
     <a href="https://nic-customer-intelligence.streamlit.app/" class="btn-primary" target="_blank" rel="noopener">Open the live dashboard ↗</a>
     <a href="https://github.com/gondamol/customer-intelligence" class="btn-ghost" target="_blank" rel="noopener">Repository &amp; documentation ↗</a>
   </p>
+  <p style="font-size:0.8rem;color:var(--muted,#6b6b6b);margin:0.6rem 0 0;">Free hosting: if the app has been idle, it takes about 30 seconds to wake.</p>
 </div>
 ```
 
@@ -222,6 +224,7 @@ The application starts immediately: the artefacts it reads are in the repository
   <a href="https://nic-customer-intelligence.streamlit.app/" class="btn-primary" target="_blank" rel="noopener">Open the live dashboard ↗</a>
   <a href="https://github.com/gondamol/customer-intelligence" class="btn-ghost" target="_blank" rel="noopener">Repository ↗</a>
   <a href="../index.html" class="btn-ghost">All projects</a>
+  <p style="font-size:0.8rem;color:var(--muted,#6b6b6b);margin:0.6rem 0 0;">Free hosting: if the app has been idle, it takes about 30 seconds to wake.</p>
 </div>
 ```
 

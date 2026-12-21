@@ -1,6 +1,7 @@
 ---
 title: "When Clinics Can Diagnose but Cannot Buy Medicines"
 subtitle: "Budget lines, approval chains, and why chronic care can fail long before the prescription is written"
+description: "Budget lines, approval chains, and why chronic care can fail long before the prescription is written"
 author: "Nichodemus Amollo"
 date: "2026-03-13"
 categories: [Public Health, Health Financing, Health Systems, NCDs, Kenya]

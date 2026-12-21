@@ -1,6 +1,7 @@
 ---
 title: "From Field to Model: Why Domain Knowledge Still Matters in ML"
 subtitle: "The best models are not built away from reality. They are built with it."
+description: "The best models are not built away from reality. They are built with it."
 author: "Nichodemus Amollo"
 date: "2026-03-17"
 categories: [Machine Learning, Public Health, Domain Knowledge, AI Systems]

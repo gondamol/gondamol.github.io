@@ -1,6 +1,7 @@
 ---
 title: "Reproducible ML: A Research Data Manager's View"
 subtitle: "If a model cannot be rerun, inspected, and trusted, it is not ready for decision-making."
+description: "If a model cannot be rerun, inspected, and trusted, it is not ready for decision-making."
 author: "Nichodemus Amollo"
 date: "2026-03-17"
 categories: [Machine Learning, Reproducibility, Data Engineering, Research]

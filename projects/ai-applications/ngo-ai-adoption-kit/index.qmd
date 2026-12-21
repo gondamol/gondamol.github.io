@@ -1,6 +1,7 @@
 ---
 title: "AI Adoption Kit for a Small NGO"
 subtitle: "An AI use policy, risk register, staff guide in English and Kiswahili, DPIA screening and evaluation template for an organisation that holds minors' health data"
+description: "An AI use policy, risk register, staff guide in English and Kiswahili, DPIA screening and evaluation template for an organisation that holds minors' health data"
 page-layout: article
 toc: false
 execute:
@@ -13,9 +14,9 @@ format:
 ---
 
 ```{=html}
-<div style="padding:4.5rem 0 2.25rem;">
+<div style="padding:1.5rem 0 2.25rem;">
   <span class="section-eyebrow">AI governance · Data Protection Act, 2019 · Children's and health data · Draft for adoption</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">One rule a mentor can apply on a phone, and a short path for everything else.</h1>
+  <h2 class="section-h section-h--pitch" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">One rule a mentor can apply on a phone, and a short path for everything else.</h2>
   <p class="section-sub" style="margin-bottom:1.6rem;">Staff at small NGOs already use AI tools, often on personal phones and accounts. At GPAK Girls, a Homa Bay organisation working with pregnant girls and teenage mothers aged 13 to 23, almost every record is a child's health data. This kit lets the team use AI for proposals and reports without a girl's case note ever leaving Kenya in a chat window.</p>
   <p style="margin:0;">
     <a href="https://github.com/gondamol/ngo-ai-adoption-kit" class="btn-solid" target="_blank" rel="noopener">Repository ↗</a>

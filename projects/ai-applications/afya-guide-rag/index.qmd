@@ -1,6 +1,7 @@
 ---
 title: "Afya Guide RAG"
 subtitle: "Cited answers on hypertension and diabetes for community health workers, from WHO guidance only"
+description: "Cited answers on hypertension and diabetes for community health workers, from WHO guidance only"
 page-layout: article
 toc: false
 execute:
@@ -13,9 +14,9 @@ format:
 ---
 
 ```{=html}
-<div style="padding:4.5rem 0 2.25rem;">
+<div style="padding:1.5rem 0 2.25rem;">
   <span class="section-eyebrow">AI application · Retrieval-augmented generation · Public WHO guidance</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">An assistant that cites its page, says when it does not know, and never gives a dose.</h1>
+  <h2 class="section-h section-h--pitch" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">An assistant that cites its page, says when it does not know, and never gives a dose.</h2>
   <p class="section-sub" style="margin-bottom:1.6rem;">Answers community health worker questions on hypertension and type 2 diabetes using only four public WHO documents (HEARTS and PEN). Every point cites a document and page. Personal details are removed before anything leaves the device, and spending is capped.</p>
   <p style="margin:0;">
     <a href="demo/" class="btn-solid">Try the recorded demo →</a>

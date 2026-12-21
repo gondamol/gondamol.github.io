@@ -18,12 +18,12 @@ pre.sourceCode {
 
 /* Figure captions */
 figcaption {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--muted);
-  text-align: center;
+  text-align: left;
   margin-top: 0.6rem;
-  letter-spacing: 0.04em;
 }
 
 /* Abstract callout */
