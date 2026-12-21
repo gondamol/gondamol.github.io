@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -44,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-db19e1b94b0f122c40060ce8bb730ab5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7ec9cb8d25f9fa25e0af85bdccd50aa0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5542b6cdf46357d9e5352daf90d6cdba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -224,7 +224,7 @@ ul.task-list li input[type="checkbox"] {
     </li>
     <li>
       <a class="s-work__row" href="../posts/kisumu-cancer-dashboard/index.html">
-        <img class="s-work__thumb" src="../img/with kisumu health team and professor nyongo during lauch of kisumu cancer dashboard .jpeg" alt="" loading="lazy">
+        <img class="s-work__thumb" src="../img/with-kisumu-health-team-and-professor-nyongo-during-lauch-of-kisumu-cancer-dashboard.jpeg" alt="" loading="lazy">
         <div>
           <p class="s-work__title">Kisumu cancer dashboard</p>
           <p class="s-work__meta">KEMRI · 2022 to 2025</p>
@@ -248,18 +248,18 @@ ul.task-list li input[type="checkbox"] {
 
 <section class="s-section" aria-labelledby="lab-h">
   <h2 class="s-label anchored" id="lab-h">Lab</h2>
-  <p class="s-muted">Independent builds on synthetic data, aimed at problems I meet in MEAL and research work. Each has a public repository and an evaluation, and none is a deployed programme system.</p>
+  <p class="s-muted">Independent builds on synthetic or public data, aimed at problems I meet in MEAL and research work. Each has a public repository and an evaluation, and none is a deployed programme system.</p>
   <ul class="s-list">
-    <li><a href="ai-applications/meal-data-assistant/index.html">MEAL data assistant: indicator warehouse, questions and donor report drafts</a><span class="s-list__meta">dbt and DuckDB clean synthetic programme exports into tested indicators with a data quality log; an agent answers managers' questions and drafts the quarterly results section, with every number checked against the warehouse; 95% on a 44-question evaluation.</span></li>
+    <li><a href="ai-applications/meal-data-assistant/index.html">MEAL data assistant: indicator warehouse, questions and donor report drafts</a><span class="s-list__meta">dbt and DuckDB clean synthetic programme exports into tested indicators with a data quality log; an agent answers managers' questions and drafts the quarterly results section, with every number checked against the warehouse. Correct on 35 of 37 answerable questions, and all 7 trap questions declined.</span></li>
     <li><a href="ai-applications/qual-coding-assistant/index.html">Qualitative coding assistant: FGD and KII transcripts in English, Kiswahili and Sheng</a><span class="s-list__meta">Applies a codebook to transcripts after scrubbing names and places in code; every code needs a verbatim quote. F1 0.93 against a gold standard where keywords score 0.45, on synthetic transcripts.</span></li>
     <li><a href="ai-applications/feedback-triage/index.html">Community feedback triage: SMS, WhatsApp and hotline in Kiswahili and Sheng</a><span class="s-list__meta">Scrubs identifying details, escalates safeguarding concerns through a local screen and a model flag, sorts the rest and drafts replies for staff; 27 of 27 concerns escalated (16 only hinted at) against 12 for keyword rules, on synthetic messages.</span></li>
+    <li><a href="ai-applications/afya-guide-rag/index.html">Afya Guide: cited answers from WHO guidance for community health workers</a><span class="s-list__meta">Retrieval-augmented assistant on hypertension and diabetes that scrubs personal details, refuses when the guidance is silent and never gives doses. Cites a correct WHO page on 29 of 30 answerable questions and refuses all 10 out-of-scope ones. Recorded demo.</span></li>
+    <li><a href="ai-applications/dhs-data-agent/index.html">DHS data agent: sourced population health statistics</a><span class="s-list__meta">Tool-using agent over the public DHS API that does arithmetic in code, checks every number against the data it cites, and says "not available" when there is no data. Correct on 31 of 33 answerable questions, and all 7 no-data questions answered "not available". Recorded demo.</span></li>
   </ul>
   <details class="s-more-work">
-    <summary>Other practice projects (8)</summary>
+    <summary>Other practice projects (6)</summary>
     <ul class="s-list">
       <li><a href="ai-applications/ngo-ai-adoption-kit/index.html">AI adoption kit for a small NGO holding minors' health data</a><span class="s-list__meta">AI use policy, 17-risk register, one-page staff guide in English and Kiswahili, DPIA screening and evaluation template for GPAK Girls, quoted from the Data Protection Act, 2019 and checked against the ODPC's November 2026 AI guidance; consistency checks run in CI. Draft for adoption.</span></li>
-      <li><a href="ai-applications/afya-guide-rag/index.html">Afya Guide: cited answers from WHO guidance</a><span class="s-list__meta">A retrieval-augmented assistant for community health workers on hypertension and diabetes, with PII scrubbing, refusal when the guidance is silent, no dosing, cost caps and a 40-question evaluation.</span></li>
-      <li><a href="ai-applications/dhs-data-agent/index.html">DHS data agent: sourced population health statistics</a><span class="s-list__meta">A tool-using agent over the public DHS API that does arithmetic in code, checks every number against the data it cites, and says "not available" when there is no data; 94% on a 40-question evaluation.</span></li>
       <li><a href="customer-intelligence/index.html">Customer intelligence on a public retail ledger</a><span class="s-list__meta">Python, DuckDB and scikit-learn on 1.07 million invoice lines from the UCI Online Retail II dataset, with a Streamlit dashboard.</span></li>
       <li><a href="data-engineering/etl-pipeline-architecture/index.html">ETL pipeline for survey and facility data</a><span class="s-list__meta">How raw extracts move into validated reporting tables in R.</span></li>
       <li><a href="analytics-engineering/healthcare-readmission-risk/index.html">Readmission risk model</a><span class="s-list__meta">Feature design and validation on synthetic discharge data.</span></li>

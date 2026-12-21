@@ -16,7 +16,7 @@
 <height>144</height>
 <width>144</width>
 </image>
-<generator>quarto-1.11.9</generator>
+<generator>quarto-1.11.10</generator>
 <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Filter first or subset later? Testing a survey-design shortcut on my own DHS analyses</title>
@@ -833,7 +833,7 @@ font-style: inherit;">"log"</span>))</span></code></pre></div></div>
 <section id="scoring-the-team-fairly" class="level2">
 <h2 class="anchored" data-anchor-id="scoring-the-team-fairly">Scoring the team fairly</h2>
 <p>Every RA gets a monthly score out of 30. Fifteen points come from the database: keeping to the visit schedule, completing forms, and how few quality flags their interviews raise. The other fifteen come from supervisors, who rate journal quality, response to feedback, and team participation. The top scorer is RA of the month.</p>
-<p>The automated half comes from the same SQL as the quality checks. The dashboard sits inside the study’s Query Builder web app, and there is also a <a href="https://ra-leaderboard.streamlit.app/" target="_blank">Streamlit leaderboard</a>.</p>
+<p>The automated half comes from the same SQL as the quality checks. The dashboard sits inside the study’s Query Builder web app, and there is also a <a href="https://ra-leaderboard.streamlit.app/">Streamlit leaderboard</a> (free hosting: if it has been idle, the first load takes about 30 seconds){target=“_blank”}.</p>
 <figure style="margin:1.5rem 0 2rem;border:1px solid var(--border,#e5e0d8);background:#fff;padding:0.75rem;" class="figure">
   <img src="https://gondamol.github.io/img/diaries/field-team-performance-dashboard.png" alt="RA performance dashboard with names redacted, showing interviews, cash flows, completion and clean rates" style="width:100%;height:auto;display:block;" class="figure-img">
   <figcaption style="font-size:0.85rem;color:var(--muted,#6b6560);padding:0.75rem 0.25rem 0.25rem;">

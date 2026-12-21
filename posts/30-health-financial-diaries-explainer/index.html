@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Nichodemus Amollo">
 <meta name="dcterms.date" content="2025-10-30">
+<meta name="description" content="Checks, correction cycles and field team scoring on the Kenya HealthFin Diaries">
 
 <title>Building the systems behind a year of health financial diaries – Nichodemus Amollo</title>
 <style>
@@ -45,10 +46,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-db19e1b94b0f122c40060ce8bb730ab5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7ec9cb8d25f9fa25e0af85bdccd50aa0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-5542b6cdf46357d9e5352daf90d6cdba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -176,7 +177,12 @@ ul.task-list li input[type="checkbox"] {
     <div class="quarto-title column-body">
       <h1 class="title">Building the systems behind a year of health financial diaries</h1>
             <p class="subtitle lead">Checks, correction cycles and field team scoring on the Kenya HealthFin Diaries</p>
-                                <div class="quarto-categories">
+                  <div>
+        <div class="description">
+          Checks, correction cycles and field team scoring on the Kenya HealthFin Diaries
+        </div>
+      </div>
+                          <div class="quarto-categories">
                 <div class="quarto-category">Health Financing</div>
                 <div class="quarto-category">Financial Diaries</div>
                 <div class="quarto-category">Data Quality</div>
@@ -241,7 +247,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="scoring-the-team-fairly" class="level2">
 <h2 class="anchored" data-anchor-id="scoring-the-team-fairly">Scoring the team fairly</h2>
 <p>Every RA gets a monthly score out of 30. Fifteen points come from the database: keeping to the visit schedule, completing forms, and how few quality flags their interviews raise. The other fifteen come from supervisors, who rate journal quality, response to feedback, and team participation. The top scorer is RA of the month.</p>
-<p>The automated half comes from the same SQL as the quality checks. The dashboard sits inside the study’s Query Builder web app, and there is also a <a href="https://ra-leaderboard.streamlit.app/" target="_blank">Streamlit leaderboard</a>.</p>
+<p>The automated half comes from the same SQL as the quality checks. The dashboard sits inside the study’s Query Builder web app, and there is also a <a href="https://ra-leaderboard.streamlit.app/">Streamlit leaderboard</a> (free hosting: if it has been idle, the first load takes about 30 seconds){target=“_blank”}.</p>
 <figure style="margin:1.5rem 0 2rem;border:1px solid var(--border,#e5e0d8);background:#fff;padding:0.75rem;" class="figure">
   <img src="../../img/diaries/field-team-performance-dashboard.png" alt="RA performance dashboard with names redacted, showing interviews, cash flows, completion and clean rates" style="width:100%;height:auto;display:block;" class="figure-img">
   <figcaption style="font-size:0.85rem;color:var(--muted,#6b6560);padding:0.75rem 0.25rem 0.25rem;">

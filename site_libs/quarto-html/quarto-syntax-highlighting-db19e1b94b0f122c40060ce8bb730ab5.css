@@ -33,7 +33,7 @@
 
 /* other quarto variables */
 :root {
-  --quarto-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --quarto-font-monospace: "DM Mono", "SFMono-Regular", Menlo, monospace;
 }
 
 /* syntax highlight based on Pandoc's rules */
@@ -233,4 +233,4 @@ code span.wa {
   content: "</";
 }
 
-/*# sourceMappingURL=054cc16b9e9817627be6994582d2ffb5.css.map */
+/*# sourceMappingURL=fe2d88a455c19ec61015fb540fecc4ed.css.map */

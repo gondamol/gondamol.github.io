@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="A design, not a deployed system: how survey and facility extracts would move from raw files into a validated reporting model in R.">
 
-<title>ETL Pipeline Architecture for Multi-Country Research Operations – Nichodemus Amollo</title>
+<title>ETL Pipeline Design for Survey and Facility Data – Nichodemus Amollo</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-3d8603b39255e5a6b365b1ae85e2ce29.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-db19e1b94b0f122c40060ce8bb730ab5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-7ec9cb8d25f9fa25e0af85bdccd50aa0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-5542b6cdf46357d9e5352daf90d6cdba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -95,15 +96,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
 
 
-<meta property="og:title" content="ETL Pipeline Architecture for Multi-Country Research Operations – Nichodemus Amollo">
-<meta property="og:description" content="Raw extract to validated reporting model">
+<meta property="og:title" content="ETL Pipeline Design for Survey and Facility Data – Nichodemus Amollo">
+<meta property="og:description" content="A design, not a deployed system: how survey and facility extracts would move from raw files into a validated reporting model in R.">
 <meta property="og:image" content="https://gondamol.github.io/img/og-portrait.jpg">
 <meta property="og:site_name" content="Nichodemus Amollo">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image:height" content="600">
 <meta property="og:image:width" content="600">
-<meta name="twitter:title" content="ETL Pipeline Architecture for Multi-Country Research Operations – Nichodemus Amollo">
-<meta name="twitter:description" content="Raw extract to validated reporting model">
+<meta name="twitter:title" content="ETL Pipeline Design for Survey and Facility Data – Nichodemus Amollo">
+<meta name="twitter:description" content="A design, not a deployed system: how survey and facility extracts would move from raw files into a validated reporting model in R.">
 <meta name="twitter:image" content="https://gondamol.github.io/img/og-portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gondamol.github.io/projects/data-engineering/etl-pipeline-architecture/">
@@ -178,10 +179,15 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">ETL Pipeline Architecture for Multi-Country Research Operations</h1>
-<p class="subtitle lead">Raw extract to validated reporting model</p>
+<h1 class="title">ETL Pipeline Design for Survey and Facility Data</h1>
+<p class="subtitle lead">A design for moving raw extracts into a validated reporting model</p>
 </div>
 
+<div>
+  <div class="description">
+    A design, not a deployed system: how survey and facility extracts would move from raw files into a validated reporting model in R.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -196,9 +202,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div style="padding:4.5rem 0 2.25rem;">
-  <span class="section-eyebrow">Project B · Data Pipeline / ETL Architecture</span>
-  <h1 class="section-h" style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.45rem;">A reproducible ETL pipeline for study operations.</h1>
+<div style="padding:1.5rem 0 2.25rem;">
+  <span class="section-eyebrow">Data pipeline architecture · Not a deployed system</span>
+  <h2 class="section-h section-h--pitch anchored" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.45rem;">A reproducible ETL pipeline for study operations.</h2>
   <p class="section-sub" style="margin-bottom:0;">This project documents how I would move survey and facility extracts from raw files into a validated reporting layer that can feed dashboards, briefs, and partner reporting without manual spreadsheet firefighting.</p>
 </div>
 <section id="pipeline-objective" class="level2">
