@@ -389,7 +389,6 @@ dq_framework$generate_report(output = "html")
 **Social Media Highlight:**
 > "Prevention > Correction in data management! Our automated DQ framework detects issues 70% earlier and cuts cleaning time in half. Now deployed across 10+ studies. Open-source release coming soon! #DataQuality #OpenScience #RStats"
 
-[GitHub Repository →](https://github.com/gondamol/dqframework) | [Documentation →](#)
 :::
 :::
 
