@@ -436,7 +436,6 @@ DT::datatable(cox_tbl, options = list(pageLength = 8), caption = "Hazard Ratios 
 
 - **Source**: KEMRI Cancer Registry (2018-2024)
 - **Download**: [kemri_cancer_data.csv](kemri_cancer_data.csv)
-- **Code**: Available on [GitHub](https://github.com/gondamol/portfolio)
 
 ## 📚 References
 

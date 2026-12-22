@@ -46,7 +46,6 @@ Transforming health data into actionable insights for improved patient outcomes
 **Social Media Highlight:**
 > "Real-time health dashboards are transforming NCD care in Kenya. Our new system helps 30+ facilities track patient outcomes instantly, leading to 23% improvement in blood pressure control! #HealthAnalytics #GlobalHealth #DataForGood"
 
-[View Live Dashboard →](#) | [View Code →](https://github.com/gondamol/ncd-dashboard)
 :::
 :::
 
@@ -132,7 +131,6 @@ Transforming health data into actionable insights for improved patient outcomes
 **Social Media Highlight:**
 > "Machine learning saving mothers' lives in Kenya! Our predictive model identifies high-risk pregnancies with 92% accuracy, leading to timely interventions. Zero deaths in 156 high-risk cases identified. #AI4Good #MaternalHealth #HealthTech"
 
-[View Model Documentation →](#) | [GitHub Repository →](https://github.com/gondamol/maternal-risk-prediction)
 :::
 :::
 

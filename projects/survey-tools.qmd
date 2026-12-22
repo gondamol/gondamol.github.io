@@ -505,13 +505,11 @@ Data Integration → Clinical Dashboard
 - 100+ common validation patterns
 - Copy-paste ready
 - Documented with examples
-- [GitHub Repository →](https://github.com/gondamol/redcap-validation-library)
 
 **2. SurveyCTO Template Library**
 - Common survey modules (demographics, health, etc.)
 - Best practice implementations
 - Multi-language support
-- [GitHub Repository →](https://github.com/gondamol/surveycto-templates)
 
 **3. XLSForm Best Practices Guide**
 - Comprehensive documentation

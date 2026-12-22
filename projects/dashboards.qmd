@@ -71,7 +71,6 @@ Comprehensive dashboard for monitoring health facility performance across 30+ in
 **Social Media Highlight:**
 > "Data-driven facility management! Our real-time dashboard helps 30+ facilities track 30+ KPIs instantly. Result? Decision time down from 2 weeks to 2 days, $500K in savings identified. This is #HealthTech impact! #Dashboards #HealthManagement"
 
-[View Demo →](#) | [User Guide →](#) | [Code on GitHub →](https://github.com/gondamol/facility-dashboard)
 :::
 :::
 
